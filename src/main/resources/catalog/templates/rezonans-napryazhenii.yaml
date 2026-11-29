@@ -1,6 +1,6 @@
 catalogIndex: 13
 slug: rezonans-napryazhenii
-projectId: 2240ab1e-249d-465d-8fd5-47a9a845f998
+projectId: 9a5198e7-6e69-4ce1-b22d-8a9ca052cc84
 useInWarmup: true
 previewImage: '/assets/img/templates/rezonans-napryazhenii.png'
 cardTitle: 'Шаблон «Резонанс напряжений»'
@@ -86,4 +86,4 @@ sections:
     title: 'Ссылка на шаблон'
     html: |2-
       <p>В проекте уже собраны теория закона Ома, список приборов и таблицы резонанса. Остаётся подставить свои измерения.</p>
-      <p><a href="{{publicUrl}}/project/2240ab1e-249d-465d-8fd5-47a9a845f998">Открыть шаблон «Резонанс напряжений» в онлайн-редакторе Labkeeper.</a></p>
+      <p><a href="{{publicUrl}}/project/9a5198e7-6e69-4ce1-b22d-8a9ca052cc84">Открыть шаблон «Резонанс напряжений» в онлайн-редакторе Labkeeper.</a></p>

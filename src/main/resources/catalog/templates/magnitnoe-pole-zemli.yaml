@@ -1,6 +1,6 @@
 catalogIndex: 15
 slug: magnitnoe-pole-zemli
-projectId: 3833a076-136e-4030-9a6b-2390bc562465
+projectId: 86474e88-951f-47b9-9f49-990bd78ebc1c
 useInWarmup: true
 previewImage: '/assets/img/templates/magnitnoe-pole-zemli.png'
 cardTitle: 'Шаблон «Магнитное поле Земли»'
@@ -86,4 +86,4 @@ sections:
     title: 'Ссылка на шаблон'
     html: |2-
       <p>В проекте уже собраны теория диполя, список приборов и таблицы колебаний. Остаётся подставить свои измерения.</p>
-      <p><a href="{{publicUrl}}/project/3833a076-136e-4030-9a6b-2390bc562465">Открыть шаблон «Магнитное поле Земли» в онлайн-редакторе Labkeeper.</a></p>
+      <p><a href="{{publicUrl}}/project/86474e88-951f-47b9-9f49-990bd78ebc1c">Открыть шаблон «Магнитное поле Земли» в онлайн-редакторе Labkeeper.</a></p>

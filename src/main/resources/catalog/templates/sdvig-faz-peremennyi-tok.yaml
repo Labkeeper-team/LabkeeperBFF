@@ -1,6 +1,6 @@
 catalogIndex: 14
 slug: sdvig-faz-peremennyi-tok
-projectId: 8d03ce70-45ad-4bda-806a-6d79f4a55a0b
+projectId: 6474a8ab-47e5-4f4d-8af8-2e70178763bb
 useInWarmup: true
 previewImage: '/assets/img/templates/sdvig-faz-peremennyi-tok.png'
 cardTitle: 'Шаблон «Сдвиг фаз в цепи переменного тока»'
@@ -85,4 +85,4 @@ sections:
     title: 'Ссылка на шаблон'
     html: |2-
       <p>В проекте уже собраны теория сдвига фаз, три таблицы и вывод. Остаётся подставить свои измерения.</p>
-      <p><a href="{{publicUrl}}/project/8d03ce70-45ad-4bda-806a-6d79f4a55a0b">Открыть шаблон «Сдвиг фаз в цепи переменного тока» в онлайн-редакторе Labkeeper.</a></p>
+      <p><a href="{{publicUrl}}/project/6474a8ab-47e5-4f4d-8af8-2e70178763bb">Открыть шаблон «Сдвиг фаз в цепи переменного тока» в онлайн-редакторе Labkeeper.</a></p>

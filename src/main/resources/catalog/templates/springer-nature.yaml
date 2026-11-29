@@ -1,6 +1,6 @@
 catalogIndex: 5
 slug: springer-nature
-projectId: ddf26c01-93ad-41d8-86d2-cb482e0ede59
+projectId: e0c9bec1-2518-451b-971b-a0cd8b7a6d80
 previewImage: '/assets/img/templates/springer-nature.png'
 cardTitle: 'Шаблон статей Springer Nature'
 cardDescription: >-
@@ -326,4 +326,4 @@ sections:
     title: 'Ссылка на актуальный шаблон статьи'
     html: |2-
       <p>Используйте готовый актуальный шаблон издательства Springer Nature, чтобы сфокусироваться на сути вашего исследования.</p>
-      <p><a href="{{publicUrl}}/project/ddf26c01-93ad-41d8-86d2-cb482e0ede59">Открыть шаблон научной статьи издательства Springer Nature.</a></p>
+      <p><a href="{{publicUrl}}/project/e0c9bec1-2518-451b-971b-a0cd8b7a6d80">Открыть шаблон научной статьи издательства Springer Nature.</a></p>

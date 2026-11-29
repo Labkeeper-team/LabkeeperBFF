@@ -1,6 +1,6 @@
 catalogIndex: 11
 slug: skin-effekt-polyi-tsilindr
-projectId: 00185eaa-b0e4-4eda-a606-7107bcd346ce
+projectId: d08a581d-7e9e-4eda-a36d-82a2b4ba69ba
 previewImage: '/assets/img/templates/skin-effekt-polyi-tsilindr.png'
 cardTitle: 'Шаблон «Скин-эффект в полом цилиндре»'
 cardDescription: >-
@@ -93,4 +93,4 @@ sections:
     title: 'Ссылка на шаблон'
     html: |2-
       <p>В проекте уже собраны теория, рисунки установки и блоки расчёта проводимости. Остаётся подставить свои измерения.</p>
-      <p><a href="{{publicUrl}}/project/00185eaa-b0e4-4eda-a606-7107bcd346ce">Открыть шаблон «Скин-эффект в полом цилиндре» в онлайн-редакторе Labkeeper.</a></p>
+      <p><a href="{{publicUrl}}/project/d08a581d-7e9e-4eda-a36d-82a2b4ba69ba">Открыть шаблон «Скин-эффект в полом цилиндре» в онлайн-редакторе Labkeeper.</a></p>

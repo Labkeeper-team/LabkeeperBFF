@@ -1,6 +1,6 @@
 catalogIndex: 9
 slug: altacv
-projectId: 38a5f6b4-cda1-46e5-a78e-a222ad27cc6f
+projectId: c2455e24-6680-4678-b9e3-a4ac91bc7955
 previewImage: '/assets/img/templates/altacv.png'
 cardTitle: 'Шаблон AltaCV'
 cardDescription: >-
@@ -116,4 +116,4 @@ sections:
     title: 'Ссылка на шаблон'
     html: |2-
       <p>В проекте уже собраны класс AltaCV, пример библиографии и двухколоночная вёрстка. Остаётся подставить свои данные.</p>
-      <p><a href="{{publicUrl}}/project/38a5f6b4-cda1-46e5-a78e-a222ad27cc6f">Открыть шаблон AltaCV в онлайн-редакторе Labkeeper.</a></p>
+      <p><a href="{{publicUrl}}/project/c2455e24-6680-4678-b9e3-a4ac91bc7955">Открыть шаблон AltaCV в онлайн-редакторе Labkeeper.</a></p>

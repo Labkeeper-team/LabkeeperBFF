@@ -1,6 +1,6 @@
 catalogIndex: 17
 slug: tsentrirovannye-opticheskie-sistemy
-projectId: c8370ffd-4c5d-4a60-8206-0ecece0ace67
+projectId: e85f8804-8ba8-48c6-b11c-cff198e5757b
 previewImage: '/assets/img/templates/tsentrirovannye-opticheskie-sistemy.png'
 cardTitle: 'Шаблон «Центрированные оптические системы»'
 cardDescription: >-
@@ -87,4 +87,4 @@ sections:
     title: 'Ссылка на шаблон'
     html: |2-
       <p>В проекте уже собраны методы фокусных расстояний, установка и обработка измерений. Остаётся подставить свои отсчёты.</p>
-      <p><a href="{{publicUrl}}/project/c8370ffd-4c5d-4a60-8206-0ecece0ace67">Открыть шаблон «Центрированные оптические системы» в онлайн-редакторе Labkeeper.</a></p>
+      <p><a href="{{publicUrl}}/project/e85f8804-8ba8-48c6-b11c-cff198e5757b">Открыть шаблон «Центрированные оптические системы» в онлайн-редакторе Labkeeper.</a></p>

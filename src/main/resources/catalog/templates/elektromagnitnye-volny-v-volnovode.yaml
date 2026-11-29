@@ -1,6 +1,6 @@
 catalogIndex: 12
 slug: elektromagnitnye-volny-v-volnovode
-projectId: 0f72ca22-951d-4f80-946f-07b998a4fe22
+projectId: 83566815-19b3-4d33-b988-b8c4f392a6d4
 useInWarmup: true
 previewImage: '/assets/img/templates/elektromagnitnye-volny-v-volnovode.png'
 cardTitle: 'Шаблон «Электромагнитные волны в волноводе»'
@@ -88,4 +88,4 @@ sections:
     title: 'Ссылка на шаблон'
     html: |2-
       <p>В проекте уже собраны теория, установка и графики зонда. Остаётся подставить свои измерения.</p>
-      <p><a href="{{publicUrl}}/project/0f72ca22-951d-4f80-946f-07b998a4fe22">Открыть шаблон «Электромагнитные волны в волноводе» в онлайн-редакторе Labkeeper.</a></p>
+      <p><a href="{{publicUrl}}/project/83566815-19b3-4d33-b988-b8c4f392a6d4">Открыть шаблон «Электромагнитные волны в волноводе» в онлайн-редакторе Labkeeper.</a></p>

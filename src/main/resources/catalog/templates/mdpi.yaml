@@ -1,6 +1,6 @@
 catalogIndex: 4
 slug: mdpi
-projectId: b07135ee-b778-4b28-a7b9-a5797cc03584
+projectId: 0e5620ac-1f05-4af4-bb67-a8cdf3679271
 previewImage: '/assets/img/templates/mdpi.png'
 cardTitle: 'Шаблон статьи издательства MDPI'
 cardDescription: >-
@@ -268,4 +268,4 @@ sections:
     title: 'Ссылка на актуальный шаблон статьи'
     html: |2-
       <p>Используйте готовый актуальный шаблон для издательства MDPI.</p>
-      <p><a href="{{publicUrl}}/project/b07135ee-b778-4b28-a7b9-a5797cc03584">Открыть шаблон научной статьи для издательства MDPI в онлайн-редакторе Labkeeper.</a></p>
+      <p><a href="{{publicUrl}}/project/0e5620ac-1f05-4af4-bb67-a8cdf3679271">Открыть шаблон научной статьи для издательства MDPI в онлайн-редакторе Labkeeper.</a></p>

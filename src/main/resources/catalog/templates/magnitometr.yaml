@@ -1,6 +1,6 @@
 catalogIndex: 16
 slug: magnitometr
-projectId: bc66e8d3-c148-42d3-8c7a-e6ca685aefb7
+projectId: 929d803c-450b-419e-9f7d-f8b7abb5eb72
 useInWarmup: true
 previewImage: '/assets/img/templates/magnitometr.png'
 cardTitle: 'Шаблон «Магнитометр»'
@@ -85,4 +85,4 @@ sections:
     title: 'Ссылка на шаблон'
     html: |2-
       <p>В проекте уже собраны описание установки, две таблицы отклонений и выводы. Остаётся подставить свои измерения.</p>
-      <p><a href="{{publicUrl}}/project/bc66e8d3-c148-42d3-8c7a-e6ca685aefb7">Открыть шаблон «Магнитометр» в онлайн-редакторе Labkeeper.</a></p>
+      <p><a href="{{publicUrl}}/project/929d803c-450b-419e-9f7d-f8b7abb5eb72">Открыть шаблон «Магнитометр» в онлайн-редакторе Labkeeper.</a></p>

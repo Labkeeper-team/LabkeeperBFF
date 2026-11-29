@@ -1,6 +1,6 @@
 catalogIndex: 8
 slug: rezyume-1
-projectId: 13b541d5-bc6e-4526-85b8-b4e3cdc0910b
+projectId: 4d33ab60-2da9-496e-aaa4-da26ecccc2cc
 previewImage: '/assets/img/templates/rezyume-1.png'
 cardTitle: 'Шаблон «Резюме 1»'
 cardDescription: >-
@@ -110,4 +110,4 @@ sections:
     title: 'Ссылка на шаблон'
     html: |2-
       <p>В проекте уже собраны класс <code>curve</code>, стилевой файл, библиография и учебный PDF. Остаётся подставить свои данные.</p>
-      <p><a href="{{publicUrl}}/project/13b541d5-bc6e-4526-85b8-b4e3cdc0910b">Открыть шаблон «Резюме 1» в онлайн-редакторе Labkeeper.</a></p>
+      <p><a href="{{publicUrl}}/project/4d33ab60-2da9-496e-aaa4-da26ecccc2cc">Открыть шаблон «Резюме 1» в онлайн-редакторе Labkeeper.</a></p>

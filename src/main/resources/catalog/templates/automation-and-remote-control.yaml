@@ -1,6 +1,6 @@
 catalogIndex: 2
 slug: automation-and-remote-control
-projectId: 13b2a3a8-a288-42fc-a1b7-10e72e46add9
+projectId: 8769d371-3856-43eb-a6ab-697adc2a8955
 previewImage: '/assets/img/templates/automation-and-remote-control.png'
 cardTitle: 'Английский LaTeX-шаблон «Автоматика и телемеханика»'
 cardDescription: >-
@@ -250,4 +250,4 @@ sections:
     html: |2-
       <p>Используйте готовый актуальный шаблон для журнала «Автоматика и телемеханика», чтобы сфокусироваться
       на сути вашего исследования.</p>
-      <p><a href="{{publicUrl}}/project/13b2a3a8-a288-42fc-a1b7-10e72e46add9">Открыть шаблон научной статьи журнала «Автоматика и телемеханика» в онлайн-редакторе Labkeeper.</a></p>
+      <p><a href="{{publicUrl}}/project/8769d371-3856-43eb-a6ab-697adc2a8955">Открыть шаблон научной статьи журнала «Автоматика и телемеханика» в онлайн-редакторе Labkeeper.</a></p>
