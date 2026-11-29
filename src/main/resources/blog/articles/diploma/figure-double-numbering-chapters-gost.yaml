@@ -136,6 +136,7 @@ sections:
                               <p>В готовом PDF отобразится номер: <em>«на рисунке 2.1»</em>. Чтобы он
       стал кликабельной ссылкой, подключите в преамбуле пакет <code>hyperref</code>, например
       <code>\usepackage[hidelinks]{hyperref}</code>.</p>
+      <p>Общие настройки подписей и русские названия кликабельных ссылок рассмотрены в примере <a href="/blog/latex-caption-cleveref-cross-references">caption и cleveref</a>.</p>
 tips:
   - title: 'Склонение слова «рисунок»'
     html: |2-
