@@ -69,7 +69,7 @@ sections:
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
           <pre><code>\documentclass[12pt,a4paper,answers]{exam}</code></pre>
       </div>
-      <p>Задание с баллами пишется так: <code>\question[2] Решите уравнение ...</code></p>
+      <p>Задание с баллами пишется так: <code>\question[2] Решите уравнение ...</code> Баллы подписываются сокращением «б.», поэтому число может быть любым.</p>
   - id: source
     title: 'Источник и лицензия'
     html: |2-

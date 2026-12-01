@@ -40,6 +40,8 @@ toc:
     title: 'Какие команды править'
   - id: compile
     title: 'Компиляция и проверка'
+  - id: source
+    title: 'Источник и лицензия'
   - id: link
     title: 'Ссылка на шаблон'
 sections:
@@ -52,7 +54,7 @@ sections:
           <li>Слева замените учебный образец, справа смотрите PDF.</li>
       </ol>
       <p>Это не одностраничное резюме на вакансию, а многостраничное академическое CV.
-      Класс документа — <code>curve</code> Ляньцзы Лим, опции <code>a4paper</code>, <code>11pt</code>, <code>english</code> и <code>skipsamekey</code>.
+      Класс документа — <code>curve</code> Дидье Верна, шаблон на его основе сделала LianTze Lim. Опции класса: <code>a4paper</code>, <code>11pt</code>, <code>english</code> и <code>skipsamekey</code>.
       Оформление рубрик лежит в <code>settings.sty</code>, список работ — в <code>own-bib.bib</code>.</p>
   - id: description
     title: 'Что видно в PDF'
@@ -71,7 +73,7 @@ sections:
   - id: commands
     title: 'Какие команды править'
     html: |2-
-      <p>Шапка, фото и порядок разделов задаются в главном файле. Своё имя в списке литературы перечисляют в <code>\mynames</code>: там, где в имени пробел, в .bib нужна команда <code>\bibnamedelima</code>, после последнего имени пробела быть не должно.</p>
+      <p>Шапка, фото и порядок разделов задаются в главном файле. Своё имя в списке литературы перечисляют в <code>\mynames</code>: там, где в имени пробел, в <code>\mynames</code> пишут <code>\bibnamedelima</code>, между инициалами <code>\bibnamedelimi</code>, после последнего имени пробела быть не должно.</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
           <pre><code>\documentclass[a4paper,skipsamekey,11pt,english]{curve}
@@ -85,8 +87,10 @@ sections:
         {\LARGE\bfseries\sffamily Your Name Here, Ph.D.}
         \makefield{\faEnvelope[regular]}{\href{mailto:example@gmail.com}{\texttt{example@gmail.com}}}
       }
+      \begin{fullonly}
       \photo[r]{photo}
       \photoscale{0.13}
+      \end{fullonly}
 
       \makerubric{employment}
       \makerubric{education}
@@ -96,18 +100,23 @@ sections:
       </div>
       <ul>
           <li>Фото выводится только при <code>\includecomment{fullonly}</code>. В образце комментарий включён, файл называется <code>photo</code>. Чтобы убрать фото, поставьте <code>\excludecomment{fullonly}</code>.</li>
-          <li>Шрифты: Cochineal для текста, Cabin для шапки, Inconsolata (zi4) для ссылок. На pdfLaTeX подключается <code>fontenc</code>, на XeLaTeX и LuaLaTeX — <code>fontspec</code>.</li>
+          <li>Шрифты: Cochineal для текста, Cabin для имени в шапке и заголовков рубрик, Inconsolata (zi4) для ссылок. На pdfLaTeX подключается <code>fontenc</code>, на XeLaTeX и LuaLaTeX — <code>fontspec</code>.</li>
           <li>Поля и цвета в образце закомментированы. Поля задают через <code>\geometry</code>, цвета линий — <code>SwishLineColour</code> и <code>MarkerColour</code>, маркер пункта — <code>\prefixmarker</code>.</li>
           <li>Сортировка библиографии <code>ydnt</code>: сначала новые работы. Префикс URL в стиле IEEE заменён на <code>\textsc{url}</code>.</li>
+          <li>Для русского текста добавьте опцию класса <code>russian</code> после <code>english</code> и замените <code>\usepackage[T1]{fontenc}</code> на <code>\usepackage[T1,T2A]{fontenc}</code>. Служебные слова в библиографии тоже станут русскими.</li>
           <li>Китайский текст можно включить пакетом <code>ctex</code>, для него нужен XeLaTeX. В образце строка закомментирована.</li>
       </ul>
   - id: compile
     title: 'Компиляция и проверка'
     html: |2-
-      <p>Нажмите кнопку компиляции в Labkeeper. Список литературы собирается biblatex, поэтому после правок <code>own-bib.bib</code> дождитесь готового PDF, а не промежуточного прохода.</p>
+      <p>Нажмите кнопку компиляции в Labkeeper. Список литературы собирается biblatex, поэтому после правок <code>own-bib.bib</code> просто скомпилируйте проект: все проходы выполняются автоматически.</p>
       <p>Проверьте шапку, что своё имя выделено в публикациях, и что длинные названия журналов не вылезают за поле. Если резюме нужно на одну страницу, удалите рубрику публикаций: для неакадемического отклика она обычно лишняя.</p>
+  - id: source
+    title: 'Источник и лицензия'
+    html: |2-
+      <p>Шаблон — <a href="https://www.overleaf.com/latex/templates/a-customised-curve-cv/mvmbhkwsnmwv" rel="nofollow">A Customised CurVe CV</a>, автор LianTze Lim, лицензия CC BY 4.0. Класс <code>curve</code> — Didier Verna, LPPL.</p>
   - id: link
     title: 'Ссылка на шаблон'
     html: |2-
-      <p>В проекте уже собраны класс <code>curve</code>, стилевой файл, библиография и учебный PDF. Остаётся подставить свои данные.</p>
+      <p>В проекте уже есть стилевой файл <code>settings.sty</code>, библиография и учебный образец, класс <code>curve</code> установлен на сервере. Остаётся подставить свои данные.</p>
       <p><a href="{{publicUrl}}/project/4d33ab60-2da9-496e-aaa4-da26ecccc2cc">Открыть шаблон «Резюме 1» в онлайн-редакторе Labkeeper.</a></p>

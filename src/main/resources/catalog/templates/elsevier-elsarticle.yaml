@@ -69,7 +69,7 @@ sections:
   - id: commands
     title: 'Числовые ссылки или «автор–год»'
     html: |2-
-      <p>Главный файл проекта — <code>elsarticle-template-num.tex</code> с числовыми ссылками. Рядом лежит <code>elsarticle-template-harv.tex</code> со ссылками «автор–год»: чтобы использовать его, скопируйте его содержимое в <code>main.tex</code>.</p>
+      <p>Основной документ — образец <code>elsarticle-template-num.tex</code> с числовыми ссылками. В файлах проекта лежит <code>elsarticle-template-harv.tex</code> со ссылками «автор–год»: чтобы использовать его, замените текст основного документа его содержимым.</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
           <pre><code>\documentclass[preprint,12pt]{elsarticle}
@@ -80,11 +80,11 @@ sections:
   - id: compile
     title: 'Компиляция и проверка'
     html: |2-
-      <p>Нажмите кнопку компиляции в Labkeeper. Документ собирается через pdfLaTeX. Список литературы записан прямо в файле в окружении <code>thebibliography</code>, отдельный запуск BibTeX не нужен.</p>
+      <p>Нажмите кнопку компиляции в Labkeeper. Документ собирается через pdfLaTeX. Список литературы записан прямо в файле в окружении <code>thebibliography</code>, отдельный запуск BibTeX не нужен. Чтобы перейти на BibTeX, добавьте .bib и замените окружение на <code>\bibliographystyle{elsarticle-num}</code> и <code>\bibliography{имя_файла}</code>.</p>
   - id: source
     title: 'Источник и лицензия'
     html: |2-
-      <p>Шаблоны <code>elsarticle-template-num.tex</code> и <code>elsarticle-template-harv.tex</code> взяты из пакета <a href="https://ctan.org/pkg/elsarticle" rel="nofollow">elsarticle</a> на CTAN без изменений. Пакет распространяется по лицензии LPPL версии 1.3 или новее.</p>
+      <p>Шаблоны <code>elsarticle-template-num.tex</code> и <code>elsarticle-template-harv.tex</code> взяты из пакета <a href="https://ctan.org/pkg/elsarticle" rel="nofollow">elsarticle</a> на CTAN с исправленной меткой таблицы. Пакет распространяется по лицензии LPPL версии 1.3 или новее.</p>
   - id: link
     title: 'Ссылка на шаблон'
     html: |2-

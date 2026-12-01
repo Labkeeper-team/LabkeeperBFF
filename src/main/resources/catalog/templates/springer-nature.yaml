@@ -44,6 +44,8 @@ toc:
     title: 'Компиляция и проверка'
   - id: submit
     title: 'Отправка статьи в редакцию журнала'
+  - id: source
+    title: 'Источник и лицензия'
   - id: link
     title: 'Ссылка на актуальный шаблон статьи'
 sections:
@@ -58,7 +60,7 @@ sections:
   - id: description
     title: 'Описание шаблона научной статьи с примерами'
     html: |2-
-      <p>Самая первая команда <code>\documentclass[]{sn-jnl}</code> и набор его параметров шаблона (файла sn-article.tex) определяет стиль отображения документа. Вы можете изменить заданное по умолчанию значение, раскомментировав необходимое.</p>
+      <p>Команда <code>\documentclass[]{sn-jnl}</code> с набором параметров определяет стиль отображения документа. Вы можете изменить заданное по умолчанию значение, раскомментировав необходимое.</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
           <pre><code>%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
@@ -108,6 +110,11 @@ sections:
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
           <pre><code>%%==================================%%
+      %% Sample for unstructured abstract %%
+      %%==================================%%
+
+      \abstract{The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. Authors are advised to check the author instructions for the journal they are submitting to for word limits and if structural elements like subheadings, citations, or equations are permitted.}
+
       %%================================%%
       %% Sample for structured abstract %%
       %%================================%%
@@ -199,10 +206,11 @@ sections:
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
           <pre><code>\begin{figure}[h]
       \centering
-      \includegraphics[width=0.9\textwidth]{fig.eps}
+      \includegraphics[width=0.9\textwidth]{example-image-a}
       \caption{This is a widefig. This is an example of long caption this is an example of long caption  this is an example of long caption this is an example of long caption}\label{fig1}
       \end{figure}</code></pre>
       </div>
+      <p>pdfLaTeX в Labkeeper не конвертирует EPS: добавляйте PDF, PNG или JPG.</p>
       <p><strong>Алгоритмы, программные коды и листинги</strong></p>
       <p>Для оформления алгоритмов в LaTeX используются пакеты algorithm, algorithmicx и algpseudocode в следующем формате:</p>
       <div class="article-code">
@@ -274,10 +282,11 @@ sections:
       end;
       Write('Case insensitive ');
       Write('Pascal keywords.');
-      \end{lstlisting}</code></pre>
+      \end{lstlisting}
+      \end{minipage}</code></pre>
       </div>
       <p><strong>Декларация</strong></p>
-      <p>Согласно «Инструкции для авторов» журнала, в который вы подаете рукопись, Ваша рукопись должна содержать следующие подразделы под общим заголовком Declarations:</p>
+      <p>Некоторые журналы требуют раздел Declarations. Если по «Инструкции для авторов» вашего журнала он нужен, включите следующие подразделы (для неприменимых — «Not applicable»):</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
           <pre><code>\begin{itemize}
@@ -292,7 +301,7 @@ sections:
       \end{itemize}</code></pre>
       </div>
       <p><strong>Библиография</strong></p>
-      <p>Список литературы подключается файлом к рукописи.</p>
+      <p>Список литературы подключается файлом <code>sn-bibliography.bib</code>; BibTeX запускается при сборке. Стиль задаётся опцией класса, файл .bst должен лежать в корне проекта.</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
           <pre><code>\bibliography{sn-bibliography}% common bib file
@@ -321,7 +330,11 @@ sections:
   - id: submit
     title: 'Отправка статьи в редакцию журнала'
     html: |2-
-      <p>Скачайте проект и отправьте в редакцию согласно разделу «Руководство для авторов» на сайте выбранного Вами журнала издательства Springer Nature.</p>
+      <p>Скачайте проект и отправьте в редакцию согласно разделу «Руководство для авторов» на сайте выбранного Вами журнала издательства Springer Nature. Издательство считает самым надёжным вставить содержимое .bbl вместо <code>\bibliography{…}</code>.</p>
+  - id: source
+    title: 'Источник и лицензия'
+    html: |2-
+      <p>Шаблон взят у Springer Nature (<a href="https://www.overleaf.com/latex/templates/springer-nature-latex-template/myxmhdsbzkyd" rel="nofollow">страница на Overleaf</a>) и изменён для Labkeeper. Класс <code>sn-jnl.cls</code> и стили библиографии распространяются по лицензии <a href="https://www.latex-project.org/lppl/lppl-1-3c/" rel="nofollow">LPPL</a>.</p>
   - id: link
     title: 'Ссылка на актуальный шаблон статьи'
     html: |2-

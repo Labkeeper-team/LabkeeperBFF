@@ -44,6 +44,8 @@ toc:
     title: 'Компиляция и проверка'
   - id: submit
     title: 'Отправка статьи в редакцию журнала'
+  - id: source
+    title: 'Источник и лицензия'
   - id: link
     title: 'Ссылка на актуальный шаблон статьи'
 sections:
@@ -59,17 +61,16 @@ sections:
     title: 'Описание шаблона научной статьи с примерами'
     html: |2-
       <p><strong>Преамбула и выбор журнала</strong></p>
-      <p>Самая первая строка шаблона (файла template.tex) определяет стиль отображения документа:</p>
+      <p>Первая команда шаблона определяет стиль отображения документа:</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX варианты опций класса документа</span></div>
           <pre><code>\documentclass[journal,article,submit,moreauthors]{Definitions/mdpi}
-      %\documentclass[preprints,article,accept,moreauthors]{Definitions/mdpi}
-      %\documentclass[preprints,article,submit,oneauthor]{Definitions/mdpi}</code></pre>
+      %\documentclass[preprints,article,submit,moreauthors]{Definitions/mdpi}</code></pre>
       </div>
       <ul>
           <li><code>journal</code> — заменяется на короткий код нужного издания MDPI;</li>
           <li><code>article</code> — <a href="https://www.mdpi.com/about/article_types">указывается тип рукописи</a>;</li>
-          <li><code>submit</code> — отображает макет для этапа рецензирования, после принятия укажите <code>accept</code>;</li>
+          <li><code>submit</code> — отображает макет для этапа рецензирования, после принятия статьи редакция сама заменит опцию на <code>accept</code> (для сборки с ней нужны ещё логотипы журнала, которых в проекте нет);</li>
           <li><code>moreauthors</code> — замените на <code>oneauthor</code>, если вы единственный автор.</li>
       </ul>
       <p><strong>Название и ORCID</strong></p>
@@ -117,15 +118,11 @@ sections:
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
           <pre><code>\setcounter{section}{-1} %% Remove this when starting to work on the template.</code></pre>
       </div>
-      <p><strong>Разделы и подразделы с капитализацией</strong></p>
+      <p><strong>Разделы и подразделы</strong></p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
           <pre><code>\subsection{Subsection}
       \subsubsection{Subsubsection}</code></pre>
-      </div>
-      <div class="article-code">
-          <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
-          <pre><code>\newcommand{\orcidauthorA}{0000-0000-0000-000X}</code></pre>
       </div>
       <p><strong>Списки</strong></p>
       <div class="article-code">
@@ -223,6 +220,7 @@ sections:
       % References, variant B: internal bibliography
       %=====================================</code></pre>
       </div>
+      <p>Для варианта A добавьте .bib, раскомментируйте <code>\bibliography{имя_файла}</code> и удалите списки варианта B: BibTeX запускается при сборке.</p>
       <p>Пример списка библиографии (variant B) в формате ACS</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX ACS</span></div>
@@ -264,6 +262,10 @@ sections:
       <p>Скачайте проект и отправьте в редакцию согласно разделу
       <a href="https://www.mdpi.com/authors">«Руководство для авторов»</a>
       на сайте издательства MDPI.</p>
+  - id: source
+    title: 'Источник и лицензия'
+    html: |2-
+      <p>Шаблон основан на <a href="https://www.overleaf.com/latex/templates/mdpi-article-template/fcpwsspfzsph" rel="nofollow">MDPI Article Template</a> с Overleaf, автор MDPI, лицензия <a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow">CC BY 4.0</a>. Для Labkeeper шаблон изменён. Логотип MDPI — товарный знак издательства.</p>
   - id: link
     title: 'Ссылка на актуальный шаблон статьи'
     html: |2-

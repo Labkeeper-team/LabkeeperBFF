@@ -85,16 +85,16 @@ sections:
       %rmp,
       ]{revtex4-2}</code></pre>
       </div>
-      <p><code>reprint</code> имитирует итоговую вёрстку журнала в две колонки, <code>preprint</code> даёт рукопись в одну колонку. Опции <code>pra</code>, <code>prb</code>, <code>rmp</code> выбирают конкретный журнал.</p>
+      <p><code>reprint</code> имитирует итоговую вёрстку журнала в две колонки, <code>preprint</code> даёт рукопись в одну колонку. Опции <code>pra</code>, <code>prb</code>, <code>rmp</code> выбирают конкретный журнал. Раскомментируйте одну из них.</p>
   - id: compile
     title: 'Компиляция и проверка'
     html: |2-
       <p>Нажмите кнопку компиляции в Labkeeper. Документ собирается через pdfLaTeX.</p>
-      <p>Список литературы в проекте собран заранее стилем <code>apsrev4-2</code> (файл <code>main.bbl</code>), потому что онлайн-сборка не запускает BibTeX. После изменения <code>apssamp.bib</code> или сносок список сам не обновится: REVTeX выносит сноски в библиографию тоже через BibTeX.</p>
+      <p>Список литературы строится при сборке из <code>apssamp.bib</code> стилем <code>apsrev4-2</code>: BibTeX запускается автоматически. Сноски REVTeX тоже выносит в библиографию через BibTeX, после их изменения достаточно пересобрать проект.</p>
   - id: source
     title: 'Источник и лицензия'
     html: |2-
-      <p>Шаблон — образец <code>apssamp.tex</code> из пакета <a href="https://ctan.org/pkg/revtex" rel="nofollow">REVTeX 4.2</a> (версия 4.2f), подробнее на <a href="https://journals.aps.org/revtex" rel="nofollow">сайте APS</a>. Пакет распространяется по лицензии LPPL.</p>
+      <p>Шаблон — образец <code>apssamp.tex</code> из пакета <a href="https://ctan.org/pkg/revtex" rel="nofollow">REVTeX 4.2</a> (версия пакета 4.2f), подробнее на <a href="https://journals.aps.org/revtex" rel="nofollow">сайте APS</a>. Пакет распространяется по лицензии LPPL.</p>
       <p>Рисунки образца — простые рамки с подписью в формате EPS. Для сборки через pdfLaTeX они воссозданы в PDF с теми же размерами и подписями.</p>
   - id: link
     title: 'Ссылка на шаблон'

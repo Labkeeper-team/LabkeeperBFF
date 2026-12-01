@@ -46,6 +46,8 @@ toc:
     title: 'Компиляция и проверка'
   - id: submit
     title: 'Отправка статьи в редакцию журнала'
+  - id: source
+    title: 'Источник и лицензия'
   - id: link
     title: 'Ссылка на актуальный шаблон статьи'
 sections:
@@ -67,7 +69,7 @@ sections:
       Название статьи, информация об авторах, аффилиация.</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
-          <pre><code>\year{2023}
+          <pre><code>\year{2026}
       \title{НАЗВАНИЕ СТАТЬИ ИЛИ ЗАМЕТКИ БЫВАЕТ С ФОРМУЛАМИ $a+b=c$}%
       \thanks{Работа выполнена при финансовой поддержке \dots
       (грант \mbox{№\,\dots}).}
@@ -83,8 +85,8 @@ sections:
       им.~В.А.~Трапезникова РАН, Москва)}</code></pre>
       </div>
       <p>Уделите внимание окружению <code>abstract</code>. В нем указывается аннотация и ключевые слова.
-      Согласно правилам журнала, ключевые слова в LaTeX перечисляются со строчной буквы через запятую,
-      а в самом конце перечисления ставится точка.</p>
+      Аннотация — один абзац до 100 слов, ключевых слов — от 3 до 10. В шаблоне они перечислены через запятую
+      со строчной буквы, в конце стоит точка.</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX аннотация и ключевые слова</span></div>
           <pre><code>\begin{abstract}
@@ -150,11 +152,11 @@ sections:
           <div style="font-weight: bold; color: #1a7f37; margin-bottom: 8px;">Полезный лайфхак</div>
           <p style="margin: 0;">Если в вашей статье много данных из расчетов, вы можете выгрузить их из Excel в формат CSV, загрузить файл в файловый менеджер Labkeeper и автоматически импортировать их в чистые таблицы LaTeX с помощью встроенного пакета <code>pgfplotstable</code>.</p>
       </div>
-      <p>Благодарности, заключение и приложение представлены как заголовки.</p>
+      <p>Заключение, благодарности и приложение представлены как заголовки.</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
-          <pre><code>\section{Благодарности}
-      \section{Заключение}
+          <pre><code>\section{Заключение}
+      \section{Благодарности}
       \appendix{1}</code></pre>
       </div>
       <p>Пример библиографии.</p>
@@ -223,13 +225,13 @@ sections:
       <p>Обратите внимание, что в русскоязычной части появился блок <em>«Предпочтительный раздел журнала»</em>.</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX для англоязычного блока</span></div>
-          <pre><code>\AdditionalInformation{First Author's Surname Name Middle name}{affiliation, position, academic degree, academic title}
+          <pre><code>\AdditionalInformation{First Author's Surname Name Middle name}{affiliation, position, academic degree, academic title}{phone, e-mail, postal address}
 
-      \AdditionalInformation{Second Author's Surname Name Middle name}{affiliation, position, academic degree, academic title}
+      \AdditionalInformation{Second Author's Surname Name Middle name}{affiliation, position, academic degree, academic title}{phone, e-mail, postal address}
 
-      \AdditionalInformation{Third Author's Surname Name Middle name}{affiliation, position, academic degree, academic title}
+      \AdditionalInformation{Third Author's Surname Name Middle name}{affiliation, position, academic degree, academic title}{phone, e-mail, postal address}
 
-      \AdditionalInformation{Fourth Author's Surname Name Middle name}{affiliation, position, academic degree, academic title}
+      \AdditionalInformation{Fourth Author's Surname Name Middle name}{affiliation, position, academic degree, academic title}{phone, e-mail, postal address}
 
       \section*{ARTICLE TITLE}
 
@@ -239,7 +241,7 @@ sections:
       Хххххххххххххх ххх ххххх хххххх х хххххххххххххх ххх ххххххх
       хххх.\\
       \\
-      \textit{Keywrods:} the first keyword, the second keyword, the third keyword.
+      \textit{Keywords:} the first keyword, the second keyword, the third keyword.
       \end{abstract}</code></pre>
       </div>
       <div style="background-color: #f2f9f3; border-left: 4px solid #2da44e; border-radius: 0 6px 6px 0; padding: 16px; margin: 16px 0;">
@@ -257,9 +259,13 @@ sections:
   - id: submit
     title: 'Отправка статьи в редакцию журнала'
     html: |2-
-      <p>Скачайте проект и отправьте в редакцию согласно разделу
-      <a href="http://ait.mtas.ru/ru/submit/">«Руководство для авторов»</a>
-      на сайте журнала «Автоматика и телемеханика».</p>
+      <p>Скачайте PDF и загрузите его через систему Math-Net.Ru, как описано в разделе
+      <a href="https://ait.ipu.ru/submit/for-authors">«Для авторов»</a>
+      на сайте журнала. Исходные файлы LaTeX и рисунки редакция запрашивает после принятия статьи.</p>
+  - id: source
+    title: 'Источник и лицензия'
+    html: |2-
+      <p>Шаблон основан на <a href="https://www.overleaf.com/latex/templates/automation-and-remote-control-ait/tybzzgrykfbz" rel="nofollow">Automation and Remote Control (AiT)</a> с Overleaf, автор Automation and Remote Control AiT, лицензия <a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow">CC BY 4.0</a>. Для Labkeeper шаблон изменён.</p>
   - id: link
     title: 'Ссылка на актуальный шаблон статьи'
     html: |2-

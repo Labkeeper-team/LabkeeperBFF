@@ -65,6 +65,7 @@ sections:
           <li>Аннотация 150–250 слов и ключевые слова.</li>
           <li>Пример разделов, таблицы с размерами заголовков, формулы и рисунка-графика.</li>
           <li>Окружения теорем и доказательств, список литературы в стиле Springer.</li>
+          <li>Блок <code>credits</code>: благодарности и обязательная декларация о конфликте интересов.</li>
       </ul>
   - id: commands
     title: 'Авторы и рисунок'
@@ -79,18 +80,20 @@ sections:
 
       \begin{figure}
       \includegraphics[width=\textwidth]{fig1.eps}
+      \Description{Alternative text for the figure.}
       \caption{A figure caption is always placed below the illustration.}
       \end{figure}</code></pre>
       </div>
+      <p>Команда <code>\Description</code> задаёт альтернативный текст рисунка, в PDF она не печатается. Ставьте её перед <code>\caption</code>, иначе класс запишет текст для следующего рисунка.</p>
   - id: compile
     title: 'Компиляция и проверка'
     html: |2-
       <p>Нажмите кнопку компиляции в Labkeeper. Документ собирается через pdfLaTeX. Рисунок <code>fig1.eps</code> уже сконвертирован в PDF (файл <code>fig1-eps-converted-to.pdf</code>), pdfLaTeX подставляет его автоматически. Свои рисунки лучше добавлять сразу в PDF или PNG.</p>
-      <p>Список литературы записан прямо в файле в окружении <code>thebibliography</code>. Стиль <code>splncs04.bst</code> лежит в проекте на случай перехода на BibTeX.</p>
+      <p>Список литературы записан прямо в файле в окружении <code>thebibliography</code>. Стиль <code>splncs04.bst</code> лежит в проекте для BibTeX, он запускается при сборке: добавьте .bib и замените окружение командами <code>\bibliographystyle{splncs04}</code> и <code>\bibliography{имя_файла}</code>.</p>
   - id: source
     title: 'Источник и лицензия'
     html: |2-
-      <p>Шаблон — <code>samplepaper.tex</code> из архива «LaTeX2e Proceedings Template» на <a href="https://www.springer.com/gp/computer-science/lncs" rel="nofollow">сайте Springer</a>, класс <a href="https://ctan.org/pkg/llncs" rel="nofollow">llncs</a> версии 2.25 из того же архива. Класс распространяется по лицензии CC BY 4.0.</p>
+      <p>Шаблон — <code>samplepaper.tex</code> из архива «LaTeX2e Proceedings Template» на <a href="https://link.springer.com/series/558/information-for-authors-and-editors" rel="nofollow">сайте Springer</a>, класс <a href="https://ctan.org/pkg/llncs" rel="nofollow">llncs</a> версии 2.25 от 03.09.2026 из того же архива (на CTAN — 2.26 от 25.02.2025). Класс распространяется по лицензии CC BY 4.0.</p>
   - id: link
     title: 'Ссылка на шаблон'
     html: |2-

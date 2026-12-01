@@ -16,20 +16,19 @@ related:
   - 'mdpi'
   - 'springer-nature'
   - 'izvestiya-saratov-mmi'
-title: 'LaTeX-шаблон статьи для «Журнал Средневолжского математического общества»'
+title: 'LaTeX-шаблон статьи для «Журнала Средневолжского математического общества»'
 pageTitle: 'Шаблон «Журнал Средневолжского математического общества» — Labkeeper'
 metaDescription: >-
   LaTeX-шаблон статьи для «Журнала Средневолжского математического общества»:
   оформление первой страницы, авторов, формул, рисунков и библиографии.
 breadcrumbTitle: 'Журнал СВМО'
-h1: 'LaTeX-шаблон статьи для «Журнал Средневолжского математического общества»'
+h1: 'LaTeX-шаблон статьи для «Журнала Средневолжского математического общества»'
 datePublished: '2026-10-23'
 dateModified: '2026-10-23'
 readingTime: '4 мин'
 keywords:
   - 'Журнал Средневолжского математического общества LaTeX'
   - 'шаблон svmo'
-  - 'ArxivZhurnalSVMOru'
 sliderTitle: 'Журнал СВМО'
 sliderText: 'LaTeX-шаблон статьи журнала Средневолжского математического общества.'
 sidebarText: 'Откройте шаблон статьи и продолжите его в своём проекте.'
@@ -44,6 +43,8 @@ toc:
     title: 'Компиляция и проверка'
   - id: submit
     title: 'Отправка статьи в редакцию журнала'
+  - id: source
+    title: 'Источник и лицензия'
   - id: link
     title: 'Ссылка на актуальный шаблон статьи'
 sections:
@@ -60,10 +61,10 @@ sections:
     html: |2-
       <p>В редакторе продолжите изменения в поле Файлы. Создайте папку с фамилией первого автора (например, Phamiliya).</p>
       <p>Скопируйте для дальнейшего редактирования содержимое файла <code>Zinina.tex</code>, заменив название (например, <code>Phamiliya.tex</code>), и продолжайте работу в нем.</p>
-      <p>В файле <code>ZhurnalSVMO2020_23_1.tex</code> укажите путь к файлу Вашей рукописи:</p>
+      <p>В редакторе, во втором фрагменте основного документа, укажите путь к файлу Вашей рукописи (файл <code>ZhurnalSVMO2020_23_1.tex</code> не собирается):</p>
       <div class="article-code">
-          <div class="article-code__header"><span class="article-code__lang">LaTeX ZhurnalSVMO2020_23_1.tex</span></div>
-          <pre><code>\input{Phamiliya/Phamiliya.tex} % Образец статьи на расском языке</code></pre>
+          <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
+          <pre><code>\input{Phamiliya/Phamiliya.tex} % Образец статьи на русском языке</code></pre>
       </div>
       <p>Для статьи на русском языке также готовится перевод на английский язык следующих элементов:</p>
       <ul>
@@ -133,8 +134,12 @@ sections:
           <pre><code>---</code></pre>
       </div>
       <div class="article-code">
-          <div class="article-code__header"><span class="article-code__lang">LaTeX дефис</span></div>
+          <div class="article-code__header"><span class="article-code__lang">LaTeX короткое тире</span></div>
           <pre><code>--</code></pre>
+      </div>
+      <div class="article-code">
+          <div class="article-code__header"><span class="article-code__lang">LaTeX дефис</span></div>
+          <pre><code>-</code></pre>
       </div>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX минус</span></div>
@@ -164,8 +169,9 @@ sections:
       <p><strong>Рисунок (простой)</strong></p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX \insertpicturecapscale</span></div>
-          <pre><code>\insertpicturecapscale{pr1_1}{Zinina/3_0-orb.eps}{0.4}{Надстройка над диффеоморфизмом $f_{3,0}$}{Suspension over a diffeomorphism $f_{3,0}$}</code></pre>
+          <pre><code>\insertpicturecapscale{pr1_1}{Zinina/3_0-orb.pdf}{0.4}{Надстройка над диффеоморфизмом $f_{3,0}$}{Suspension over a diffeomorphism $f_{3,0}$}</code></pre>
       </div>
+      <p>Имена файлов чувствительны к регистру, рисунки добавляйте в PDF или PNG. В проекте вместо рисунков образца стоят заглушки.</p>
       <p><strong>Благодарности</strong></p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
@@ -397,10 +403,14 @@ sections:
   - id: submit
     title: 'Отправка статьи в редакцию журнала'
     html: |2-
-      <p>Удалите ненужные файлы в проекте, относящиеся к демонстрационным шаблонным (например, <code>ZhurnalSVMO2020_23_1.tex</code>, <code>ZhurnalSVMO2020_23_1.pdf</code>, папку <code>Zinina</code>).</p>
-      <p>Скачайте проект и отправьте в редакцию согласно разделу <a href="https://journal.svmo.ru/site/index">«Руководство для авторов»</a> на сайте «Журнал Средневолжского математического общества».</p>
+      <p>Удалите ненужные файлы в проекте, относящиеся к демонстрационному шаблону (например, <code>ZhurnalSVMO2020_23_1.tex</code>, <code>ZhurnalSVMO2020_23_1.pdf</code>, папку <code>Zinina</code>).</p>
+      <p>Скачайте проект и отправьте в редакцию согласно разделу <a href="https://journal.svmo.ru/site/index">«Руководство для авторов»</a> на сайте «Журнала Средневолжского математического общества».</p>
+  - id: source
+    title: 'Источник и лицензия'
+    html: |2-
+      <p>Образец — статья С. Х. Зининой и П. И. Починки, Журнал СВМО, 2021, т. 23, № 1, с. 1–11, <a href="https://doi.org/10.15507/2079-6900.23.202101.1-11" rel="nofollow">DOI 10.15507/2079-6900.23.202101.1-11</a>, лицензия <a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow">CC BY 4.0</a>. Файлы изменены для Labkeeper.</p>
   - id: link
     title: 'Ссылка на актуальный шаблон статьи'
     html: |2-
-      <p>Используйте готовый актуальный шаблон для «Журнал Средневолжского математического общества», чтобы сфокусироваться на сути вашего исследования.</p>
-      <p><a href="{{publicUrl}}/project/1a026154-9b7f-4991-8484-2983f592a793">Открыть шаблон научной статьи «Журнал Средневолжского математического общества» в онлайн-редакторе Labkeeper.</a></p>
+      <p>Используйте готовый актуальный шаблон для «Журнала Средневолжского математического общества», чтобы сфокусироваться на сути вашего исследования.</p>
+      <p><a href="{{publicUrl}}/project/1a026154-9b7f-4991-8484-2983f592a793">Открыть шаблон научной статьи «Журнала Средневолжского математического общества» в онлайн-редакторе Labkeeper.</a></p>

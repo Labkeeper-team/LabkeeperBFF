@@ -72,7 +72,6 @@ sections:
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX Заголовок</span></div>
           <pre><code>\rutitle{Наименование статьи}%Строчными буквами (как в предложении)
-      \rutitle{Наименование статьи}%Строчными буквами (как в предложении)
 
       %\thispagestyle{izsc}%не убирать!!!
       \ruauthor{И.~А.~Иванов$^1$, И.~И.~Петров$^2$}%
@@ -149,7 +148,7 @@ sections:
       %Благодарности и источники финансирования работы (если есть);
       \enthanks{This work was supported by the Russian Science Foundation (project No.~00-00-00000)}
 
-      \enforcite{Ivanov~I.~A., Petrov~I.~I. Article title}{\pageref*{Iva_page1}}{\pageref*{Iva_pageN}}{EDN}{ (in Russian)}{}%</code></pre>
+      \enforcite{Ivanov~I.~A., Petrov~I.~I. Article title}{\pageref*{Ivanov_page1}}{\pageref*{Ivanov_pageN}}{EDN}{ (in Russian)}{}%</code></pre>
       </div>
       <p><strong>Раздел Введение и другие нумерованные разделы</strong></p>
       <div class="article-code">
@@ -182,11 +181,12 @@ sections:
       \end{definition}</code></pre>
       </div>
       <p><strong>Рисунки и таблицы</strong></p>
+      <p>Рисунки добавляйте в формате PDF. Для образцов в преамбуле подключены пакет <code>wrapfig</code> и команда <code>\TableWid</code> (ширина таблицы).</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
           <pre><code>\begin{wrapfigure}{o}{60mm}
       \centering
-      \includegraphics[height=55mm]{Iva_fig1.eps}\\
+      \includegraphics[height=55mm]{Iva_fig1.pdf}\\
       \parbox{55mm}{%Размер подписи по ширине рисунка
       \caption{Подпись к рисунку на русском языке (цвет онлайн)\\
       Fig.~\ref*{Iva_fig1}. Подпись к рисунку на английском языке (color online)}
@@ -201,8 +201,8 @@ sections:
       %\captionsetup{labelformat=empty}%Если рисунок в статье только один
       \centering\small
       \begin{tabular}{cp{10mm}c}
-      \includegraphics[height=6cm]{Iva_fig1a.eps}&amp;&amp;
-      \includegraphics[height=6cm]{Iva_fig1b.eps}\\
+      \includegraphics[height=6cm]{Iva_fig1a.pdf}&amp;&amp;
+      \includegraphics[height=6cm]{Iva_fig1b.pdf}\\
       \textsl{а} / \textit{a}&amp;&amp;\textit{б} / \textit{b}
       \end{tabular}\\
       \parbox{130mm}{%Подпись должны быть по ширине рисунка
@@ -225,7 +225,7 @@ sections:
       {\small
       \caption{Название\\
       Title}\label{Метка}
-      {\renewcommand{\arraystretch}{1.3} % чтобы таблица былал посвободнее
+      {\renewcommand{\arraystretch}{1.3} % чтобы таблица была посвободнее
       \begin{tabular}{| c | r |r |r | r |}
       \hline
       \hline
@@ -282,7 +282,7 @@ sections:
       \end{Etwocolbib}%Не убирать!!!</code></pre>
       </div>
       <p>В тексте шаблона приводятся основные отличия в оформлении элементов библиографической записи в русскоязычном и англоязычном блоках.</p>
-      <p>Для поиска DOI редакция рекомендует использовать ресурс <a href="https://apps.crossref.org/SimpleTextQuery">SimpleTextQuery</a>, а для EDN — ресурс индентификации библиографических описаний в платформе <a href="https://www.elibrary.ru/find_edn_list.asp">eLIBRARY.RU</a>.</p>
+      <p>Для поиска DOI редакция рекомендует использовать ресурс <a href="https://apps.crossref.org/SimpleTextQuery">SimpleTextQuery</a>, а для EDN — ресурс идентификации библиографических описаний в платформе <a href="https://www.elibrary.ru/find_edn_list.asp">eLIBRARY.RU</a>.</p>
   - id: compile
     title: 'Компиляция и проверка'
     html: |2-
@@ -291,8 +291,8 @@ sections:
   - id: submit
     title: 'Отправка статьи в редакцию журнала'
     html: |2-
-      <p>Скачайте проект, переименуйте файл так, чтобы имя содержало фамилию первого автора на английском языке (например, Ivanov, Ivanov-Petrov, Ivanov_et_al). Далее следуйте разделу
-      <a href="https://mmi.sgu.ru/ru/pravila-dlya-avtorov">3. Как подать заявку на публикацию</a>
+      <p>Скачайте PDF и исходные файлы. На сайте журнала PDF загружается отдельно с отметкой «Доступно рецензенту», а tex-файл и рисунки — одним архивом. Имя файла должно содержать фамилию первого автора латиницей (например, Ivanov, Ivanov-Petrov, Ivanov_et_al); вместе с рукописью загружается экспертное заключение. Далее следуйте разделу
+      <a href="https://mmi.sgu.ru/ru/pravila-dlya-avtorov">«Правила для авторов»</a>
       на сайте журнала «Известия Саратовского университета».</p>
   - id: link
     title: 'Ссылка на актуальный шаблон статьи'

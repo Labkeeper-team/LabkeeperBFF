@@ -41,6 +41,8 @@ toc:
     title: 'Какие фрагменты править'
   - id: compile
     title: 'Компиляция и проверка'
+  - id: source
+    title: 'Источник и лицензия'
   - id: link
     title: 'Ссылка на шаблон'
 sections:
@@ -52,7 +54,7 @@ sections:
           <li>Создайте проект из шаблона.</li>
           <li>Слева замените таблицы образца, справа смотрите PDF.</li>
       </ol>
-      <p>Класс документа — <code>article</code>, опции <code>a4paper</code> и <code>12pt</code>. Ссылки синие: <code>\hypersetup{colorlinks=true,urlcolor=blue}</code>. Номера формул показывает только <code>\mathtoolsset{showonlyrefs=true}</code>. Округление проекта — до первой значащей цифры.</p>
+      <p>Класс документа — <code>article</code>, опции <code>a4paper</code> и <code>12pt</code>. Ссылки синие: <code>\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}</code>. Номера формул показывает только <code>\mathtoolsset{showonlyrefs=true}</code>. Округление проекта — до первой значащей цифры.</p>
   - id: description
     title: 'Что видно в PDF'
     html: |2-
@@ -67,20 +69,24 @@ sections:
   - id: commands
     title: 'Какие фрагменты править'
     html: |2-
-      <p>Таблица RC-цепи вертикальная и уже содержит сопротивление, координаты фигуры Лиссажу, фазу, котангенс и погрешность.</p>
+      <p>Таблица RC-цепи вертикальная и уже содержит сопротивление, сдвиг и полупериод по осциллографу, фазу, котангенс и погрешность.</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">Расчёт</span></div>
-          <pre><code>table(rc_R_ohm_display, rc_x_display, rc_x0_display, rc_phase_display, rc_cot_display, rc_R_sum_ohm_display, rc_axis_display, rc_cot_uncertainty_display, name_1="$R$, Ом", name_2="$x$", name_3="$x_0$", name_4="$|\psi|$, рад", name_5="$|\cot\psi|$", name_6="$R_{\Sigma}$, Ом", name_7="$R_{\Sigma}\omega C$", name_8="$\sigma_{|\cot\psi|}$", orientation="vertical")</code></pre>
+          <pre><code>table(rc_R_ohm_display, rc_x_display, rc_x0_display, rc_phase_display, rc_cot_display, rc_R_sum_ohm_display, rc_axis_display, rc_cot_uncertainty_display, name_1="$R$, Ом", name_2="$x$, дел.", name_3="$x_0$, дел.", name_4="$|\psi|$, рад", name_5="$|\cot\psi|$", name_6="$R_{\Sigma}$, Ом", name_7="$R_{\Sigma}\omega C$", name_8="$\sigma_{|\cot\psi|}$", orientation="vertical")</code></pre>
       </div>
       <ul>
           <li>Таблица RL повторяет те же столбцы, но седьмой называется <code>R_{\Sigma}/(\omega L)</code>.</li>
-          <li>Таблица RLC содержит <code>R</code>, частоту <code>\nu</code>, координаты, отношение <code>\nu/\nu_0</code> и модуль фазы.</li>
+          <li>Таблица RLC разбита на три части (22 измерения). Она содержит <code>R</code>, частоту <code>\nu</code>, сдвиг и полупериод, отношение <code>\nu/\nu_0</code> и модуль фазы.</li>
           <li>Графики можно собрать и в <code>pgfplots</code>, и в <code>tikz</code>: оба пакета подключены, у <code>pgfplots</code> стоит <code>compat=1.9</code>.</li>
       </ul>
   - id: compile
     title: 'Компиляция и проверка'
     html: |2-
       <p>Нажмите кнопку компиляции в Labkeeper. Проверьте три серии — RC, RL и RLC — и что в обсуждении речь идёт о ваших фазах, а не об образце сентября 2022 года.</p>
+  - id: source
+    title: 'Источник и лицензия'
+    html: |2-
+      <p>Отчёт основан на файлах <a href="https://github.com/BlackSamorez/mipt_lab/tree/HEAD/3.2.1/Sobolevskii_F" rel="nofollow">3.2.1/Sobolevskii_F</a> проекта <a href="https://github.com/BlackSamorez/mipt_lab" rel="nofollow">mipt_lab</a> (Copyright 2020 black_samorez), лицензия <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="nofollow">Apache 2.0</a>. Для Labkeeper отчёт переработан: расчёты, таблицы и графики строятся в самом проекте, изменены текст и выводы. Текст лицензии и сведения об источнике — в файлах <code>LICENSE.txt</code> и <code>SOURCE.txt</code>.</p>
   - id: link
     title: 'Ссылка на шаблон'
     html: |2-

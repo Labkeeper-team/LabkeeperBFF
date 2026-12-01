@@ -4,7 +4,7 @@ projectId: 8769d371-3856-43eb-a6ab-697adc2a8955
 previewImage: '/assets/img/templates/automation-and-remote-control.png'
 cardTitle: 'Английский LaTeX-шаблон «Автоматика и телемеханика»'
 cardDescription: >-
-  Шаблон научной статьи на английском языке для журнала Automation and Remote Control:
+  Шаблон английской версии статьи для журнала Automation and Remote Control:
   авторы, аннотация, формулы, рисунки, теоремы и библиография.
 categories:
   - latex
@@ -19,7 +19,7 @@ related:
 title: 'Журнал «Автоматика и телемеханика»: LaTeX-шаблон для подготовки к публикации статьи на английском языке'
 pageTitle: 'Английский LaTeX-шаблон «Автоматика и телемеханика» — Labkeeper'
 metaDescription: >-
-  LaTeX-шаблон статьи на английском языке для журнала «Автоматика и телемеханика»
+  LaTeX-шаблон английской версии статьи журнала «Автоматика и телемеханика»
   (Automation and Remote Control): формулы, рисунки, теоремы и список литературы.
 breadcrumbTitle: 'Automation and Remote Control'
 h1: 'Журнал «Автоматика и телемеханика»: LaTeX-шаблон для подготовки к публикации статьи на английском языке'
@@ -45,6 +45,8 @@ toc:
     title: 'Компиляция и проверка'
   - id: submit
     title: 'Отправка статьи в редакцию журнала'
+  - id: source
+    title: 'Источник и лицензия'
   - id: link
     title: 'Ссылка на актуальный шаблон статьи'
 sections:
@@ -60,8 +62,9 @@ sections:
     title: 'Описание шаблона, примеры оформления ключевых элементов'
     html: |2-
       <p>Правильное оформление статьи РАН в LaTeX — залог быстрой проверки рукописи рецензентами.
-      Шаблон предназначен для подготовки научной статьи на английском языке для подачи в журнал
-      «Автоматика и телемеханика».</p>
+      Шаблон предназначен для английской версии статьи. Журнал принимает к рассмотрению рукописи
+      на русском языке (для них есть отдельный шаблон), а принятые статьи выходят на английском
+      в Automation and Remote Control.</p>
       <p>Стилевой файл журнала «Автоматика и телемеханика», «Automation and Remote Control» и основной
       tex-файл шаблона ARC-Example.tex содержит привычные для редактирования разделы: название статьи,
       информация об авторах, аффилиация.</p>
@@ -242,9 +245,13 @@ sections:
   - id: submit
     title: 'Отправка статьи в редакцию журнала'
     html: |2-
-      <p>Скачайте проект и отправьте в редакцию согласно разделу
-      <a href="http://ait.mtas.ru/ru/submit/">«Руководство для авторов»</a>
-      на сайте журнала «Автоматика и телемеханика».</p>
+      <p>Порядок подготовки английской версии уточните у редакции. Первая подача (на русском) идёт
+      через Math-Net.Ru в виде PDF, как описано в разделе
+      <a href="https://ait.ipu.ru/submit/for-authors">«Для авторов»</a> на сайте журнала.</p>
+  - id: source
+    title: 'Источник и лицензия'
+    html: |2-
+      <p>Шаблон основан на <a href="https://www.overleaf.com/latex/templates/automation-and-remote-control-ait/tybzzgrykfbz" rel="nofollow">Automation and Remote Control (AiT)</a> с Overleaf, автор Automation and Remote Control AiT, лицензия <a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow">CC BY 4.0</a>. Для Labkeeper шаблон изменён.</p>
   - id: link
     title: 'Ссылка на актуальный шаблон статьи'
     html: |2-

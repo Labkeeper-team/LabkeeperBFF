@@ -65,7 +65,7 @@ sections:
           <li><strong>Титульный лист</strong> с полями для подписи, оценки и даты.</li>
           <li><strong>Содержание</strong> и <strong>введение</strong> с целью и задачами.</li>
           <li>Теоретическая глава с <strong>формулой</strong> и <strong>схемой</strong> на TikZ.</li>
-          <li>Практическая глава с <strong>кодом на C</strong> и <strong>таблицей</strong>, которая сама переносится на следующую страницу.</li>
+          <li>Практическая глава с <strong>кодом на C</strong> и <strong>таблицей</strong>, которая сама переносится на следующую страницу, шапка повторяется.</li>
           <li><strong>Заключение</strong>, <strong>список источников</strong> и <strong>приложение</strong>.</li>
       </ul>
   - id: commands
@@ -83,11 +83,11 @@ sections:
     title: 'Компиляция и список источников'
     html: |2-
       <p>Нажмите кнопку компиляции в Labkeeper. Документ собирается через pdfLaTeX.</p>
-      <p>Список источников собран заранее (файл <code>main.bbl</code>), потому что онлайн-сборка не запускает biber. После изменения <code>refs.bib</code> список сам не обновится.</p>
+      <p>Список источников собирает biber из файла <code>refs.bib</code>. Измените файл и скомпилируйте проект ещё раз — список обновится.</p>
   - id: source
     title: 'Источник и лицензия'
     html: |2-
-      <p>Шаблон основан на проекте <a href="https://github.com/khokm/my-latex-template" rel="nofollow">my-latex-template</a> (Maxim Khokhryakov), лицензия MIT.</p>
+      <p>Шаблон основан на проекте <a href="https://github.com/khokm/my-latex-template" rel="nofollow">my-latex-template</a> (Maxim Khokhryakov), лицензия MIT (текст в файле <code>LICENSE.txt</code>).</p>
       <p>Для онлайн-редактора шаблон переведён с XeLaTeX на pdfLaTeX, стиль и макросы перенесены в главный файл, minted заменён на listings, пример текста заменён.</p>
   - id: link
     title: 'Ссылка на шаблон'

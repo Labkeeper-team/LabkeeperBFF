@@ -83,7 +83,9 @@ sections:
       \item&lt;4-&gt; Второй пункт.
       \end{itemize}
 
-      \uncover&lt;5-&gt;{\item Первый пункт.}</code></pre>
+      \begin{itemize}
+      \uncover&lt;5-&gt;{\item Первый пункт.}
+      \end{itemize}</code></pre>
       </div>
       <p>Чтобы всё на слайдах появлялось по шагам, раскомментируйте <code>\beamerdefaultoverlayspecification{&lt;+-&gt;}</code>.</p>
   - id: compile
@@ -93,7 +95,7 @@ sections:
   - id: source
     title: 'Источник и лицензия'
     html: |2-
-      <p>Шаблон — русская версия решения <code>conference-ornate-20min</code> из документации пакета <a href="https://ctan.org/pkg/beamer" rel="nofollow">beamer</a> версии 3.78 (<a href="https://github.com/josephwright/beamer" rel="nofollow">репозиторий</a>). Тексты слайдов и комментарии переведены на русский, структура и команды сохранены. Шаблон распространяется по лицензии GPL-2 с разрешением автора свободно копировать и изменять его.</p>
+      <p>Шаблон — русская версия решения <code>conference-ornate-20min</code> из документации пакета <a href="https://ctan.org/pkg/beamer" rel="nofollow">beamer</a> версии 3.78 (<a href="https://github.com/josephwright/beamer" rel="nofollow">репозиторий</a>), автор решения — Till Tantau (2004). Тексты слайдов и комментарии переведены на русский, структура и команды сохранены. Шаблон распространяется по лицензии GPL-2 с разрешением автора свободно копировать и изменять его.</p>
   - id: link
     title: 'Ссылка на шаблон'
     html: |2-

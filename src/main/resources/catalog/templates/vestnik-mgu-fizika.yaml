@@ -96,7 +96,7 @@ sections:
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
           <pre><code>\begin{abstract}
-      Аннотация должна кратно отражать постановку задачи, суть статьи и основные результаты.
+      Аннотация должна кратко отражать постановку задачи, суть статьи и основные результаты.
       \end{abstract}
 
       \pacs{номера PACS см. \href{https://ufn.ru/ru/pacs/}{https://ufn.ru/ru/pacs/}}\par
@@ -173,7 +173,7 @@ sections:
       {} &amp; 1~минута &amp; 3~минуты \\ \cline{2-3}
       $^{11}$C &amp; 13 &amp; 37 \\ \hline
       $^{13}$N~&amp; 58 &amp; 1.6$\times10^2 $ \\ \hline
-      $^{15}$O &amp; 9.0$\times10^2 $ &amp; 2.0$\times$103 \\ \hline
+      $^{15}$O &amp; 9.0$\times10^2 $ &amp; 2.0$\times10^3$ \\ \hline
       $^{30}$P &amp; 12 &amp; 27 \\ \hline
       $^{34m}$Cl &amp; 9 &amp; 26.5 \\ \hline
       $^{38}$K &amp; 40 &amp; 1.1$\times10^2 $ \\ \hline
@@ -185,11 +185,12 @@ sections:
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX includegraphics</span></div>
           <pre><code>\begin{figure}[b]
-      \includegraphics{fig_1}% Вот как импортировать EPS art
+      \includegraphics[width=0.4\textwidth]{example-image-a}% Замените на имя своего файла
       \caption{\label{fig:epsart} Подпись к рисунку. Подписи к рисункам
       нумеруются автоматически.}
       \end{figure}</code></pre>
       </div>
+      <p>Для рисунков используйте PDF, PNG или JPG.</p>
       <p><strong>Благодарность и финансирование</strong></p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>

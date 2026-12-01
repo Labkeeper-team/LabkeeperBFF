@@ -40,6 +40,8 @@ toc:
     title: 'Какие фрагменты править'
   - id: compile
     title: 'Компиляция и проверка'
+  - id: source
+    title: 'Источник и лицензия'
   - id: link
     title: 'Ссылка на шаблон'
 sections:
@@ -62,7 +64,7 @@ sections:
           <li><strong>Ход работы.</strong> Проводимость через отношение амплитуд, через разность фаз на низких и высоких частотах, через изменение индуктивности, затем отношение магнитных полей.</li>
           <li><strong>Вывод.</strong></li>
       </ul>
-      <p>Отношение амплитуд в образце записано как <code>\frac{\abs{H_1}}{\abs{H_0}} = c \cdot \frac{U}{\nu I} = c \xi</code> с меткой <code>eq:otnoshenie_amplitud</code>. Векторные величины набраны пакетом <code>physics</code> с опцией <code>arrowdel</code>.</p>
+      <p>Отношение амплитуд в образце записано как <code>\frac{\abs{H_1}}{\abs{H_0}} = c \cdot \frac{U}{\nu I} = c \xi</code> с меткой <code>eq:otnoshenie_amplitud</code>. Векторы набраны командой <code>\vb*</code> пакета <code>physics</code>, опция <code>arrowdel</code> добавляет стрелку к ∇.</p>
   - id: commands
     title: 'Какие фрагменты править'
     html: |2-
@@ -83,12 +85,16 @@ sections:
       <ul>
           <li>Замените автора и подписи к рисункам. Файлы рисунков лежат в <code>images/</code>, имена в <code>\includegraphics</code> менять не нужно, если картинки те же.</li>
           <li>Числа измерений правят в вычислительных блоках рядом с текстом. В PDF попадают только видимые фрагменты.</li>
-          <li>Подписи «Скин-эффект в полупространстве», «Эл-магнитные поля в цилиндре», «Стенка цилиндра» и «Установка» уже стоят у рисунков.</li>
+          <li>Подписи «Скин-эффект в полупространстве», «Электромагнитные поля в цилиндре», «Стенка цилиндра» и «Установка» уже стоят у рисунков.</li>
       </ul>
   - id: compile
     title: 'Компиляция и проверка'
     html: |2-
       <p>Нажмите кнопку компиляции в Labkeeper. Проверьте, что все четыре рисунка нашлись, формулы с <code>\vb*</code> и <code>\abs</code> собрались и что в выводе стоит проводимость, посчитанная по вашим точкам, а не по образцу.</p>
+  - id: source
+    title: 'Источник и лицензия'
+    html: |2-
+      <p>Отчёт основан на файлах <a href="https://github.com/BlackSamorez/mipt_lab/tree/HEAD/3.7.1/Gyoletsyan_A" rel="nofollow">3.7.1/Gyoletsyan_A</a> проекта <a href="https://github.com/BlackSamorez/mipt_lab" rel="nofollow">mipt_lab</a> (Copyright 2020 black_samorez), лицензия <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="nofollow">Apache 2.0</a>. Для Labkeeper отчёт переработан: расчёты, таблицы и графики строятся в самом проекте, изменены текст и выводы. Текст лицензии и сведения об источнике — в файлах <code>LICENSE.txt</code> и <code>SOURCE.txt</code>.</p>
   - id: link
     title: 'Ссылка на шаблон'
     html: |2-

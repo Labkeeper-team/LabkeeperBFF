@@ -81,16 +81,16 @@ sections:
       \acmYear{2018}
       \acmDOI{XXXXXXX.XXXXXXX}</code></pre>
       </div>
-      <p>Команды прав и сведения о конференции заменяются значениями, которые ACM присылает после заполнения формы прав.</p>
+      <p>Команды прав и сведения о конференции заменяются значениями, которые ACM присылает после заполнения формы прав. Для двойного слепого рецензирования добавьте опцию <code>anonymous</code>.</p>
   - id: compile
     title: 'Компиляция и проверка'
     html: |2-
       <p>Нажмите кнопку компиляции в Labkeeper. Документ собирается через pdfLaTeX.</p>
-      <p>Список литературы в проекте собран заранее стилем <code>ACM-Reference-Format</code> (файл <code>main.bbl</code>), потому что онлайн-сборка не запускает BibTeX. После изменения <code>sample-base.bib</code> список сам не обновится.</p>
+      <p>Список литературы строится при сборке из <code>sample-base.bib</code> стилем <code>ACM-Reference-Format</code>: BibTeX запускается автоматически, после изменения базы достаточно пересобрать проект.</p>
   - id: source
     title: 'Источник и лицензия'
     html: |2-
-      <p>Шаблон — образец <code>sample-sigconf.tex</code> пакета <a href="https://ctan.org/pkg/acmart" rel="nofollow">acmart</a> версии 2.12 (<a href="https://github.com/borisveytsman/acmart" rel="nofollow">репозиторий</a>). Эта версия совпадает с классом в TeX Live, на котором работает сборка Labkeeper. Подробнее о подготовке статьи — на <a href="https://authors.acm.org/proceedings/production-information/preparing-your-article-with-latex" rel="nofollow">сайте ACM</a>. Пакет распространяется по лицензии LPPL версии 1.3 или новее.</p>
+      <p>Шаблон — образец <code>sample-sigconf.tex</code> пакета <a href="https://ctan.org/pkg/acmart" rel="nofollow">acmart</a> (<a href="https://github.com/borisveytsman/acmart" rel="nofollow">репозиторий</a>). В сборке Labkeeper (TeX Live 2025) установлен acmart 2.16; на CTAN есть более новые версии, проверьте требования конференции. Подробнее о подготовке статьи — на <a href="https://authors.acm.org/proceedings/production-information/preparing-your-article-with-latex" rel="nofollow">сайте ACM</a>. Пакет распространяется по лицензии LPPL версии 1.3 или новее. Образец в проекте изменён и переименован, исходник <code>samples.dtx</code> лежит на CTAN.</p>
   - id: link
     title: 'Ссылка на шаблон'
     html: |2-
