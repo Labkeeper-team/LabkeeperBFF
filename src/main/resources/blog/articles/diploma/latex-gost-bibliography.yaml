@@ -5,14 +5,14 @@ title: 'Как быстро оформить список литературы �
 pageTitle: 'Список литературы по ГОСТ 7.0.5 в LaTeX: оформление без ошибок — Labkeeper'
 metaDescription: |2-
   Как оформить библиографию по ГОСТ 7.0.5 в LaTeX онлайн: записи по ГОСТ Р 7.0.100 в
-  thebibliography, ссылки [1, с. 45] и biblatex-gost для локальной сборки.
+  thebibliography, ссылки [1, с. 45] и biblatex-gost с Biber.
 ogDescription: |2-
   Пошаговый гайд по оформлению библиографии по ГОСТ 7.0.5 в LaTeX онлайн: записи по ГОСТ Р
   7.0.100, ссылки на страницы и список через thebibliography.
 twitterDescription: 'Пошаговый гайд по оформлению библиографии ГОСТ 7.0.5 в LaTeX онлайн.'
 schemaDescription: |2-
   Пошаговый гайд по оформлению библиографии по ГОСТ 7.0.5 в LaTeX: записи по ГОСТ Р 7.0.100-2018,
-  ссылки на страницы, список через thebibliography и biblatex-gost для локальной сборки.
+  ссылки на страницы, список через thebibliography и biblatex-gost с Biber.
 breadcrumbTitle: |2-
   Список литературы
                                   по ГОСТ 7.0.5 в LaTeX
@@ -46,9 +46,9 @@ readingTime: '10 мин'
 cardTitle: 'Как быстро оформить список литературы по ГОСТ 7.0.5 в LaTeX без ошибок'
 cardDescription: |2-
   Пошаговый гайд: записи по ГОСТ Р 7.0.100 в thebibliography, ссылки на страницы, порядок
-  источников и biblatex-gost для локальной сборки.
+  источников и biblatex-gost с Biber.
 sliderTitle: 'Список литературы по&nbsp;ГОСТ 7.0.5'
-sliderText: 'Записи по ГОСТ в thebibliography, ссылки на страницы и biblatex-gost для локальной сборки.'
+sliderText: 'Записи по ГОСТ в thebibliography, ссылки на страницы и biblatex-gost с Biber.'
 sidebarImageAlt: 'Онлайн-редактор LaTeX Labkeeper'
 sidebarText: |2-
   Оформляйте список литературы по&nbsp;ГОСТ в&nbsp;онлайн-редакторе Labkeeper: ссылки
@@ -69,7 +69,7 @@ toc:
   - id: 'numeric'
     title: 'Ссылки в тексте: [1] и [1, с. 45]'
   - id: 'authoryear'
-    title: 'Для локальной установки: biblatex-gost'
+    title: 'Автоматический список: biblatex-gost и Biber'
   - id: 'sorting'
     title: 'Порядок источников и сортировка'
   - id: 'tips'
@@ -101,15 +101,9 @@ sections:
       затем иностранные» —
                                   требование отдельных вузов.</p>
                               <div class="article-note">
-                                  <strong>💡 Как это работает в Labkeeper:</strong> онлайн-редактор
-      собирает PDF через
-                                  pdfLaTeX, а Biber и BibTeX на сервере пока не запускаются. Поэтому
-      основной способ в этой
-                                  статье — окружение <code>thebibliography</code>, где каждая запись
+                                  <strong>💡 Как это работает в Labkeeper:</strong> онлайн-редактор запускает Biber и BibTeX при сборке PDF, поэтому работают и <code>thebibliography</code>, и <code>biblatex-gost</code> с файлом .bib в проекте. Самый простой способ — окружение <code>thebibliography</code>, где каждая запись
       оформлена вручную по
-                                  ГОСТ Р 7.0.100-2018. Настройка <code>biblatex-gost</code> вынесена в
-      отдельный раздел для
-                                  локальной установки TeX Live или MiKTeX.
+                                  ГОСТ Р 7.0.100-2018. Настройка <code>biblatex-gost</code> вынесена в отдельный раздел.
                               </div>
   - id: 'package'
     title: 'Оформление списка литературы в LaTeX по ГОСТ: thebibliography'
@@ -215,16 +209,10 @@ sections:
       иллюстраций и
                                       таблиц</a>.</p>
   - id: 'authoryear'
-    title: 'Для локальной установки: biblatex-gost'
+    title: 'Автоматический список: biblatex-gost и Biber'
     html: |2-
                               <div class="article-note">
-                                  <strong>⚠️ Только для локальной сборки.</strong> Пакет
-      <code>biblatex-gost</code> работает
-                                  вместе с программой Biber, а в Labkeeper Biber пока не запускается:
-      без него команды
-                                  <code>\cite</code> дают «[?]», а список остаётся пустым. Настройка
-      ниже подойдёт для TeX Live
-                                  или MiKTeX на компьютере. Подробнее о связке biblatex и Biber — в
+                                  <strong>💡 Нужен Biber.</strong> Загрузите <code>references.bib</code> в проект: Biber запустится при сборке. Подробнее о связке biblatex и Biber — в
       статье о <a
                                      
       href="/blog/biblatex-biber-advanced-bibliography-management">продвинутом управлении
@@ -302,10 +290,10 @@ sections:
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX</span></div>
-                                  <pre><code>% Ссылка в скобках: (Иванов, 2023)
+                                  <pre><code>% Ссылка в скобках: [Иванов, Петров, 2023]
       \parencite{ivanov2023}
 
-      % Ссылка в тексте: Иванов (2023) показал, что...
+      % Ссылка в тексте: Иванов, Петров (2023) показали, что...
       \textcite{ivanov2023}
 
       % Только год: 2023
@@ -323,7 +311,7 @@ sections:
                                   вузов, поэтому сверяйтесь с требованиями кафедры.</p>
                               <p>В <code>thebibliography</code> порядок задаёте вы сами: LaTeX
       нумерует записи так, как они
-                                  стоят в окружении. При локальной сборке с biblatex порядок задаёт
+                                  стоят в окружении. С biblatex порядок задаёт
       параметр
                                   <code>sorting</code>:</p>
                               <div class="article-table-wrapper">
@@ -359,8 +347,7 @@ sections:
                                   </table>
                               </div>
                               <p>Если методичка требует алфавитный порядок с кириллическими записями
-      перед латинскими, задайте
-                                  сортировку по автору и русскую локаль:</p>
+      перед латинскими, задайте сортировку по автору и правило, которое ставит записи с <code>langid = {russian}</code> первыми:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX</span></div>
@@ -369,9 +356,12 @@ sections:
           style=gost-numeric,
           sorting=nty,
           language=auto,
-          autolang=other,
-          sortlocale=ru_RU   % кириллица перед латиницей
-      ]{biblatex}</code></pre>
+          autolang=other
+          ]{biblatex}
+          % записи с langid = {russian} идут перед остальными
+          \DeclareSourcemap{\maps[datatype=bibtex]{\map{
+            \step[fieldsource=langid, match=russian, final]
+            \step[fieldset=presort, fieldvalue=a]}}}</code></pre>
                               </div>
   - id: 'tips'
     title: 'Практические советы'
@@ -383,8 +373,7 @@ sections:
                                           <h3>Используйте Zotero для экспорта</h3>
                                           <p>Менеджер источников Zotero умеет экспортировать
       библиотеку в формат
-                                              <code>.bib</code> — это пригодится при локальной сборке
-      с biblatex. После
+                                              <code>.bib</code> — такой файл подключают к biblatex. После
                                               экспорта проверьте поле <code>langid</code> у
       русскоязычных источников.</p>
                                       </div>
@@ -411,9 +400,7 @@ sections:
       строку
                                               <code>\item[] \textbf{Нормативные правовые акты}</code>:
       она не получит номер, а
-                                              нумерация записей останется сквозной. При локальной
-      сборке с biblatex
-                                              используйте
+                                              нумерация записей останется сквозной. С biblatex используйте
       <code>\printbibliography[keyword=normative]</code> и поле
                                               <code>keywords</code> в .bib-записях.</p>
                                       </div>

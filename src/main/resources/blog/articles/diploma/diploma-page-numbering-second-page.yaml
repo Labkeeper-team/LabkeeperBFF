@@ -121,7 +121,8 @@ sections:
       \clearpage
 
       % СТРАНИЦА 3: Введение (цифра 3)
-      \section{Введение}
+      \section*{\centering ВВЕДЕНИЕ}
+      \addcontentsline{toc}{section}{ВВЕДЕНИЕ}
       ...
       \end{document}</code></pre>
                               </div>
@@ -176,7 +177,8 @@ editorExample:
     \newpage
     \tableofcontents
     \newpage
-    \section{Введение}
+    \section*{\centering ВВЕДЕНИЕ}
+    \addcontentsline{toc}{section}{ВВЕДЕНИЕ}
     Титульный лист считается страницей 1, но номер на нем не печатается, а содержание получает номер
     2.
     \section{Методика}

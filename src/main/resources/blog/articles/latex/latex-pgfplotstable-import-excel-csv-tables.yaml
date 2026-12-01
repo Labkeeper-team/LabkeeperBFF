@@ -121,13 +121,10 @@ sections:
       class="article-code__lang">LaTeX Округление и ГОСТ запятая</span></div>
                                   <pre><code>\pgfplotstabletypeset[
           col sep=comma,
-          every numeric column/.style={
-              precision=2,
-              fixed,
-              dec sep align,
-              /pgf/number format/use comma, % десятичная запятая при выводе
-              set thousands separator={\,}
-          }
+          fixed, precision=2,
+          dec sep align,
+          use comma,       % десятичная запятая при выводе
+          1000 sep={\,}    % тонкий пробел между тысячами
       ]{experiment.csv}</code></pre>
                               </div>
                               <p>Без опции <code>use comma</code> pgfplotstable выводит десятичную
@@ -142,7 +139,8 @@ sections:
       class="article-code__lang">LaTeX CSV из русского Excel</span></div>
                                   <pre><code>\pgfplotstabletypeset[col sep=semicolon, read comma as period,
         /pgf/number format/use comma]{data.csv}</code></pre>
-                              </div>
+        </div>
+        <p>Файл должен быть в UTF-8: CSV в кодировке Windows-1251 с русскими буквами остановится с ошибкой <code>Invalid UTF-8 byte sequence</code>. Сохраняйте в UTF-8 без BOM: с BOM стиль <code>columns/имя</code> не сработает для первого столбца.</p>
   - id: 'styling-booktabs'
     title: 'Профессиональная стилизация: шапка, границы и округление'
     html: |2-

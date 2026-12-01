@@ -195,6 +195,9 @@ sections:
       \captionsetup{labelsep=endash}
       \captionsetup[table]{justification=raggedright,singlelinecheck=false}
       \addto\captionsrussian{\renewcommand{\figurename}{Рисунок}}
+      \usepackage{titlesec} % заголовки полужирным с абзацного отступа
+      \titleformat{\section}{\normalfont\bfseries}{\thesection}{1ex}{}
+      \titlespacing*{\section}{\parindent}{12pt}{12pt}
 
       \begin{document}
 
@@ -459,6 +462,9 @@ editorExample:
     \captionsetup{labelsep=endash}
     \captionsetup[table]{justification=raggedright,singlelinecheck=false}
     \addto\captionsrussian{\renewcommand{\figurename}{Рисунок}}
+    \usepackage{titlesec} % заголовки полужирным с абзацного отступа
+    \titleformat{\section}{\normalfont\bfseries}{\thesection}{1ex}{}
+    \titlespacing*{\section}{\parindent}{12pt}{12pt}
 
     \begin{document}
 

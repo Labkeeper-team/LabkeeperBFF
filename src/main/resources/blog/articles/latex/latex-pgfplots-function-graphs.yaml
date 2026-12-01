@@ -146,12 +146,9 @@ sections:
                                   <pre><code>\begin{axis}[
           xlabel={Температура $T$, $^\circ\text{C}$},
           ylabel={Давление $P$, кПа},
-          scatter,
-          only marks,
-          mark=square*,
-          mark size=2.5pt
-      ]
-          \addplot coordinates {
+          legend pos=north west
+          ]
+          \addplot[only marks, mark=square*, mark size=2.5pt] coordinates {
               (20, 101.3)
               (30, 104.2)
               (40, 108.1)
@@ -199,7 +196,7 @@ tips:
     html: |2-
       <p>Для отображения доверительных интервалов добавьте <code>error bars/y dir=both, error bars/y
       explicit</code> к команде <code>\addplot</code> и передайте значения погрешности через
-      координаты <code>+- (dy)</code>.</p>
+      координаты: <code>(x, y) +- (0, dy)</code>.</p>
   - title: 'Логарифмические шкалы'
     html: |2-
       <p>Для амплитудно-частотных характеристик и графиков в логарифмическом масштабе замените

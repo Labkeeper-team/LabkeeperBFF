@@ -282,12 +282,12 @@ sections:
           <div class="article-code__header"><span
       class="article-code__lang">LaTeX</span></div>
           <pre><code>\begin{lstlisting}[language=C++, caption={Сортировка слиянием}, label={lst:merge}]
-      // первая часть кода
+      // (*@первая часть кода@*)
       \end{lstlisting}
 
       \noindent Продолжение листинга~\ref{lst:merge}
       \begin{lstlisting}[language=C++, firstnumber=last]
-      // вторая часть кода
+      // (*@вторая часть кода@*)
       \end{lstlisting}</code></pre>
       </div>
       <p>Если код занимает несколько страниц, его лучше целиком вынести в приложение: см. статью о <a

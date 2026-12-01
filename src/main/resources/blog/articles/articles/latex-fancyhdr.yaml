@@ -160,9 +160,7 @@ sections:
   - id: 'journal'
     title: 'Готовый шаблон колонтитулов научного журнала'
     html: |2-
-                              <p>Пример полной конфигурации для статьи (в больших работах и <a
-      href="/blog/latex-dissertation">диссертациях ВАК</a> колонтитулы также могут обрамляться
-      рамками, а для инженерных записок — <a href="/blog/latex-eskd">штампами ЕСКД</a>):</p>
+                              <p>Пример полной конфигурации для статьи (в <a href="/blog/latex-dissertation">диссертациях ВАК</a> колонтитул проще — только номер страницы вверху по центру, а инженерные записки оформляют с <a href="/blog/latex-eskd">рамками и штампами ЕСКД</a>):</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX</span></div>

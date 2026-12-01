@@ -85,8 +85,7 @@ sections:
               <thead><tr><th>Параметр</th><th>Диссертация</th><th>Автореферат</th></tr></thead>
               <tbody>
                   <tr><td>Объём</td><td>Стандартом не ограничен (обычно 100–200&nbsp;с.)</td><td>По
-      Положению (п.&nbsp;25): для кандидатской — до 1 печатного листа, для гуманитарных
-      и общественных наук — до 1,5; для докторской — до 2 и до 3 соответственно</td></tr>
+      Положению (п.&nbsp;25): для кандидатской — до 1 авторского листа, для гуманитарных и общественных наук — до 1,5; для докторской — до 2 и до 2,5 соответственно (авторский лист — 40&nbsp;000 знаков с пробелами)</td></tr>
                   <tr><td>Формат</td><td>A4</td><td>Обычно A5 (148&nbsp;×&nbsp;210&nbsp;мм)</td></tr>
                   <tr><td>Шрифт</td><td>12–14&nbsp;пт, обычно Times New Roman</td><td>Обычно
       10–12&nbsp;пт</td></tr>
@@ -105,8 +104,7 @@ sections:
           </table>
       </div>
       <p>Параметры полей, отступа и нумерации приведены по разделу 5.3 ГОСТ Р 7.0.11-2011 (номер
-      страницы — п.&nbsp;5.3.8). Шрифт и интервал стандарт формулирует как рекомендацию, поэтому
-      в таблице указаны обычные значения.</p>
+      страницы — п.&nbsp;5.3.8). Полуторный интервал и размер шрифта 12–14&nbsp;пт диссертации — требования п.&nbsp;5.3.6, гарнитуру стандарт не называет. Для автореферата указаны обычные значения.</p>
       <div class="article-note">
           <strong>⚠️ Важно:</strong> диссертационный совет может вводить дополнительные требования.
       Перед началом вёрстки изучите требования конкретного совета на сайте организации.
@@ -146,6 +144,7 @@ sections:
 
       \begin{document}
           \include{titlepage}      % Титульный лист
+          \setcounter{page}{2}     % Страница 1 — титульный лист
           \tableofcontents         % «Оглавление»
           \include{intro}          % Введение (без номера)
           \include{chapter1}       % Глава 1
@@ -156,7 +155,7 @@ sections:
           \include{glossary}       % Словарь терминов
           \input{biblio}           % Список литературы: окружение thebibliography
           \include{illustrations}  % Список иллюстративного материала
-          \appendix
+          \appendix\renewcommand{\thechapter}{\Asbuk{chapter}}
           \include{appendix-a}     % Приложение А
       \end{document}</code></pre>
       </div>
@@ -164,9 +163,7 @@ sections:
       стандартный <code>report</code> принимает только 10, 11 и 12&nbsp;пт и пишет в лог
       <code>Unused global option(s): [14pt]</code>. Пакет <code>cmap</code> нужен, чтобы текст из PDF
       копировался без кракозябр — иначе файл плохо проходит проверку на заимствования. Файл
-      <code>biblio.tex</code> содержит окружение <code>thebibliography</code>: Biber и BibTeX
-      в Labkeeper пока не запускаются, поэтому записи набираются вручную (как — в <a
-      href="/blog/latex-gost-bibliography">руководстве по библиографии по ГОСТ</a>).</p>
+      <code>biblio.tex</code> содержит окружение <code>thebibliography</code>: записи можно набрать вручную (как — в <a href="/blog/latex-gost-bibliography">руководстве по библиографии по ГОСТ</a>) или подключить .bib через biblatex и Biber.</p>
   - id: 'headings'
     title: 'Введение, главы и заголовки'
     html: |-
@@ -185,12 +182,11 @@ sections:
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
           <pre><code>\usepackage{titlesec}
       \titleformat{\chapter}[block]{\normalfont\bfseries\filcenter}
-        {Глава~\thechapter.}{0.5em}{}
+        {\chaptertitlename~\thechapter.}{0.5em}{}
       \titleformat{name=\chapter,numberless}[block]{\normalfont\bfseries\filcenter}{}{0pt}{}
       \titlespacing{\chapter}{0pt}{0pt}{14pt}</code></pre>
       </div>
-      <p>Настройку заголовков разделов и подразделов с абзацного отступа подробно разбирает статья
-      об <a href="/blog/latex-diploma-gost#headings">оформлении диплома по ГОСТ в LaTeX</a>.</p>
+      <p>В диссертации заголовки разделов тоже ставят посередине страницы (п.&nbsp;5.3.5), в отличие от диплома, где их пишут с абзацного отступа (см. статью об <a href="/blog/latex-diploma-gost#headings">оформлении диплома по ГОСТ в LaTeX</a>).</p>
   - id: 'autoreferat'
     title: 'Шаблон автореферата ВАК'
     html: |-
@@ -320,8 +316,7 @@ sections:
       \end{document}</code></pre>
       </div>
       <p>Шифр и название специальности берите из номенклатуры научных специальностей 2021 года:
-      например, «1.2.2. Математическое моделирование, численные методы и комплексы программ». Объём
-      проверяйте по PDF: для кандидатской в большинстве отраслей — до одного печатного листа.
+      например, «1.2.2. Математическое моделирование, численные методы и комплексы программ». Объём считайте в знаках с пробелами: для кандидатской в большинстве отраслей — до одного авторского листа (40&nbsp;000 знаков).
       В списке публикаций сначала обычно идут статьи из перечня ВАК и индексируемых баз, затем
       остальные работы; записи по ГОСТ набираются вручную, как и основной список литературы.</p>
   - id: 'layout'
@@ -427,9 +422,7 @@ sections:
       noopener" target="_blank">Russian-Phd-LaTeX-Dissertation-Template</a> на GitHub. В нём уже
       собраны диссертация, автореферат и презентация, настроены титул и списки по ГОСТ.</p>
       <p>Шаблон рассчитан на локальную сборку: список литературы он по умолчанию строит через
-      biblatex и Biber, а проект состоит из десятков файлов. В Labkeeper не запускаются ни Biber,
-      ни BibTeX, поэтому без переделки списка литературы под <code>thebibliography</code> этот
-      шаблон там не соберётся; целиком в Labkeeper мы его не проверяли. Если вы работаете локально
+      biblatex и Biber, а проект состоит из десятков файлов. Biber и BibTeX в Labkeeper запускаются, но целиком этот шаблон мы в нём не проверяли. Если вы работаете локально
       — это хорошая отправная точка, а для онлайн-сборки удобнее каркас из этой статьи.</p>
   - id: 'tips'
     title: 'Практические советы'
@@ -489,10 +482,10 @@ sections:
       <p>Нет, ГОСТ Р 7.0.11 рамок не предусматривает. Номер страницы ставят посередине верхнего
       поля.</p>
       <h3>Какой объём автореферата кандидатской?</h3>
-      <p>По Положению о присуждении учёных степеней — до одного печатного листа, для гуманитарных
+      <p>По Положению о присуждении учёных степеней — до одного авторского листа (40&nbsp;000 знаков с пробелами), для гуманитарных
       и общественных наук — до 1,5.</p>
       <h3>Можно ли собрать диссертацию в Labkeeper целиком?</h3>
-      <p>Да, если список литературы набран в <code>thebibliography</code> и сборка укладывается
+      <p>Да, если сборка укладывается
       в 60&nbsp;секунд. Для большого проекта разбейте текст на файлы и облегчите рисунки.</p>
 editorExample:
   latex: |-
@@ -514,10 +507,12 @@ editorExample:
     % Заголовки глав: «Глава 1. Название» обычным кеглем, по центру
     \usepackage{titlesec}
     \titleformat{\chapter}[block]{\normalfont\bfseries\filcenter}
-      {Глава~\thechapter.}{0.5em}{}
+      {\chaptertitlename~\thechapter.}{0.5em}{}
     \titleformat{name=\chapter,numberless}[block]{\normalfont\bfseries\filcenter}{}{0pt}{}
     \titlespacing{\chapter}{0pt}{0pt}{14pt}
-    \titleformat{\section}{\normalfont\bfseries}{\thesection}{0.5em}{}
+    \titleformat{\section}{\normalfont\bfseries\filcenter}{\thesection}{0.5em}{}
+    \usepackage{titletoc}
+    \titlecontents{chapter}[0pt]{}{Глава~\thecontentslabel.\enspace}{}{\titlerule*[0.6em]{.}\contentspage}
     \usepackage[hidelinks]{hyperref}
     \usepackage[russian]{cleveref}
     \crefname{equation}{формула}{формулы}
@@ -525,6 +520,7 @@ editorExample:
     \crefname{table}{таблица}{таблицы}
     \crefname{chapter}{глава}{главы}
     \begin{document}
+    \setcounter{page}{2} % страница 1 — титульный лист
     \tableofcontents
     \chapter*{Введение}
     \addcontentsline{toc}{chapter}{Введение}

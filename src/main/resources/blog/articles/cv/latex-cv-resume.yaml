@@ -75,7 +75,7 @@ sections:
       гранты и патенты.</p>
                               <p>Использование <strong>шаблона академического резюме latex
       онлайн</strong> подчеркивает вашу техническую грамотность и обеспечивает безупречный внешний вид
-      документа при подаче заявки в аспирантуру или на гранты (РНФ, Erasmus, Fulbright).</p>
+      документа при подаче заявки в аспирантуру или на гранты (например, РНФ).</p>
   - id: 'moderncv'
     title: 'Класс moderncv: стили и цветовые темы'
     html: |2-
@@ -89,9 +89,9 @@ sections:
       class="article-code__lang">LaTeX</span></div>
                                   <pre><code>\documentclass[11pt,a4paper,sans]{moderncv}
 
-      % Выбор стиля и цвета
-      \moderncvstyle{classic}
+      % Цвет задаётся до стиля, иначе он не применится
       \moderncvcolor{blue}
+      \moderncvstyle{classic}
 
       \usepackage[scale=0.8]{geometry}
       \usepackage[T2A]{fontenc}
@@ -106,8 +106,8 @@ sections:
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX</span></div>
                                   <pre><code>\documentclass[11pt,a4paper,sans]{moderncv}
-      \moderncvstyle{banking}
       \moderncvcolor{blue}
+      \moderncvstyle{banking}
       \usepackage[T2A]{fontenc}
       \usepackage[utf8]{inputenc}
       \usepackage[russian]{babel}
@@ -164,9 +164,7 @@ sections:
   - id: 'publications'
     title: 'Список публикаций без BibTeX'
     html: |2-
-                              <p>Пакеты <code>bibentry</code> и <code>multibib</code> берут записи из
-      .bib-файла через BibTeX, а в Labkeeper BibTeX пока не запускается: вместо записей получатся
-      пустые места и «[?]». Оформите публикации вручную командами <code>\cvitem</code> или
+                              <p>Список можно собрать из .bib-файла проекта: Labkeeper запускает BibTeX при сборке, а пакет <code>multibib</code> разделит статьи и доклады. Если публикаций немного, проще оформить их вручную командами <code>\cvitem</code> или
       нумерованным списком: по ГОСТ для российских грантов и диссоветов, по APA — для зарубежных
       университетов (как оформить запись по ГОСТ, смотрите в <a
       href="/blog/latex-gost-bibliography">статье о списке литературы по ГОСТ</a>):</p>
@@ -207,8 +205,8 @@ sections:
 editorExample:
   latex: |2-
     \documentclass[11pt,a4paper,sans]{moderncv}
-    \moderncvstyle{classic}
     \moderncvcolor{blue}
+    \moderncvstyle{classic}
     \usepackage[T2A]{fontenc}
     \usepackage[utf8]{inputenc}
     \usepackage[russian]{babel}

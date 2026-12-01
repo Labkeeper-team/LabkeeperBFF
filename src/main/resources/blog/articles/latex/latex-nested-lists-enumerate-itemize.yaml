@@ -221,9 +221,7 @@ sections:
       \begin{itemize}[label=\checkmark]  \item галочка (нужен amssymb) \end{itemize}
       \begin{itemize}[label={}]          \item без маркера \end{itemize}</code></pre>
       </div>
-      <p>Пунктуация по&nbsp;ГОСТ: если список продолжает предложение, пункты начинают со&nbsp;строчной
-      буквы, в&nbsp;конце каждого ставят точку с&nbsp;запятой, в&nbsp;конце последнего — точку.
-      Если пункты — законченные предложения, их пишут с&nbsp;прописной буквы и&nbsp;заканчивают точкой.</p>
+      <p>Пунктуация: если список продолжает предложение, пункты начинают со&nbsp;строчной буквы. По&nbsp;ГОСТ 7.32-2017 (п.&nbsp;6.4.6) простые перечисления отделяют запятой, сложные — точкой с&nbsp;запятой; после последнего пункта ставят точку. Вне ГОСТ действует обычное правило: если пункты — законченные предложения, их пишут с&nbsp;прописной буквы и&nbsp;заканчивают точкой.</p>
   - id: 'enumitem-power'
     title: 'Компактные списки: опция nosep'
     html: |-
@@ -276,7 +274,7 @@ sections:
       \setlist[itemize]{label=---}</code></pre>
       </div>
       <p>Для&nbsp;<code>enumerate</code> то же самое: <code>\renewlist{enumerate}{enumerate}{9}</code>
-      и&nbsp;метки уровней через <code>\setlist[enumerate,5]{label=\arabic*.}</code> и&nbsp;так далее.
+      и&nbsp;сразу метка для всех уровней: <code>\setlist[enumerate]{label=\arabic*.}</code>. Команда <code>\renewlist</code> сбрасывает и&nbsp;метки первых четырёх уровней, без них сборка остановится с&nbsp;ошибкой <code>Undefined label</code>. Метку отдельного уровня меняют после этого: <code>\setlist[enumerate,2]{label=\asbuk*)}</code> (нужен <code>\AddEnumerateCounter</code>).
       Но если понадобилось больше четырёх уровней, текст обычно лучше разбить на&nbsp;подразделы.</p>
   - id: 'faq'
     title: 'Частые вопросы'

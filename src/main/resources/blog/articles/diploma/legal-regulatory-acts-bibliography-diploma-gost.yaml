@@ -134,8 +134,7 @@ sections:
     title: 'Как разделить список литературы на разделы в LaTeX'
     html: |2-
                               <p>Фильтры пакета <code>biblatex</code> вроде
-      <code>\printbibliography[type=legislation]</code> требуют запуска программы Biber, поэтому
-      работают только при локальной сборке. В Labkeeper список собирается окружением
+      <code>\printbibliography[type=legislation]</code> требуют файла .bib и программы Biber (Labkeeper запускает её при сборке). Без .bib список собирают окружением
       <code>thebibliography</code>, а подзаголовки «Нормативные правовые акты» и «Литература» внутри
       него делают строками <code>\item[]</code> без номера. Нумерация записей при этом остается
       сквозной:</p>

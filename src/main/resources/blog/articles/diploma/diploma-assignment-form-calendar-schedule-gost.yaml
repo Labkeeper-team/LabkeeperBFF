@@ -175,17 +175,16 @@ sections:
                               <p>В текстовом процессоре Word линии для подписей (<code>______</code>)
       часто ломаются и съезжают на следующую страницу при смене принтера. В LaTeX и Labkeeper линии
       для рукописных подписей верстаются идеально с помощью команды
-      <code>\rule{4cm}{0.4pt}</code>:</p>
+      <code>\rule{2.8cm}{0.4pt}</code>:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX Сниппет подписи</span></div>
                                   <pre><code>\vspace{1cm}
       \noindent
-      Руководитель ВКР: \rule{4cm}{0.4pt} / И.~И.~Иванов / \hfill «\rule{1cm}{0.4pt}» \rule{2.5cm}{0.4pt} 2026 г.
-
-      \vspace{0.5cm}
-      \noindent
-      Студент-дипломник: \rule{4cm}{0.4pt} / П.~П.~Петров / \hfill «\rule{1cm}{0.4pt}» \rule{2.5cm}{0.4pt} 2026 г.</code></pre>
+      \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}l@{}l@{}r@{}}
+      Руководитель ВКР: & \rule{2.8cm}{0.4pt} & /~И.~И.~Иванов~/ & «\rule{0.8cm}{0.4pt}»~\rule{1.8cm}{0.4pt} 2026~г.\\[0.5cm]
+      Студент-дипломник: & \rule{2.8cm}{0.4pt} & /~П.~П.~Петров~/ & «\rule{0.8cm}{0.4pt}»~\rule{1.8cm}{0.4pt} 2026~г.
+      \end{tabular*}</code></pre>
                               </div>
       <p>Связанный пример расчетов и оформления приведен в статье о
       <a href="/blog/project-network-diagram-critical-path-tikz">сетевом графике и расчете критического пути</a>.</p>

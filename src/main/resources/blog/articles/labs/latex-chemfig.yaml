@@ -223,7 +223,7 @@ sections:
       class="article-code__lang">LaTeX</span></div>
                                   <pre><code>\schemestart
       \chemfig{CH_4} \+ \chemfig{2 O_2}
-      \arrow{-&gt;[$\Delta t$][катализатор]}
+      \arrow{-&gt;[$\Delta t$][катализатор]}[0,2]
       \chemfig{CO_2} \+ \chemfig{2 H_2O}
       \schemestop</code></pre>
                               </div>

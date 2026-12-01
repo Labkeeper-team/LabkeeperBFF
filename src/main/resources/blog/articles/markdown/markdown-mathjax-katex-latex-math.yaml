@@ -260,8 +260,7 @@ sections:
       KaTeX, поэтому команды MathJax вроде <code>\require</code> там не&nbsp;сработают.</p>
       <h3>Работает ли \begin{align} в Markdown?</h3>
       <p>Да, внутри <code>$$ … $$</code> окружения <code>align</code> и&nbsp;<code>aligned</code>
-      понимают и&nbsp;MathJax, и&nbsp;KaTeX. Надёжнее писать <code>aligned</code>: его поддерживают
-      все платформы.</p>
+      понимают и&nbsp;MathJax, и&nbsp;KaTeX. Надёжнее писать <code>aligned</code>: его поддерживают все платформы, а <code>align</code> внутри <code>$$</code> при сборке PDF через LaTeX даёт ошибку <code>Erroneous nesting of equation structures</code>.</p>
       <h3>Как перевести Markdown с формулами в LaTeX или PDF?</h3>
       <p>Pandoc переводит формулы с&nbsp;долларами в&nbsp;LaTeX без изменений:
       <code>pandoc notes.md -s -o notes.tex</code>. В&nbsp;Labkeeper достаточно нажать «Сохранить

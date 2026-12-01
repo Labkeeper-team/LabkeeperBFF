@@ -304,7 +304,7 @@ sections:
       и <code>\providecommand\No{\textnumero}</code> позволяют получить PDF, но вёрстка страниц всё
       равно ломается с ошибкой <code>Output routine didn't use all of \box255</code>.</p>
       <p>Если кафедра выдаёт исправленную версию класса, её можно загрузить в проект как файл
-      <code>.cls</code>. В остальных случаях надёжнее нарисовать рамку и штамп самостоятельно — так,
+      <code>.cls</code>. Рабочий набор строк совместимости (откат ядра пакетом <code>latexrelease</code> и правка вывода рамки) есть в <a href="/templates/poyasnitelnaya-zapiska-eskd">шаблоне пояснительной записки на eskdx</a>. Если класс не обязателен, проще нарисовать рамку и штамп самостоятельно — так,
       как показано выше.</p>
   - id: 'tips'
     title: 'Советы по шрифту, полям и листам без рамки'
@@ -317,9 +317,7 @@ sections:
                   <p>ГОСТ 2.304 предписывает в основной надписи чертёжный шрифт типа А или Б
       с наклоном 75°. В TeX Live такого шрифта нет. Ближайшая замена — наклонить весь штамп:
       поставьте <code>\itshape</code> перед <code>\begin{tikzpicture}</code> внутри
-      <code>\put(0,0){...}</code>. При локальной сборке XeLaTeX можно подключить TTF-шрифт
-      «GOST type A» через <code>fontspec</code>, но в Labkeeper документ собирает только pdfLaTeX,
-      и TTF-шрифты там не подключить. Допустима ли замена, решает нормоконтролёр.</p>
+      <code>\put(0,0){...}</code>. Если выбрать в настройках проекта XeLaTeX, можно загрузить в проект TTF-шрифт «GOST type A»: вместо <code>cmap</code>, <code>fontenc</code> и <code>inputenc</code> подключите <code>fontspec</code> со строкой <code>\setmainfont{CMU Serif}</code>, задайте <code>\newfontfamily\gostfont{имя-файла.ttf}</code> и поставьте <code>\gostfont</code> перед <code>\begin{tikzpicture}</code>. Допустима ли замена, решает нормоконтролёр.</p>
               </div>
           </div>
           <div class="article-tip">

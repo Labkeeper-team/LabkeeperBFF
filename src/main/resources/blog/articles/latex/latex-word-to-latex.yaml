@@ -265,6 +265,7 @@ sections:
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
           <pre><code>\usepackage{longtable,booktabs,array,calc} % таблицы
       \usepackage{graphicx}                      % картинки из media
+      \usepackage{soul}                          % подчёркивание \ul и зачёркивание \st
       \usepackage{hyperref}                      % ссылки \href и \url
       \providecommand{\tightlist}{%              % списки
         \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
@@ -274,7 +275,7 @@ sections:
       с <code>--top-level-division=chapter</code>) и подключите файл в шаблоне через
       <code>\input{body}</code>.</li>
           <li>Введение и заключение переделайте в <code>\chapter*</code>
-      с <code>\addcontentsline</code>, список источников — в <code>thebibliography</code>.</li>
+      с <code>\addcontentsline</code>, список источников — в <code>thebibliography</code> или <code>biblatex</code>.</li>
       </ol>
       <p>Поля, шрифт, заголовки и содержание после этого будут по ГОСТ из шаблона. Подписи
       таблиц и рисунков из тела документа проверьте вручную: Pandoc переносит их как были в Word.</p>
@@ -286,10 +287,7 @@ sections:
               <div class="article-tip__number">1</div>
               <div class="article-tip__content">
                   <h3>Список литературы из Zotero или Mendeley</h3>
-                  <p>Zotero и Mendeley умеют выдавать список в стиле ГОСТ Р 7.0.100-2018 (стиль
-      CSL) готовым текстом. Скопируйте его и вставьте записи в окружение
-      <code>thebibliography</code>: BibTeX и Biber в Labkeeper пока не запускаются, поэтому
-      <code>.bib</code>-файл сам в список не превратится. Как оформить записи, смотрите в <a
+                  <p>Экспортируйте библиотеку из Zotero или Mendeley в <code>.bib</code>, загрузите файл в проект и подключите через <code>biblatex</code> со стилем <code>gost-numeric</code>: Labkeeper запускает Biber и BibTeX при сборке. Если нужен готовый текст, выгрузите список в стиле ГОСТ Р 7.0.100-2018 (CSL) и вставьте записи в <code>thebibliography</code>. Как оформить записи, смотрите в <a
       href="/blog/latex-gost-bibliography">статье о списке литературы по ГОСТ</a>.</p>
               </div>
           </div>

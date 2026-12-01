@@ -101,7 +101,7 @@ sections:
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX</span></div>
                                   <pre><code>\noindent
-      \begin{minipage}[c]{0.52\textwidth}
+      \begin{minipage}[c]{0.66\textwidth}
           \begin{tabular}{|l|c|r|}
               \hline
               \textbf{Параметр} & \textbf{Символ} & \textbf{Значение} \\
@@ -113,7 +113,7 @@ sections:
           \end{tabular}
       \end{minipage}
       \hfill
-      \begin{minipage}[c]{0.44\textwidth}
+      \begin{minipage}[c]{0.3\textwidth}
           \small
           Приведенные в таблице константы соответствуют стандартным атмосферным условиям ($T = 20~^\circ\text{C}$, $P = 101.3$~кПа). Расчет выполнен по формуле сухого трения.
       \end{minipage}</code></pre>

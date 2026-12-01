@@ -155,10 +155,9 @@ tips:
       <p>По умолчанию над стрелкой входа пишется слово «start». Чтобы убрать его или заменить на
       русское «вход», добавьте параметр: <code>initial text={вход}</code> или <code>initial
       text={}</code>.</p>
-  - title: 'Толщина линий переходов'
+  - title: 'Размер наконечников стрелок'
     html: |2-
-      <p>Для полиграфической четкости используйте глобальный модификатор стрелок
-      <code>-Latex[length=3mm, width=2mm]</code>.</p>
+      <p>Размер наконечников задаёт опция <code>-{Latex[length=3mm, width=2mm]}</code> в параметрах <code>\path</code> или <code>tikzpicture</code>. Фигурные скобки обязательны: без них сборка падает из-за запятой. Толщину линий меняют опции <code>thick</code> и <code>very thick</code>.</p>
 editorExample:
   latex: |2-
     \documentclass[a4paper,12pt]{article}

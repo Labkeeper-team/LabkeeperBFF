@@ -190,7 +190,7 @@ sections:
       \renewcommand{\cftchapfont}{\normalfont}
       \renewcommand{\cftchappagefont}{\normalfont}
       \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
-      \setcounter{tocdepth}{2}          % в содержании разделы и подразделы
+      \setcounter{tocdepth}{2}          % разделы, подразделы и пункты; 1 — без пунктов
       \addto\captionsrussian{%
         \renewcommand{\contentsname}{Содержание}%
         \renewcommand{\bibname}{Список использованных источников}}
@@ -302,9 +302,7 @@ sections:
       \usepackage[utf8]{inputenc}
       \usepackage[russian]{babel}</code></pre>
       </div>
-      <p>Пакет <code>cmap</code> обязателен для работы, которую проверяют в «Антиплагиате»
-      и загружают в ЭБС вуза: без него pdfLaTeX со шрифтами в кодировке T2A выдаёт PDF, из которого
-      текст извлекается набором символов вроде «Ââåäåíèå» вместо «Введение».</p>
+      <p>Пакет <code>cmap</code> полезен для работы, которую проверяют в «Антиплагиате» и загружают в ЭБС вуза: он добавляет в PDF таблицы для извлечения текста. В TeX Live 2025, на котором работает Labkeeper, кириллица извлекается и без него.</p>
   - id: 'geometry'
     title: 'Поля страницы по ГОСТ'
     html: |-
@@ -330,8 +328,7 @@ sections:
   - id: 'fonts'
     title: 'Шрифт, межстрочный интервал и абзацный отступ'
     html: |-
-      <p>ГОСТ 7.32-2017 требует шрифт не меньше 12&nbsp;пт и рекомендует Times New Roman. Labkeeper
-      собирает PDF через pdfLaTeX, поэтому системные шрифты вроде Times New Roman ему недоступны.
+      <p>ГОСТ 7.32-2017 требует шрифт не меньше 12&nbsp;пт и рекомендует Times New Roman. По умолчанию Labkeeper собирает PDF через pdfLaTeX, которому системные шрифты вроде Times New Roman недоступны.
       Близкий по рисунку шрифт с кириллицей даёт пакет <code>tempora</code>:</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX (pdfLaTeX)</span></div>
@@ -340,11 +337,9 @@ sections:
       \usepackage{tempora}   % близкий аналог Times New Roman с кириллицей</code></pre>
       </div>
       <p>Пакета <code>pscyr</code> в TeX Live нет, а в <code>mathptmx</code> нет кириллицы: с ним
-      русский текст наберётся другим шрифтом. При локальной сборке XeLaTeX или LuaLaTeX системный
-      шрифт можно подключить напрямую. В Labkeeper этот вариант не работает: pdfLaTeX останавливает
-      сборку с ошибкой «fontspec requires XeTeX or LuaTeX».</p>
+      русский текст наберётся другим шрифтом. Другой путь — XeLaTeX: выберите его в настройках проекта («Компилятор LaTeX»), уберите <code>cmap</code>, <code>fontenc</code>, <code>inputenc</code> и <code>tempora</code> и подключите шрифт через <code>fontspec</code>. В Labkeeper вместо Times New Roman подставляется метрически совместимый Tinos. Под pdfLaTeX такой код останавливается с ошибкой «The fontspec package requires either XeTeX or LuaTeX».</p>
       <div class="article-code">
-          <div class="article-code__header"><span class="article-code__lang">LaTeX (XeLaTeX, только локально)</span></div>
+          <div class="article-code__header"><span class="article-code__lang">LaTeX (XeLaTeX)</span></div>
           <pre><code>\usepackage{fontspec}
       \setmainfont{Times New Roman}
       \setsansfont{Arial}
@@ -481,8 +476,7 @@ sections:
       \end{thebibliography}</code></pre>
       </div>
       <p>С настройками <code>titlesec</code> из раздела о заголовках заголовок выйдет по центру
-      прописными. Записи оформляют по ГОСТ Р 7.0.100-2018 и набирают вручную: BibTeX и Biber
-      в Labkeeper пока не запускаются. Примеры записей — в статьях о <a
+      прописными. Записи оформляют по ГОСТ Р 7.0.100-2018. В шаблоне они набраны вручную; список можно собрать и из .bib-файла через BibTeX или Biber. Примеры записей — в статьях о <a
       href="/blog/latex-gost-bibliography">списке литературы по ГОСТ в LaTeX</a> и <a
       href="/blog/electronic-resources-bibliography-gost-7-0-100">ссылках на электронные
       ресурсы</a>.</p>
@@ -508,15 +502,14 @@ sections:
       \renewcommand{\cftchapfont}{\normalfont}      % главы в содержании не жирные
       \renewcommand{\cftchappagefont}{\normalfont}
       \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}} % точки до номера страницы
-      \setcounter{tocdepth}{2} % разделы и подразделы; 3 — ещё и пункты 1.1.1
+      \setcounter{tocdepth}{2} % разделы, подразделы и пункты 1.1.1; 1 — без пунктов
       \addto\captionsrussian{\renewcommand{\contentsname}{Содержание}}
 
       % --- после \begin{document} ---
       \tableofcontents</code></pre>
       </div>
       <p>Заголовок содержания по ГОСТ — «СОДЕРЖАНИЕ», а babel по умолчанию пишет «Оглавление»: строка
-      с <code>\contentsname</code> это исправляет. Методички обычно требуют в содержании два уровня,
-      поэтому <code>tocdepth</code> равен 2.</p>
+      с <code>\contentsname</code> это исправляет. При <code>tocdepth</code>, равном 2, в содержание входят разделы, подразделы и пункты с заголовками (п. 5.4.1 ГОСТ 7.32-2017). Если методичка требует только два уровня, поставьте 1.</p>
       <p>По ГОСТ 7.32-2017 номер не ставят только на титульном листе: он входит в общую нумерацию,
       но цифру на нём не печатают. В шаблоне титул набран в окружении <code>titlepage</code>, а после
       него стоит <code>\setcounter{page}{2}</code>. Если нумерация должна начинаться с третьего листа
@@ -528,7 +521,7 @@ sections:
     html: |-
       <p>Приложения обозначают заглавными буквами русского алфавита, начиная с А. ГОСТ 7.32-2017
       (п. 6.17) исключает буквы Ё, З, Й, О, Ч, Ъ, Ы, Ь. Стандартная команда <code>\Asbuk</code>
-      из babel их не пропускает: восьмое приложение получит букву З, пятнадцатое — О. Поэтому
+      из babel их не пропускает: восьмое приложение получит букву З, четырнадцатое — О. Поэтому
       в шаблоне свой счётчик <code>\gostAsbuk</code>:</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
@@ -614,9 +607,7 @@ sections:
     title: 'Частые вопросы'
     html: |-
       <h3>Можно ли набрать текст шрифтом Times New Roman в LaTeX онлайн?</h3>
-      <p>В pdfLaTeX — нет, но пакет <code>tempora</code> даёт очень близкий шрифт с кириллицей. Сам
-      Times New Roman подключается только в XeLaTeX или LuaLaTeX через <code>fontspec</code> при
-      локальной сборке.</p>
+      <p>В pdfLaTeX — нет, но пакет <code>tempora</code> даёт очень близкий шрифт с кириллицей. Через <code>fontspec</code> шрифт подключается в XeLaTeX: выберите этот компилятор в настройках проекта. В Labkeeper вместо Times New Roman подставится метрически совместимый Tinos.</p>
       <h3>Как заменить «Оглавление» на «СОДЕРЖАНИЕ»?</h3>
       <p>Добавьте в преамбулу <code>\addto\captionsrussian{\renewcommand{\contentsname}{Содержание}}</code>,
       а прописные буквы даст <code>\MakeUppercase</code> в настройке заголовка (в шаблоне —
@@ -693,7 +684,7 @@ editorExample:
     \renewcommand{\cftchapfont}{\normalfont}
     \renewcommand{\cftchappagefont}{\normalfont}
     \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
-    \setcounter{tocdepth}{2}          % в содержании разделы и подразделы
+    \setcounter{tocdepth}{2}          % разделы, подразделы и пункты; 1 — без пунктов
     \addto\captionsrussian{%
       \renewcommand{\contentsname}{Содержание}%
       \renewcommand{\bibname}{Список использованных источников}}

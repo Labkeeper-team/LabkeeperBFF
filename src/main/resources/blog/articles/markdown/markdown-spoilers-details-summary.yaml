@@ -104,16 +104,16 @@ tips:
       <code>open</code>.</p>
 editorExample:
   markdown: |2-
-    # Experiment notes
+    # Заметки об эксперименте
 
     <details>
-    <summary>Show measurement details</summary>
+    <summary>Показать условия измерений</summary>
 
-    - Temperature: 22 C
-    - Trials: 5
-    - Calibration: completed
+    - Температура: 22 °C
+    - Число опытов: 5
+    - Калибровка: выполнена
 
     </details>
 
-    In the web preview the summary line stays visible while the details are collapsed;
-    in the exported PDF the summary line is dropped and the details are printed as plain text.
+    В превью заголовок спойлера виден всегда. Перед печатью в PDF раскройте спойлер, иначе его
+    содержимое не попадёт на лист. В LaTeX-проекте заголовок пропадёт, а содержимое останется текстом.

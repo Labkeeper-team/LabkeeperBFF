@@ -252,10 +252,7 @@ sections:
       в каталоге Labkeeper: <a href="/templates/mdpi">MDPI</a>, <a
       href="/templates/springer-nature">Springer Nature</a> и <a
       href="/templates/automation-and-remote-control">Automation and Remote Control</a>.</p>
-      <p>Список литературы в Labkeeper собирается окружением <code>thebibliography</code>: сервер не
-      запускает BibTeX, поэтому <code>\bibliographystyle</code> и <code>\bibliography</code>
-      работают только при локальной сборке. Записи оформляйте вручную по стилю журнала, а ссылки
-      ставьте командой <code>\cite</code>.</p>
+      <p>Список литературы можно набрать вручную в <code>thebibliography</code>, как в скелете, или загрузить .bib в файлы проекта и подключить его командами <code>\bibliographystyle</code> и <code>\bibliography</code>: BibTeX запускается при сборке. Ссылки ставьте командой <code>\cite</code>.</p>
   - id: 'results-vs-discussion'
     title: 'Главная ошибка: как не перепутать Results и Discussion'
     html: |2-
@@ -330,12 +327,9 @@ sections:
       <p>Многие журналы ВАК рекомендуют похожую структуру, но жёстко её требуют не все. Ориентируйтесь
       на правила для авторов и свежие выпуски журнала.</p>
 tips:
-  - title: 'Список литературы: BibTeX локально, thebibliography онлайн'
+  - title: 'Список литературы: BibTeX или thebibliography'
     html: |2-
-      <p>BibTeX автоматически форматирует ссылки по стилю журнала (IEEE, APA, Harvard, Springer), но
-      требует отдельного запуска программы bibtex — это работает при локальной сборке. В Labkeeper
-      список собирается окружением <code>thebibliography</code>, а если журнал просит .bib-файл,
-      приложите его к рукописи отдельно.</p>
+      <p>BibTeX автоматически форматирует ссылки по стилю журнала (IEEE, APA, Harvard, Springer). В Labkeeper загрузите .bib в файлы проекта — BibTeX запустится при сборке. Короткий список проще набрать в <code>thebibliography</code>.</p>
   - title: 'Подготовка рукописей в Labkeeper'
     html: |2-
       <p>Начните с готового шаблона издательства: <a href="/templates/mdpi">MDPI</a>, <a

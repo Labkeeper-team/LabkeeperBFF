@@ -96,7 +96,7 @@ sections:
                                   <pre><code>\usepackage[most]{tcolorbox}
 
       % Создаем окружение теоремы
-      \newtcbtheorem[number within=section]{mytheorem}{Теорема}%
+      \newtcbtheorem[number within=section, list inside=thm]{mytheorem}{Теорема}%
       {colback=green!5,colframe=green!50!black,fonttitle=\bfseries}{th}
 
       % Использование в тексте:
@@ -106,7 +106,7 @@ sections:
       \end{mytheorem}</code></pre>
                               </div>
                               <p>Команда <code>\ref{th:pythagoras}</code> автоматически сошлется на
-      номер этой теоремы в тексте (например, <em>«согласно Теореме 2.1»</em>).</p>
+      номер этой теоремы в тексте (например, <em>«согласно Теореме 2.1»</em>). Список теорем выводит команда <code>\tcblistof[\section*]{thm}{Список теорем}</code>.</p>
   - id: 'custom-callouts'
     title: 'Создание блоков Замечание, Внимание и Пример (Callouts)'
     html: |2-
@@ -144,8 +144,7 @@ tips:
       библиотеки theorems, breakable, skins и xparse в одном флаконе.</p>
   - title: 'Тени и объем'
     html: |2-
-      <p>Опция <code>drop shadow</code> или <code>fuzzy shadow</code> добавляет реалистичную мягкую
-      тень под блоком для оформления презентаций.</p>
+      <p>Опции <code>enhanced, drop shadow</code> или <code>enhanced, drop fuzzy shadow</code> добавляют тень под блоком для оформления презентаций.</p>
 editorExample:
   latex: |2-
     \documentclass[a4paper,12pt]{article}
@@ -155,7 +154,7 @@ editorExample:
     \usepackage{amsmath}
     \usepackage[most]{tcolorbox}
 
-    \newtcbtheorem[number within=section]{mytheorem}{Теорема}%
+    \newtcbtheorem[number within=section, list inside=thm]{mytheorem}{Теорема}%
     {colback=green!5,colframe=green!50!black,fonttitle=\bfseries}{th}
 
     \newtcolorbox{warningbox}{

@@ -86,9 +86,8 @@ sections:
     html: |-
       <h3>1. Labkeeper — онлайн-редактор LaTeX и Markdown из России</h3>
       <p>Российский сервис: оплата в рублях, русский интерфейс и ИИ-агент, которому можно писать
-      по-русски. Сборка PDF через pdfLaTeX до 60 секунд, кириллица работает без настройки, есть
-      примеры и статьи об оформлении по ГОСТ. Ограничения: только pdfLaTeX, без BibTeX и Biber, без
-      shell-escape и истории версий (подробно — <a href="#labkeeper-features">ниже</a>). Кому
+      по-русски. Сборка PDF через pdfLaTeX или XeLaTeX до 60 секунд, кириллица работает без настройки, есть
+      примеры и статьи об оформлении по ГОСТ. BibTeX и Biber запускаются при сборке. Ограничения: нет LuaLaTeX, shell-escape и истории версий (подробно — <a href="#labkeeper-features">ниже</a>). Кому
       подходит: студентам и аспирантам с дипломами, курсовыми, лабораторными и статьями.</p>
       <h3>2. Overleaf Community Edition — свой Overleaf на сервере</h3>
       <p>Бесплатная версия Overleaf с открытым кодом, которая ставится в Docker на собственный
@@ -139,16 +138,15 @@ sections:
                   <td>60&nbsp;с (30&nbsp;с без входа)</td><td>Нет</td><td>Сборка почти
                   мгновенная</td></tr>
                   <tr><td>Движки</td><td>pdfLaTeX, XeLaTeX, LuaLaTeX</td><td>pdfLaTeX, XeLaTeX,
-                  LuaLaTeX</td><td>Только pdfLaTeX</td><td>Любые</td><td>Свой язык, не
+                  LuaLaTeX</td><td>pdfLaTeX, XeLaTeX</td><td>Любые</td><td>Свой язык, не
                   LaTeX</td></tr>
-                  <tr><td>BibTeX / Biber</td><td>Да</td><td>Да</td><td>Нет,
-                  <code>thebibliography</code></td><td>Да</td><td>Свой механизм, читает
+                  <tr><td>BibTeX / Biber</td><td>Да</td><td>Да</td><td>Да</td><td>Да</td><td>Свой механизм, читает
                   .bib</td></tr>
                   <tr><td>minted (shell-escape)</td><td>Да</td><td>Зависит от настройки</td>
                   <td>Нет</td><td>Да</td><td>Не нужен</td></tr>
                   <tr><td>Markdown с формулами</td><td>Нет</td><td>Нет</td><td>Да (MathJax)</td>
                   <td>Нет</td><td>Нет</td></tr>
-                  <tr><td>ИИ-помощник</td><td>Платная функция</td><td>Нет</td><td>ИИ-агент
+                  <tr><td>ИИ-помощник</td><td>Базовые функции с дневным лимитом; ассистент платный</td><td>Нет</td><td>ИИ-агент
                   на русском</td><td>Нет</td><td>Нет</td></tr>
                   <tr><td>Цена</td><td>Бесплатно с лимитами</td><td>Бесплатно + сервер</td>
                   <td>Пакеты токенов без подписки</td><td>Бесплатно</td><td>Бесплатно
@@ -162,7 +160,7 @@ sections:
       <p>Labkeeper делали под студентов, аспирантов и учёных из России. Что в нём есть:</p>
       <ul>
           <li><strong>TeX Live 2025 и кириллица без настройки:</strong> T2A и babel работают сразу,
-      PDF собирается через pdfLaTeX, одна сборка — до 60 секунд после входа.</li>
+      PDF собирается через pdfLaTeX или XeLaTeX, одна сборка — до 60 секунд после входа.</li>
           <li><strong>Примеры и шаблоны:</strong> гайды по оформлению <a
       href="/blog/latex-diploma-gost">курсовой и диплома по ГОСТ</a> и <a
       href="/blog/latex-dissertation">диссертации</a> с готовым кодом, шаблоны журналов —
@@ -182,11 +180,7 @@ sections:
       </ul>
       <p>Ограничения, о которых лучше знать заранее:</p>
       <ul>
-          <li>Только pdfLaTeX: XeLaTeX и LuaLaTeX не запускаются, системные шрифты через
-      <code>fontspec</code> не подключить.</li>
-          <li>BibTeX и Biber не запускаются: список литературы набирается в
-      <code>thebibliography</code> (<a href="/blog/latex-gost-bibliography">как оформить по
-      ГОСТ</a>).</li>
+          <li>Нет LuaLaTeX. Шрифты через <code>fontspec</code> доступны в XeLaTeX: он включается в настройках проекта, пункт «Компилятор LaTeX».</li>
           <li>Нет shell-escape, поэтому пакет <code>minted</code> не работает — вместо него
       <code>listings</code> (<a href="/blog/latex-russian-cyrillic-code-listings-minted">листинги
       кода с кириллицей</a>).</li>
@@ -199,12 +193,7 @@ sections:
     title: 'Когда Overleaf всё же лучше'
     html: |-
       <ul>
-          <li>Список литературы на <code>biblatex-gost</code> через Biber — в Labkeeper так не
-      получится (подробнее о biblatex — в <a
-      href="/blog/biblatex-biber-advanced-bibliography-management">статье о biblatex и
-      Biber</a>).</li>
-          <li>Нужен XeLaTeX или LuaLaTeX с системными шрифтами, например Times New Roman через
-      <code>fontspec</code>.</li>
+          <li>Нужен LuaLaTeX или пакет, которому требуется shell-escape (например, <code>minted</code>).</li>
           <li>Нужна история версий и рецензирование правок с соавторами.</li>
           <li>Журнал или конференция предлагает отправить рукопись прямо из Overleaf, и вам удобнее
       этот путь.</li>
@@ -222,9 +211,7 @@ sections:
           <li>В Labkeeper создайте новый проект, выберите «Проект из архива» и загрузите zip. Тип
       проекта (LaTeX) определится по архиву.</li>
       </ol>
-      <p>После импорта соберите PDF и проверьте лог. Если проект использовал Biber, BibTeX или
-      XeLaTeX, замените список литературы на <code>thebibliography</code> и шрифты — на пакеты для
-      pdfLaTeX (например, <code>tempora</code> вместо Times New Roman). Очень большие архивы
+      <p>После импорта соберите PDF и проверьте лог. Biber и BibTeX запустятся сами. Если проект использовал XeLaTeX, выберите его в настройках проекта, пункт «Компилятор LaTeX»; проект под LuaLaTeX переведите на XeLaTeX или pdfLaTeX. Очень большие архивы
       импорт не примет — удалите из них лишние PDF и исходники картинок. Большой документ удобно
       разбить на файлы (<a href="/blog/latex-multi-file-document-input-include">как это
       сделать</a>).</p>

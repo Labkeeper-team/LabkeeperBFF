@@ -56,7 +56,7 @@ toc:
   - id: 'diploma-examples'
     title: 'Примеры: сайты, ЭБС, PDF, статьи с DOI, законы и видео'
   - id: 'latex-urldate'
-    title: 'Оформление в LaTeX: thebibliography онлайн и @online в biblatex локально'
+    title: 'Оформление в LaTeX: thebibliography и @online в biblatex'
   - id: 'common-errors'
     title: 'Типичные ошибки, которые находит нормоконтроль'
   - id: 'faq'
@@ -99,7 +99,7 @@ sections:
       </ul>
       <p>ГОСТ Р 7.0.100-2018 описывает записи в <strong>списке литературы</strong>. Для
       библиографических <strong>ссылок</strong> (подстрочных, внутритекстовых) на сетевые электронные
-      документы с 1 июля 2022 года действует отдельный ГОСТ Р 7.0.108-2022. В нём элементы
+      документы с 1 июня 2022 года действует отдельный ГОСТ Р 7.0.108-2022. В нём элементы
       разделяют точкой, без «. — » и без «Текст : электронный»:</p>
       <blockquote>
           Иванов А. В. Архитектура микросервисов на Python // Хабр : [сайт]. 2025. URL:
@@ -197,7 +197,7 @@ sections:
           той, по которой вы работали.</li>
       </ul>
   - id: 'latex-urldate'
-    title: 'Оформление в LaTeX: thebibliography онлайн и @online в biblatex локально'
+    title: 'Оформление в LaTeX: thebibliography и @online в biblatex'
     html: |2-
       <p>В Labkeeper список литературы собирается окружением <code>thebibliography</code>: запись
       набирается вручную, а адрес оборачивается в <code>\url{...}</code>, чтобы LaTeX корректно
@@ -219,11 +219,10 @@ sections:
       адрес заранее командой <code>\urldef{\myurl}\url{https://example.com/a%20b#part}</code> и
       вставляйте <code>\myurl</code>. Чтобы адрес не был ссылкой, используйте
       <code>\nolinkurl{...}</code>.</p>
-      <p>При локальной сборке можно использовать пакет <code>biblatex</code> (подробно разобранный в
+      <p>Можно использовать пакет <code>biblatex</code> (подробно разобранный в
       <a href="/blog/biblatex-biber-advanced-bibliography-management">руководстве по BibLaTeX и
       Biber</a>) со стилем <code>biblatex-gost</code>: там электронные ресурсы описываются типом
-      <code>@online</code>. В Labkeeper этот путь не работает, потому что сервер не запускает
-      программу Biber:</p>
+      <code>@online</code>. Загрузите .bib в файлы проекта — Biber запустится при сборке:</p>
       <div class="article-code">
           <div class="article-code__header"><span class="article-code__lang">BibTeX (.bib)</span></div>
           <pre><code>@online{fastapi_docs,
@@ -234,8 +233,7 @@ sections:
           urldate = {2026-09-05}
       }</code></pre>
       </div>
-      <p>Пакет <code>biblatex-gost</code> сам переведёт поле <code>urldate</code> в русскую фразу
-      «(дата обращения: 05.09.2026)». Полный список литературы с книгами и статьями в LaTeX разобран в
+      <p>Из поля <code>urldate</code> пакет <code>biblatex-gost</code> печатает «(дата обр. 05.09.2026)». Полную форму даёт строка в преамбуле <code>\DefineBibliographyStrings{russian}{urlseen={дата обращения\addcolon}}</code>. Элемент «Текст : электронный» в такой записи не появляется, поэтому сверьте её с образцами выше. Полный список литературы с книгами и статьями в LaTeX разобран в
       руководстве по <a href="/blog/latex-gost-bibliography">списку литературы по ГОСТ в LaTeX</a>.
       Пример из этой статьи можно сразу <a
       href="/project/default?example=electronic-resources-bibliography-gost-7-0-100">открыть в

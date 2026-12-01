@@ -156,8 +156,10 @@ editorExample:
     \usepackage{wrapfig}
     \begin{document}
     \begin{wrapfigure}{r}{.3\textwidth}\centering
-    \fbox{\rule{0pt}{18mm}\rule{25mm}{0pt}}\caption{Diagram}\end{wrapfigure}
-    Text flows around the illustration. A narrow figure can sit next to a paragraph without
-    occupying the entire line. Continue editing this paragraph to see how the available line width
-    changes below the image.
+    \fbox{\rule{0pt}{18mm}\rule{25mm}{0pt}}\caption{Схема}\end{wrapfigure}
+    Текст обтекает рисунок слева, пока не кончится высота врезки с подписью. Узкий рисунок стоит рядом
+    с абзацем и не занимает всю ширину строки, поэтому на странице не остаётся пустого места по бокам.
+    Продолжайте набирать этот абзац: строки рядом с рисунком короче обычных, а ниже подписи они снова
+    займут всю ширину полосы набора. Так видно, где заканчивается действие окружения wrapfigure
+    и начинается обычный текст.
     \end{document}

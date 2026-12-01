@@ -125,11 +125,7 @@ sections:
       \end{document}</code></pre>
                               </div>
                               <p>Класс <code>extreport</code> нужен для кегля 14 пт: стандартный
-      <code>report</code> эту опцию игнорирует. Список литературы лежит в <code>biblio.tex</code> в
-      виде окружения <code>thebibliography</code>: BibTeX и Biber в Labkeeper пока не запускаются, а
-      <code>gost-numeric</code> — стиль biblatex, а не BibTeX, поэтому связка
-      <code>\bibliographystyle{gost-numeric}</code> и <code>\bibliography{biblio}</code> не сработает
-      даже локально.</p>
+      <code>report</code> эту опцию игнорирует. Список литературы лежит в <code>biblio.tex</code> в виде окружения <code>thebibliography</code>. Вместо него можно вести .bib-файл: Labkeeper запускает BibTeX и Biber при сборке. Учтите, что <code>gost-numeric</code> — стиль biblatex, а не BibTeX, поэтому связка <code>\bibliographystyle{gost-numeric}</code> и <code>\bibliography{biblio}</code> не сработает.</p>
   - id: 'includeonly-speed'
     title: 'Команда include latex и выборочная компиляция через includeonly'
     html: |2-

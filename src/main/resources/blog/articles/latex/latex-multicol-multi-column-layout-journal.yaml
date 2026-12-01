@@ -169,8 +169,7 @@ sections:
                               <p>Если внутри многоколоночного текста требуется разместить широкую
       формулу или схему, в режиме <code>twocolumn</code> используют окружения со звездочкой
       (<code>\begin{figure*}</code>, <code>\begin{table*}</code>). Внутри <code>multicols</code> пакет
-      обычные плавающие <code>figure</code> и <code>table</code> не работают (LaTeX выдаст ошибку
-      «Float(s) lost»), а звёздные <code>figure*</code> и <code>table*</code> разрешены: они
+      обычные плавающие <code>figure</code> и <code>table</code> не работают: сборка пройдёт без ошибки, но рисунок или таблица пропадут из PDF, а в логе останется предупреждение <code>Floats and marginpars not allowed inside 'multicols' environment</code>. Звёздные <code>figure*</code> и <code>table*</code> разрешены: они
       выводятся на всю ширину страницы, но не в месте вызова, а вверху следующей страницы. Чтобы
       поставить рисунок прямо в колонку, используйте нефлоатный вариант — <code>\includegraphics</code>
       в окружении <code>center</code> с подписью <code>\captionof{figure}{…}</code> из пакета

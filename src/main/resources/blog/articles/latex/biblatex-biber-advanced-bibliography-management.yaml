@@ -4,8 +4,7 @@ batch: 2
 title: 'Пакет biblatex и biber: продвинутое управление библиографией'
 pageTitle: 'Настройка biblatex biber онлайн: сортировка списка литературы — Labkeeper'
 metaDescription: |2-
-  Настройка biblatex и biber: сортировка списка литературы, стиль biblatex-gost, .bib-файлы и cite
-  при локальной сборке, а онлайн в Labkeeper — thebibliography.
+  Настройка biblatex и biber: сортировка списка литературы, стиль biblatex-gost, .bib-файлы и cite: Labkeeper запускает Biber при сборке PDF.
 breadcrumbTitle: 'Продвинутая библиография (biblatex / biber)'
 h1: 'Пакет biblatex и&nbsp;biber: продвинутое управление библиографией'
 categories:
@@ -37,12 +36,10 @@ cardDescription: |2-
 sliderTitle: 'Библиография biblatex и biber'
 sliderText: 'Пакет biblatex, движок biber, стили biblatex-gost и сортировка источников.'
 sidebarText: |2-
-  Пишите статьи со списком литературы в онлайн-редакторе Labkeeper: ссылки через thebibliography
-  собираются в PDF без установки LaTeX.
+  Пишите статьи со списком литературы в онлайн-редакторе Labkeeper: ссылки и список из .bib-файла собираются через Biber в PDF без установки LaTeX.
 ctaTitle: 'Пишите статьи с&nbsp;библиографией в&nbsp;Labkeeper'
 ctaText: |2-
-  Онлайн-редактор LaTeX: ссылки и&nbsp;список литературы через thebibliography, сборка PDF
-  в&nbsp;браузере.
+  Онлайн-редактор LaTeX: ссылки и&nbsp;список литературы через biblatex и&nbsp;Biber, сборка PDF в&nbsp;браузере.
 toc:
   - id: 'why-biblatex'
     title: 'Почему связка biblatex + biber заменила классический BibTeX'
@@ -59,16 +56,10 @@ sections:
     title: 'Почему связка biblatex + biber заменила классический BibTeX'
     html: |2-
                               <div class="article-note">
-                                  <strong>⚠️ В Labkeeper Biber пока не запускается.</strong> Настройка
-      ниже — для локальной установки TeX Live или MiKTeX. В Labkeeper список литературы оформляется
-      через <code>thebibliography</code>: как это сделать по ГОСТ, читайте в <a
-      href="/blog/latex-gost-bibliography">руководстве по списку литературы по ГОСТ</a>.
+                                  <strong>💡 Biber работает в Labkeeper.</strong> Загрузите .bib-файл в проект и подключите его командой <code>\addbibresource</code>: список обновляется при каждой сборке. Ручной вариант через <code>thebibliography</code> описан в <a href="/blog/latex-gost-bibliography">руководстве по списку литературы по ГОСТ</a>.
                               </div>
                               <p><strong>Пример в редакторе:</strong> короткая ссылка открывает
-      самостоятельный документ с цитированием и списком через <code>thebibliography</code>, без
-      отдельного файла и запуска Biber. Это иллюстрация связи ссылки с источником, а не демонстрация
-      автоматической сортировки BibLaTeX. Полная настройка <code>.bib</code> и Biber для локальной
-      сборки приведена ниже.</p>
+      документ с biblatex, стилем <code>gost-numeric</code> и Biber. Файл <code>references.bib</code> создаёт сам пример через <code>filecontents*</code>; в своём проекте его можно загрузить отдельно.</p>
                               <p>Хотя классический BibTeX до сих пор популярен, оригинальная утилита
       <code>bibtex</code> была создана еще в 1985 году, когда не существовало стандарта Юникод
       (UTF-8). Из-за этого классический BibTeX часто ломал сортировку русских фамилий («А» оказывалась
@@ -80,8 +71,7 @@ sections:
     title: 'Настройка biblatex biber онлайн: преамбула с поддержкой ГОСТ'
     html: |2-
                               <p>Если вы ищете <strong>настройку biblatex biber онлайн</strong>,
-      учтите: она работает только там, где сервис запускает Biber. В Labkeeper Biber пока выключен,
-      поэтому преамбулу для российской диссертации или статьи используйте при локальной сборке:</p>
+      в Labkeeper ничего включать не нужно: Biber запускается при сборке автоматически. Преамбула для российской диссертации или статьи (подойдёт и для локальной сборки):</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX</span></div>
@@ -90,7 +80,7 @@ sections:
           style=gost-numeric,    % Числовые ссылки в квадратных скобках [1] по ГОСТ
           sorting=none,          % Сортировка по мере цитирования в тексте
           language=auto,
-          autolang=other,
+          autolang=hyphen,       % Переносы по языку записи, служебные слова русские
           defernumbers=true
       ]{biblatex}
 
@@ -109,7 +99,7 @@ sections:
                                   <li><code>sorting=nty</code> — алфавитный порядок: Name (автор)
       $\to$ Title (название) $\to$ Year (год);</li>
                                   <li><strong>Сортировка сначала русские, затем иностранные:</strong>
-      поле <code>langid = {russian}</code> переключает язык оформления записи, а не порядок в списке.
+      поле <code>langid = {russian}</code> задаёт язык записи (при <code>autolang=hyphen</code> — переносы, при <code>autolang=other</code> — и служебные слова), а не порядок в списке.
       Русские источники раньше иностранных получают только отдельной схемой сортировки. Такой порядок
       требуют некоторые вузы, ГОСТ его не предписывает.</li>
                               </ul>
@@ -146,11 +136,8 @@ sections:
     title: 'Цикл сборки: pdflatex → biber → pdflatex'
     html: |2-
                               <p>Для генерации списка запускается цепочка: <code>pdflatex main</code>
-      $\to$ <code>biber main</code> $\to$ <code>pdflatex main</code>. Так выглядит локальная сборка:
-      latexmk и редакторы вроде TeXstudio запускают эту цепочку сами.</p>
-                              <p>В <strong>Labkeeper</strong> Biber пока не запускается, поэтому
-      список из .bib-файла останется пустым, а вместо номеров ссылок появятся ключи записей жирным шрифтом (например, [react_docs]). Для онлайн-сборки оформите
-      список через <code>thebibliography</code>, как в примере для редактора.</p>
+      $\to$ <code>biber main</code> $\to$ <code>pdflatex main</code>. Если номера ссылок изменились, нужен ещё один проход pdflatex. latexmk запускает нужные проходы сам.</p>
+                              <p>В <strong>Labkeeper</strong> эта цепочка выполняется автоматически при каждой сборке. Если вместо номеров видны ключи записей жирным шрифтом, проверьте, что .bib-файл загружен в проект, имя в <code>\addbibresource</code> совпадает, а в самом .bib нет синтаксических ошибок.</p>
 tips:
   - title: 'Удаление вспомогательных файлов при локальной сборке'
     html: |2-
@@ -168,12 +155,30 @@ editorExample:
     \usepackage[utf8]{inputenc}
     \usepackage[english,russian]{babel}
     \usepackage{amsmath,graphicx}
-
+    \usepackage{csquotes}
+    \begin{filecontents*}[overwrite]{references.bib}
+    @online{react_docs,
+      author  = {{Meta Platforms Inc.}},
+      title   = {React: The library for web and native user interfaces},
+      url     = {https://react.dev/},
+      urldate = {2026-09-05},
+      langid  = {english}
+    }
+    @book{demo,
+      author    = {Иванов, И. И.},
+      title     = {Методы измерений},
+      subtitle  = {учебное пособие},
+      location  = {Москва},
+      publisher = {Пример},
+      year      = {2024},
+      pagetotal = {256},
+      langid    = {russian}
+    }
+    \end{filecontents*}
+    \usepackage[backend=biber,style=gost-numeric,sorting=none,language=auto,autolang=hyphen]{biblatex}
+    \addbibresource{references.bib}
     \begin{document}
     \section*{Цитирование и список литературы}
-    Методика измерений описана в учебном пособии~\cite{demo}.
-    \begin{thebibliography}{9}
-    \bibitem{demo}Иванов,~И.~И. Методы измерений : учебное пособие / И.~И.~Иванов.~--
-    Москва : Пример, 2024.~-- 256~с.
-    \end{thebibliography}
+    Методика измерений описана в учебном пособии~\cite{demo}, интерфейс~--- в~документации~\cite{react_docs}.
+    \printbibliography[title={Список использованных источников}]
     \end{document}

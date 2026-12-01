@@ -165,9 +165,7 @@ sections:
       \end{document}</code></pre>
                               </div>
                               <p>Список литературы набран окружением <code>thebibliography</code>:
-      BibTeX в Labkeeper пока не запускается, и команды <code>\bibliographystyle{IEEEtran}</code> и
-      <code>\bibliography{references}</code> дали бы «[?]» вместо ссылки и пустой список. При
-      локальной сборке их можно вернуть вместе с файлом <code>references.bib</code>.</p>
+      так шаблон собирается без дополнительных файлов. Если источников много, загрузите в проект <code>references.bib</code> и замените окружение командами <code>\bibliographystyle{IEEEtran}</code> и <code>\bibliography{references}</code>: Labkeeper запустит BibTeX при сборке.</p>
                               <p>Кнопка «Открыть пример в редакторе» загружает упрощённый скелет
       той же структуры на стандартном классе <code>article</code>; если журнал требует IEEEtran,
       замените его кодом выше.</p>
@@ -214,8 +212,7 @@ sections:
                                       </tbody>
                                   </table>
                               </div>
-                              <p>Стили BibTeX работают при локальной сборке. В Labkeeper оформляйте
-      записи вручную в стиле журнала через <code>thebibliography</code>, как в шаблоне выше.</p>
+                              <p>Стили BibTeX из TeX Live работают и в Labkeeper: загрузите в проект файл <code>.bib</code>. Короткий список можно набрать вручную через <code>thebibliography</code>, как в шаблоне выше.</p>
   - id: 'tips'
     title: 'Чек-лист перед отправкой в редакцию'
     html: |2-

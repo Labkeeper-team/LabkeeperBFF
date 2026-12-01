@@ -127,8 +127,8 @@ sections:
       «м/с», внутри формулы — <code>\text{м/с}</code> или команды <a
       href="/blog/latex-siunitx">пакета siunitx</a>. Русская локализация siunitx меняет только
       десятичный знак и&nbsp;похожие настройки, а&nbsp;не&nbsp;обозначения: <code>\si{\metre\per\second}</code>
-      по-прежнему выведет «m/s». Русские обозначения объявляют сами, например
-      <code>\DeclareSIUnit{\metre}{м}</code> и&nbsp;<code>\DeclareSIUnit{\second}{с}</code>.</p>
+      по-прежнему выведет «m s⁻¹» (с опцией <code>per-mode=symbol</code> — «m/s»). Русские обозначения объявляют сами, например
+      <code>\DeclareSIUnit{\metre}{\text{м}}</code> и&nbsp;<code>\DeclareSIUnit{\second}{\text{с}}</code> (без <code>\text</code> буквы в&nbsp;PDF пропадут).</p>
   - id: 'latex-snippets'
     title: 'Шаблоны в LaTeX: таблица и список description'
     html: |-

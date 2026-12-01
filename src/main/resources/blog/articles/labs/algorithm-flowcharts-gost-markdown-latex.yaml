@@ -118,16 +118,15 @@ sections:
     html: |2-
                               <p>Если документация живет в репозитории GitHub или GitLab либо в
       заметках Obsidian, наглядная <strong>схема алгоритма по гост 19.701 онлайн</strong> строится
-      блоком диаграмм Mermaid: эти платформы сами рисуют схему по тексту. В Labkeeper рендерера
-      Mermaid нет, и такой блок покажется обычным кодом, поэтому для PDF-отчета используйте TikZ из
-      раздела выше.</p>
+      блоком диаграмм Mermaid: эти платформы сами рисуют схему по тексту. В Labkeeper для этого есть отдельный сегмент Mermaid: вставьте в него код без строк <code>```mermaid</code> и <code>```</code>, и схема появится и в превью, и в PDF. Такой блок внутри Markdown-сегмента останется обычным кодом. Если важна точная геометрия блоков по ГОСТ, используйте TikZ из раздела выше.</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">Markdown (Mermaid)</span></div>
                                   <pre><code>```mermaid
       flowchart TD
           Start([Начало]) --> Input[/Ввод массива A/]
-          Input --> Loop{"i < N"}
+          Input --> Init["Сумма = 0, i = 0"]
+          Init --> Loop{"i < N"}
           Loop -- Да --> Calc["Сумма = Сумма + A[i]"]
           Calc --> Step["i = i + 1"]
           Step --> Loop

@@ -32,7 +32,7 @@ readingTime: '8 мин'
 cardTitle: 'Кириллица в листингах кода LaTeX: решение проблем в listings и minted'
 cardDescription: |2-
   Как вставлять комментарии и строки на русском языке в блоки кода без падений pdfLaTeX: таблица
-  literate для listings, а minted и XeLaTeX — при локальной сборке.
+  literate для listings, вариант с XeLaTeX, а minted — при локальной сборке.
 sliderTitle: 'Русский язык в коде LaTeX'
 sliderText: 'Настройка listings для русских комментариев в pdfLaTeX и minted для локальной сборки.'
 sidebarText: |2-
@@ -50,7 +50,7 @@ toc:
   - id: 'minted-setup'
     title: 'Пакет minted с поддержкой UTF-8: только локальная сборка'
   - id: 'xelatex-lualatex'
-    title: 'Движки XeLaTeX и LuaLaTeX при локальной сборке'
+    title: 'Движки XeLaTeX и LuaLaTeX'
   - id: 'faq'
     title: 'Частые вопросы и рекомендации по ГОСТ'
 sections:
@@ -135,6 +135,7 @@ sections:
               {Ф}{{\CYRF}}1 {Х}{{\CYRH}}1 {Ц}{{\CYRC}}1 {Ч}{{\CYRCH}}1
               {Ш}{{\CYRSH}}1 {Щ}{{\CYRSHCH}}1 {Ъ}{{\CYRHRDSN}}1 {Ы}{{\CYRERY}}1
               {Ь}{{\CYRSFTSN}}1 {Э}{{\CYREREV}}1 {Ю}{{\CYRYU}}1 {Я}{{\CYRYA}}1 {Ё}{{\CYRYO}}1
+              {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {—}{{\textemdash}}1 {–}{{\textendash}}1 {№}{{\textnumero}}1
       }</code></pre>
                               </div>
                               <p>После включения этой таблицы можно писать русские комментарии,
@@ -176,26 +177,25 @@ sections:
       точный текст зависит от версии). Используйте <code>listings</code> с таблицей
       <code>literate</code> из раздела выше.</p>
   - id: 'xelatex-lualatex'
-    title: 'Движки XeLaTeX и LuaLaTeX при локальной сборке'
+    title: 'Движки XeLaTeX и LuaLaTeX'
     html: |2-
                               <p>Если у вас есть возможность переключить компилятор с
-      <code>pdfLaTeX</code> на <code>XeLaTeX</code> или <code>LuaLaTeX</code>, проблема с кодировками
-      исчезает полностью. Благодаря пакету <code>fontspec</code> движок нативно работает с кодировкой
-      UTF-8 и системными шрифтами OpenType/TrueType. Этот способ подходит только для локальной сборки:
-      в Labkeeper работает pdfLaTeX, и блок с <code>fontspec</code> остановит компиляцию с ошибкой
-      <code>fontspec requires XeTeX or LuaTeX</code>.</p>
+      <code>pdfLaTeX</code> на <code>XeLaTeX</code> или <code>LuaLaTeX</code>, русские буквы в листингах работают без таблицы <code>literate</code>. Благодаря пакету <code>fontspec</code> движок нативно работает с кодировкой
+      UTF-8 и системными шрифтами OpenType/TrueType. В Labkeeper по умолчанию работает pdfLaTeX, и блок с <code>fontspec</code> остановит компиляцию с ошибкой <code>The fontspec package requires either XeTeX or LuaTeX</code>. Переключите проект на XeLaTeX в настройках, пункт «Компилятор LaTeX». LuaLaTeX доступен только локально.</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
-      class="article-code__lang">XeLaTeX Преамбула (только локально)</span></div>
+      class="article-code__lang">XeLaTeX Преамбула</span></div>
                                   <pre><code>\usepackage{fontspec}
       \setmainfont{Times New Roman}
-      \setmonofont{Courier New} % или Fira Code
+      \setmonofont{PT Mono}
       \usepackage{listings}
 
       \lstset{
           basicstyle=\ttfamily\small,
-          breaklines=true
-      }</code></pre>
+          breaklines=true,
+          keepspaces=true,       % без неё пропадают пробелы между русскими словами
+          showstringspaces=false
+          }</code></pre>
                               </div>
                               <p>Для интерактивного перехода к нужным листингам из текста работы не
       забудьте ознакомиться с <a href="/blog/latex-hyperref-pdf-bookmarks-navigation">настройкой
@@ -234,10 +234,34 @@ editorExample:
     \usepackage[utf8]{inputenc}
     \usepackage[english,russian]{babel}
     \usepackage{amsmath,graphicx}
-    \usepackage{listings}\lstset{basicstyle=\ttfamily,extendedchars=true,literate={П}{{\CYRP}}1
-    {р}{{\cyrr}}1 {и}{{\cyri}}1 {в}{{\cyrv}}1 {е}{{\cyre}}1 {т}{{\cyrt}}1}
+    \usepackage{listings}
+    \lstset{basicstyle=\ttfamily\small,breaklines=true,keepspaces=true,showstringspaces=false,commentstyle=\ttfamily}
+    \lstset{
+        literate=
+            {а}{{\cyra}}1 {б}{{\cyrb}}1 {в}{{\cyrv}}1 {г}{{\cyrg}}1
+            {д}{{\cyrd}}1 {е}{{\cyre}}1 {ж}{{\cyrzh}}1 {з}{{\cyrz}}1
+            {и}{{\cyri}}1 {й}{{\cyrishrt}}1 {к}{{\cyrk}}1 {л}{{\cyrl}}1
+            {м}{{\cyrm}}1 {н}{{\cyrn}}1 {о}{{\cyro}}1 {п}{{\cyrp}}1
+            {р}{{\cyrr}}1 {с}{{\cyrs}}1 {т}{{\cyrt}}1 {у}{{\cyru}}1
+            {ф}{{\cyrf}}1 {х}{{\cyrh}}1 {ц}{{\cyrc}}1 {ч}{{\cyrch}}1
+            {ш}{{\cyrsh}}1 {щ}{{\cyrshch}}1 {ъ}{{\cyrhrdsn}}1 {ы}{{\cyrery}}1
+            {ь}{{\cyrsftsn}}1 {э}{{\cyrerev}}1 {ю}{{\cyryu}}1 {я}{{\cyrya}}1 {ё}{{\cyryo}}1
+            {А}{{\CYRA}}1 {Б}{{\CYRB}}1 {В}{{\CYRV}}1 {Г}{{\CYRG}}1
+            {Д}{{\CYRD}}1 {Е}{{\CYRE}}1 {Ж}{{\CYRZH}}1 {З}{{\CYRZ}}1
+            {И}{{\CYRI}}1 {Й}{{\CYRISHRT}}1 {К}{{\CYRK}}1 {Л}{{\CYRL}}1
+            {М}{{\CYRM}}1 {Н}{{\CYRN}}1 {О}{{\CYRO}}1 {П}{{\CYRP}}1
+            {Р}{{\CYRR}}1 {С}{{\CYRS}}1 {Т}{{\CYRT}}1 {У}{{\CYRU}}1
+            {Ф}{{\CYRF}}1 {Х}{{\CYRH}}1 {Ц}{{\CYRC}}1 {Ч}{{\CYRCH}}1
+            {Ш}{{\CYRSH}}1 {Щ}{{\CYRSHCH}}1 {Ъ}{{\CYRHRDSN}}1 {Ы}{{\CYRERY}}1
+            {Ь}{{\CYRSFTSN}}1 {Э}{{\CYREREV}}1 {Ю}{{\CYRYU}}1 {Я}{{\CYRYA}}1 {Ё}{{\CYRYO}}1
+            {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {—}{{\textemdash}}1 {–}{{\textendash}}1 {№}{{\textnumero}}1
+    }
     \begin{document}
     \begin{lstlisting}[language=Python]
-    print("Привет")
+    # Функция расчёта факториала
+    def factorial(n):
+        return 1 if n <= 1 else n * factorial(n - 1)
+
+    print("Результат — «5!»:", factorial(5))
     \end{lstlisting}
     \end{document}

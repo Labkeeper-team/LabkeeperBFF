@@ -178,15 +178,15 @@ sections:
     html: |2-
                               <p>Если доказательство завершается выделенной формулой или списком, знак
       $\square$ может ошибочно перескочить на следующую пустую строку. Чтобы прикрепить символ прямо к
-      формуле, укажите <code>\qedhere</code>:</p>
+      формуле, укажите <code>\qedhere</code>. Формула при этом должна быть без номера (<code>equation*</code> или <code>\[…\]</code>): в <code>equation</code> место у правого края занято номером, и квадратик уйдёт на следующую строку.</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX</span></div>
                                   <pre><code>\begin{proof}
       Подставляя значения в исходное соотношение, получаем:
-      \begin{equation}
+      \begin{equation*}
           f(x) \le M \cdot \|x\|^2 \qedhere
-      \end{equation}
+      \end{equation*}
       \end{proof}</code></pre>
                               </div>
   - id: 'tips'
