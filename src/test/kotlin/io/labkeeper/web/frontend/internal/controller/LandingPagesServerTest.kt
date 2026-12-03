@@ -385,6 +385,19 @@ class LandingPagesServerTest(
     }
 
     @Test
+    fun pricingLeadsToTheTokensPage() {
+        mapOf(
+            "/pricing" to "/tokens",
+            "/pricing/" to "/tokens",
+            "/pricing?utm_source=test" to "/tokens?utm_source=test",
+        ).forEach { (from, to) ->
+            webTestClient.get().uri(from).exchange()
+                .expectStatus().isEqualTo(HttpStatus.MOVED_PERMANENTLY)
+                .expectHeader().location(to)
+        }
+    }
+
+    @Test
     fun wikiIsServedAsStaticFiles() {
         listOf("/wiki", "/wiki/").forEach { path ->
             webTestClient.get().uri(path).exchange()

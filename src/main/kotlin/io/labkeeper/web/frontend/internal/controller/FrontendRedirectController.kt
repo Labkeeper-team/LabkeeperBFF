@@ -21,8 +21,17 @@ class FrontendRedirectController(
         "/blog/{slug}/",
         "/templates/{slug}/",
     )
-    fun withoutTrailingSlash(request: ServerHttpRequest): ResponseEntity<Unit> {
-        val path = request.path.value().trimEnd('/')
+    fun withoutTrailingSlash(request: ServerHttpRequest): ResponseEntity<Unit> =
+        movedTo(request.path.value().trimEnd('/'), request)
+
+    /**
+     * Labkeeper-team/LabkeeperEditor#317: visitors look for prices at the usual address,
+     * and the site has them on `/tokens`.
+     */
+    @GetMapping("/pricing", "/pricing/")
+    fun pricing(request: ServerHttpRequest): ResponseEntity<Unit> = movedTo("/tokens", request)
+
+    private fun movedTo(path: String, request: ServerHttpRequest): ResponseEntity<Unit> {
         val query = request.uri.rawQuery?.let { "?$it" }.orEmpty()
         return ResponseEntity.status(HttpStatus.MOVED_PERMANENTLY).location(URI.create(path + query)).build()
     }
