@@ -10,7 +10,7 @@
         <title th:text="${i18n['page-title-about']}"></title>
         <meta
             name="description"
-            content="О команде и миссии сервиса Labkeeper: единая онлайн-среда для верстки документов LaTeX и Markdown, точных математических вычислений и научных публикаций."
+            content="Labkeeper — онлайн-редактор LaTeX и Markdown с вычислениями, диаграммами, шаблонами и ИИ-агентом. Чем он полезен и для кого сделан."
         />
         <link rel="canonical" th:href="|${publicUrl}/about|" />
         <meta property="og:type" content="website" />
@@ -20,7 +20,7 @@
         <meta property="og:title" content="О нас — онлайн-редактор Labkeeper" />
         <meta
             property="og:description"
-            content="Узнайте о миссии Labkeeper и возможностях единой платформы для расчетов и подготовки научных документов."
+            content="Почему Labkeeper, возможности редактора и для кого он сделан."
         />
         <meta
             property="og:image"
@@ -37,7 +37,7 @@
         />
         <meta
             name="twitter:description"
-            content="Узнайте о миссии Labkeeper и возможностях единой платформы для расчетов и подготовки научных документов."
+            content="Почему Labkeeper, возможности редактора и для кого он сделан."
         />
 
         <script type="application/ld+json">
@@ -45,7 +45,7 @@
                 "@context": "https://schema.org",
                 "@type": "AboutPage",
                 "name": "О нас — Labkeeper",
-                "description": "О команде и миссии сервиса Labkeeper: единая онлайн-среда для верстки документов LaTeX и Markdown, точных математических вычислений и научных публикаций.",
+                "description": "Labkeeper — онлайн-редактор LaTeX и Markdown с вычислениями, диаграммами, шаблонами и ИИ-агентом. Чем он полезен и для кого сделан.",
                 "url": "[(${publicUrl})]/about",
                 "publisher": {
                     "@type": "Organization",
@@ -271,7 +271,7 @@
         </header>
 
         <main class="main page-about">
-            <!-- Блок 1: Hero и Миссия -->
+            <!-- Block 1: hero and why Labkeeper -->
             <section class="about-hero">
                 <div class="about-hero__container">
                     <!-- Описание -->
@@ -298,16 +298,16 @@
                         />
                     </div>
 
-                    <!-- Миссия -->
+                    <!-- Why Labkeeper -->
                     <div class="about-hero__row about-hero__row--reverse">
                         <div class="about-hero__content">
                             <h2
                                 class="about-hero__subtitle h1"
-                                th:utext="${i18n['about-mission']}"
+                                th:utext="${i18n['about-why-title']}"
                             ></h2>
                             <p
                                 class="about-hero__text"
-                                th:utext="${i18n['about-mission-text']}"
+                                th:utext="${i18n['about-why-text']}"
                             ></p>
                         </div>
                         <img
@@ -317,6 +317,78 @@
                             loading="lazy"
                         />
                     </div>
+                </div>
+            </section>
+
+            <!-- What is inside: the features of the editor -->
+            <section class="about-features">
+                <div class="about-features__container">
+                    <h2
+                        class="about-features__title h1"
+                        th:utext="${i18n['about-feat-title']}"
+                    ></h2>
+                    <ul class="about-features__list">
+                        <li class="about-features__item">
+                            <h3
+                                class="about-features__name"
+                                th:utext="${i18n['about-feat-1-title']}"
+                            ></h3>
+                            <p
+                                class="about-features__text"
+                                th:utext="${i18n['about-feat-1-text']}"
+                            ></p>
+                        </li>
+                        <li class="about-features__item">
+                            <h3
+                                class="about-features__name"
+                                th:utext="${i18n['about-feat-2-title']}"
+                            ></h3>
+                            <p
+                                class="about-features__text"
+                                th:utext="${i18n['about-feat-2-text']}"
+                            ></p>
+                        </li>
+                        <li class="about-features__item">
+                            <h3
+                                class="about-features__name"
+                                th:utext="${i18n['about-feat-3-title']}"
+                            ></h3>
+                            <p
+                                class="about-features__text"
+                                th:utext="${i18n['about-feat-3-text']}"
+                            ></p>
+                        </li>
+                        <li class="about-features__item">
+                            <h3
+                                class="about-features__name"
+                                th:utext="${i18n['about-feat-4-title']}"
+                            ></h3>
+                            <p
+                                class="about-features__text"
+                                th:utext="${i18n['about-feat-4-text']}"
+                            ></p>
+                        </li>
+                        <li class="about-features__item">
+                            <h3
+                                class="about-features__name"
+                                th:utext="${i18n['about-feat-5-title']}"
+                            ></h3>
+                            <p
+                                class="about-features__text"
+                                th:utext="${i18n['about-feat-5-text']}"
+                            ></p>
+                        </li>
+                        <li class="about-features__item">
+                            <h3
+                                class="about-features__name"
+                                th:utext="${i18n['about-feat-6-title']}"
+                            ></h3>
+                            <p
+                                class="about-features__text"
+                                th:utext="${i18n['about-feat-6-text']}"
+                            ></p>
+                        </li>
+                    </ul>
                 </div>
             </section>
 
@@ -331,31 +403,31 @@
                         <div class="audience-card">
                             <h3
                                 class="audience-card__title"
-                                th:utext="${i18n['aud-c1-title']}"
+                                th:utext="${i18n['about-aud-c1-title']}"
                             ></h3>
                             <p
                                 class="audience-card__text"
-                                th:utext="${i18n['aud-c1-text']}"
+                                th:utext="${i18n['about-aud-c1-text']}"
                             ></p>
                         </div>
                         <div class="audience-card">
                             <h3
                                 class="audience-card__title"
-                                th:utext="${i18n['aud-c2-title']}"
+                                th:utext="${i18n['about-aud-c2-title']}"
                             ></h3>
                             <p
                                 class="audience-card__text"
-                                th:utext="${i18n['aud-c2-text']}"
+                                th:utext="${i18n['about-aud-c2-text']}"
                             ></p>
                         </div>
                         <div class="audience-card">
                             <h3
                                 class="audience-card__title"
-                                th:utext="${i18n['aud-c3-title']}"
+                                th:utext="${i18n['about-aud-c3-title']}"
                             ></h3>
                             <p
                                 class="audience-card__text"
-                                th:utext="${i18n['aud-c3-text']}"
+                                th:utext="${i18n['about-aud-c3-text']}"
                             ></p>
                         </div>
                     </div>

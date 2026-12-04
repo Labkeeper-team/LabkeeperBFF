@@ -2591,6 +2591,68 @@ h2,
   }
 }
 
+/* What is inside: the features of the editor */
+.about-features {
+  background-color: #FFFFFF;
+  border-top: 1px solid var(--c-border);
+  padding: 80px 0;
+}
+
+.about-features__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.about-features__title {
+  margin-bottom: 48px;
+  color: var(--c-text-main);
+}
+
+.about-features__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-features__name {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--c-primary);
+  margin-bottom: 12px;
+}
+
+.about-features__text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--c-text-main);
+}
+
+@media (max-width: 1023px) {
+  .about-features {
+    padding: 60px 0;
+  }
+
+  .about-features__title {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .about-features__list {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .about-features__name {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+}
+
 /* 2. Блок Audience (модификатор) */
 .audience--about {
   background-color: var(--c-bg-card);
