@@ -50,16 +50,20 @@
 
 .preloader__path--fill {
   fill: var(--c-primary);
+  /* Safari до 13.1 знает clip-path только с префиксом */
+  -webkit-clip-path: inset(100% 0 0 0);
   clip-path: inset(100% 0 0 0);
   animation: preloaderFill 1.5s ease-in-out infinite alternate;
 }
 
 @keyframes preloaderFill {
   from {
+    -webkit-clip-path: inset(100% 0 0 0);
     clip-path: inset(100% 0 0 0);
   }
 
   to {
+    -webkit-clip-path: inset(0 0 0 0);
     clip-path: inset(0 0 0 0);
   }
 }
@@ -218,6 +222,10 @@ h2,
 .button--ai::before {
   content: '';
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   /* Растягивает на всю кнопку */
   padding: 2px;
@@ -496,12 +504,20 @@ h2,
     background-color: var(--c-bg-card);
     flex-direction: column;
     padding: 40px 20px;
+    /*
+     * Labkeeper-team/LabkeeperEditor#329: Safari до 13.1 знает clip-path только
+     * с префиксом. Без него меню на старом iOS было открыто всегда и не закрывалось
+     */
+    -webkit-clip-path: inset(0 0 100% 0);
     clip-path: inset(0 0 100% 0);
-    transition: clip-path 0.4s ease;
+    transition:
+      clip-path 0.4s ease,
+      -webkit-clip-path 0.4s ease;
     z-index: 100;
   }
 
   .header__nav--open {
+    -webkit-clip-path: inset(0 0 0 0);
     clip-path: inset(0 0 0 0);
   }
 }
