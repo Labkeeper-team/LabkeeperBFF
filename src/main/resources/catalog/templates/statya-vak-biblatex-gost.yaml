@@ -1,7 +1,7 @@
 catalogIndex: 24
 slug: statya-vak-biblatex-gost
 projectId: 239c79f5-36fb-4134-abf7-8574051984b1
-previewImage: '/assets/img/templates/statya-vak-biblatex-gost.png'
+previewImage: '/assets/img/templates/statya-vak-biblatex-gost.webp'
 cardTitle: 'Шаблон статьи ВАК и РИНЦ'
 cardDescription: >-
   LaTeX-шаблон научной статьи для журналов ВАК и РИНЦ: УДК, аннотация на двух
@@ -16,15 +16,12 @@ related:
   - 'zhurnal-svmo'
   - 'dissertatsiya-disser'
 title: 'LaTeX-шаблон научной статьи для журналов ВАК и РИНЦ'
-pageTitle: 'Шаблон статьи ВАК на LaTeX — Labkeeper'
-metaDescription: >-
-  Шаблон научной статьи для журналов из перечня ВАК и РИНЦ на классе article:
-  УДК, авторы и организации, аннотация и ключевые слова на русском и
-  английском, список литературы по ГОСТ Р 7.0.5-2008 через biblatex-gost.
+pageTitle: 'Шаблон статьи ВАК и РИНЦ в LaTeX онлайн — Labkeeper'
+metaDescription: 'LaTeX-шаблон статьи для журналов ВАК и РИНЦ: УДК, авторы, аннотация и ключевые слова RU/EN, список литературы по ГОСТ через biblatex-gost.'
 breadcrumbTitle: 'Статья ВАК'
 h1: 'Шаблон научной статьи для журналов ВАК и РИНЦ'
 datePublished: '2026-11-08'
-dateModified: '2026-11-08'
+dateModified: '2026-12-18'
 readingTime: '5 мин'
 keywords:
   - 'шаблон статьи ВАК LaTeX'
@@ -36,8 +33,6 @@ sidebarText: 'Откройте шаблон статьи и замените т�
 ctaTitle: 'Откройте шаблон статьи'
 ctaText: 'Готовый каркас статьи ВАК со ссылками по ГОСТ уже собран в Labkeeper.'
 toc:
-  - id: start
-    title: 'Как начать работу?'
   - id: description
     title: 'Что входит в шаблон'
   - id: commands
@@ -46,18 +41,13 @@ toc:
     title: 'Компиляция и проверка'
   - id: source
     title: 'Источник и лицензия'
+  - id: params
+    title: 'Параметры шаблона и частые вопросы'
+  - id: start
+    title: 'Как начать работу?'
   - id: link
     title: 'Ссылка на шаблон'
 sections:
-  - id: start
-    title: 'Как начать работу?'
-    html: |2-
-      <ol>
-          <li>Войдите в личный кабинет онлайн-редактора Labkeeper.</li>
-          <li>Создайте проект из шаблона.</li>
-          <li>Замените УДК, название, авторов и аннотацию, затем пишите текст статьи по разделам.</li>
-      </ol>
-      <p>Перед отправкой сверьтесь с требованиями конкретного журнала: поля, размер шрифта, интервал и порядок блоков у редакций различаются.</p>
   - id: description
     title: 'Что входит в шаблон'
     html: |2-
@@ -96,8 +86,34 @@ sections:
     html: |2-
       <p>Стиль библиографии — пакет <a href="https://ctan.org/pkg/biblatex-gost" rel="nofollow">biblatex-gost</a> (<a href="https://github.com/odomanov/biblatex-gost/" rel="nofollow">репозиторий</a>), лицензия LPPL 1.3c. Примеры источников взяты из файла <code>biblatex-gost-examples.bib</code> документации пакета.</p>
       <p>Текст статьи составлен для Labkeeper на стандартном классе <code>article</code>.</p>
+  - id: params
+    title: 'Параметры шаблона и частые вопросы'
+    html: |2-
+      <div class="article-table-wrapper">
+          <table class="article-table">
+              <thead><tr><th>Параметр</th><th>Значение</th></tr></thead>
+              <tbody>
+                  <tr><td>Движок и формат</td><td>pdfLaTeX + Biber</td></tr>
+                  <tr><td>Стандарт / назначение</td><td>Журналы ВАК и РИНЦ (библиография по ГОСТ Р 7.0.5-2008)</td></tr>
+                  <tr><td>Оформление</td><td>12 пт, УДК, аннотация RU/EN, ключевые слова</td></tr>
+                  <tr><td>Библиография</td><td>BibLaTeX (стиль gost-numeric, ГОСТ Р 7.0.5-2008)</td></tr>
+                  <tr><td>Язык</td><td>Русский и английский</td></tr>
+                  <tr><td>Экспорт</td><td>Готовый PDF и исходники в zip-архиве</td></tr>
+              </tbody>
+          </table>
+      </div>
+      <h3>Как сортируется список литературы в шаблоне?</h3>
+      <p>Связка <code>biblatex-gost</code> (стиль <code>gost-numeric</code>) и Biber оформляет записи по ГОСТ Р 7.0.5-2008, а опция <code>sorting=none</code> выводит источники в порядке их цитирования в тексте.</p>
+      <h3>Есть ли в шаблоне блок метаданных на английском языке?</h3>
+      <p>Да, предусмотрены заголовок, сведения об авторах, Abstract и Keywords на английском языке, как требуют журналы ВАК.</p>
+  - id: start
+    title: 'Как начать работу?'
+    html: |2-
+      <p>Откройте шаблон в онлайн-редакторе Labkeeper (регистрация не обязательна для просмотра). Замените УДК, название, авторов и аннотацию, затем пишите текст статьи по разделам.</p>
+      <p>Перед отправкой сверьтесь с требованиями конкретного журнала: поля, размер шрифта, интервал и порядок блоков у редакций различаются.</p>
   - id: link
     title: 'Ссылка на шаблон'
     html: |2-
       <p>Структура статьи и список литературы по ГОСТ уже собраны. Остаётся заменить текст образца своим.</p>
       <p><a href="{{publicUrl}}/project/239c79f5-36fb-4134-abf7-8574051984b1">Открыть шаблон статьи ВАК в онлайн-редакторе Labkeeper.</a></p>
+      <p>Полезные руководства по оформлению: <a href="/blog/rinc-vak-scientific-article-template-fonts-margins">требования к статье ВАК и РИНЦ по ГОСТ</a>, <a href="/blog/scientific-article-annotation-abstract-keywords-vak">аннотация и ключевые слова для статьи ВАК</a> и <a href="/blog/biblatex-biber-advanced-bibliography-management">настройка BibLaTeX и Biber</a>.</p>

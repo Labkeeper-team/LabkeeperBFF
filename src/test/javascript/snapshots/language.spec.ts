@@ -18,15 +18,20 @@ async function allowPlainHttp(page: Page) {
 }
 
 test.describe('Chinese browser', () => {
-  // A fresh context: no labkeeper_lang cookie and nothing in localStorage, as on the first visit
+  // A fresh context: stays in Russian by default; manual switcher still switches to Chinese
   test.use({ locale: 'zh-CN' });
 
-  test('opens the home page in Chinese', async ({ page, context }) => {
+  test('opens in Russian by default and switches to Chinese on click', async ({ page, context }) => {
     await allowPlainHttp(page);
 
     await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
 
-    // lang.js switches the language and reloads the page once
+    await Promise.all([
+      page.waitForEvent('load'),
+      page.locator('.header__lang .header__lang-btn[data-lang="zh"]').click(),
+    ]);
+
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh');
     await expect(page.locator('.hero__title')).toContainText('与 AI 一起');
     await expect(page.locator('.hero__label').nth(2)).toHaveText('图表');
@@ -43,16 +48,19 @@ test.describe('Chinese browser', () => {
   test('keeps the language the visitor picked', async ({ page }) => {
     await allowPlainHttp(page);
     await page.goto('/');
+
+    await Promise.all([
+      page.waitForEvent('load'),
+      page.locator('.header__lang .header__lang-btn[data-lang="zh"]').click(),
+    ]);
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh');
 
-    // Runs in desktop Chrome only (see playwright.config.ts), where the switcher sits in the header
     await Promise.all([
       page.waitForEvent('load'),
       page.locator('.header__lang .header__lang-btn[data-lang="ru"]').click(),
     ]);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
 
-    // Next visit: the Chinese browser no longer overrides the choice
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
     await expect(page.locator('.hero__title')).toContainText('Создавайте документы');
@@ -62,10 +70,16 @@ test.describe('Chinese browser', () => {
 test.describe('English browser', () => {
   test.use({ locale: 'en-US' });
 
-  test('opens the home page in English', async ({ page, context }) => {
+  test('opens in Russian by default and switches to English on click', async ({ page, context }) => {
     await allowPlainHttp(page);
 
     await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+
+    await Promise.all([
+      page.waitForEvent('load'),
+      page.locator('.header__lang .header__lang-btn[data-lang="en"]').click(),
+    ]);
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('.hero__title')).toContainText('together with AI');

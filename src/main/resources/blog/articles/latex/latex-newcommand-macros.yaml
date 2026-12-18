@@ -28,7 +28,7 @@ keywords:
   - 'как создать свою команду макрос в latex'
   - 'newcommand latex примеры'
 datePublished: '2026-09-05'
-dateModified: '2026-11-14'
+dateModified: '2026-12-18'
 readingTime: '7 мин'
 cardTitle: "Макросы в LaTeX: создание пользовательских команд через \\newcommand"
 cardDescription: |2-
@@ -52,6 +52,10 @@ toc:
     title: 'Макросы с аргументами по умолчанию'
   - id: 'renewcommand'
     title: "Переопределение существующих команд через \\renewcommand"
+  - id: 'best-practices'
+    title: 'Полезные макросы для дипломов и научных статей'
+  - id: 'faq'
+    title: 'Частые вопросы'
 sections:
   - id: 'why-macros'
     title: 'Зачем создавать свои макросы в LaTeX'
@@ -64,8 +68,7 @@ sections:
   - id: 'basic-syntax'
     title: 'Как создать свою команду макрос в LaTeX без параметров'
     html: |2-
-                              <p>Узнаем, <strong>как создать свою команду макрос в latex</strong> для
-      простого сокращения. Команда объявляется в преамбуле документа:</p>
+                              <p>Разберём, как создать свою команду (макрос) в LaTeX для простого сокращения. Команда объявляется в преамбуле документа:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX</span></div>
@@ -81,8 +84,7 @@ sections:
   - id: 'with-arguments'
     title: 'Команды с аргументами: newcommand в LaTeX с примерами'
     html: |2-
-                              <p>Рассмотрим практические <strong>newcommand latex примеры</strong> с
-      передачей переменных. Синтаксис команды с позиционными параметрами:
+                              <p>Рассмотрим практические примеры команды <code>\newcommand</code> в LaTeX с передачей переменных. Синтаксис команды с позиционными параметрами:
       <code>\newcommand{\имя}[число_аргументов]{определение}</code>.</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
@@ -109,6 +111,42 @@ sections:
       компиляции. В таких случаях используется директива <code>\renewcommand</code>, позволяющая
       переопределить стандартное поведение (например, заменить стандартное начертание греческой буквы
       на красивое <code>\renewcommand{\phi}{\varphi}</code>).</p>
+  - id: 'best-practices'
+    title: 'Полезные макросы для дипломов и научных статей'
+    html: |2-
+      <p>В крупных работах (ВКР, диссертации, статьи с большим числом формул) удобно вынести все пользовательские команды в отдельный файл <code>macros.tex</code> и подключать его в преамбуле строкой <code>\input{macros}</code>. Ниже — проверенный набор макросов, который экономит время и защищает от разнобоя в обозначениях:</p>
+      <div class="article-code">
+          <div class="article-code__header"><span class="article-code__lang">LaTeX</span></div>
+          <pre><code>\usepackage{amsmath,amssymb,graphicx}
+
+      % Математические множества и операторы
+      \newcommand{\R}{\mathbb{R}}
+      \newcommand{\N}{\mathbb{N}}
+      \DeclareMathOperator*{\argmin}{arg\,min}
+
+      % Единообразное оформление нормы, модуля и дифференциала
+      \newcommand{\abs}[1]{\left|#1\right|}
+      \newcommand{\norm}[1]{\left\|#1\right\|}
+      \newcommand{\dd}{\,\mathrm{d}}
+
+      % Быстрая вставка рисунка с шириной по умолчанию 0.8\linewidth
+      \newcommand{\fig}[3][0.8]{%
+        \begin{figure}[htbp]\centering
+          \includegraphics[width=#1\linewidth]{#2}
+          \caption{#3}\label{fig:#2}
+        \end{figure}%
+      }</code></pre>
+      </div>
+      <p>Если вы работаете в современном дистрибутиве TeX Live (включая Labkeeper), для макросов со сложными необязательными аргументами доступна встроенная команда <code>\NewDocumentCommand</code> из ядра LaTeX3 — она устойчивее к ошибкам и поддерживает сразу несколько опциональных параметров.</p>
+  - id: 'faq'
+    title: 'Частые вопросы'
+    html: |2-
+      <h3>В чём разница между newcommand и renewcommand?</h3>
+      <p>Команда <code>\newcommand</code> создаёт новый макрос и выдаёт ошибку, если имя уже занято — это защищает от случайной поломки стандартных команд. Команда <code>\renewcommand</code> намеренно переопределяет уже существующий макрос.</p>
+      <h3>Сколько аргументов может принимать команда в LaTeX?</h3>
+      <p>Стандартный <code>\newcommand</code> поддерживает от 0 до 9 аргументов (<code>#1</code>–<code>#9</code>), из которых опциональным может быть только первый. Если нужно несколько опциональных аргументов, используйте <code>\NewDocumentCommand</code> (максимум — те же 9 аргументов).</p>
+      <h3>Почему после макроса без аргументов пропадает пробел в тексте?</h3>
+      <p>TeX поглощает пробелы сразу после имени управляющей последовательности. Чтобы сохранить пробел в тексте, пишите <code>\mymacro{} текст</code>, <code>\mymacro\ текст</code> или подключите пакет <code>xspace</code>.</p>
 tips:
   - title: 'Имена команд только из букв'
     html: |2-

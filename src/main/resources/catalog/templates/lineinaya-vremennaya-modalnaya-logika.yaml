@@ -1,7 +1,7 @@
 catalogIndex: 21
 slug: lineinaya-vremennaya-modalnaya-logika
 projectId: d24a814f-ff8f-4b8c-8267-f824cf8c7b6b
-previewImage: '/assets/img/templates/lineinaya-vremennaya-modalnaya-logika.png'
+previewImage: '/assets/img/templates/lineinaya-vremennaya-modalnaya-logika.webp'
 cardTitle: 'Шаблон «Линейная временная модальная логика»'
 cardDescription: >-
   Дипломный текст в одном LaTeX-фрагменте: аннотация, аксиоматизация и полнота
@@ -20,7 +20,7 @@ metaDescription: >-
 breadcrumbTitle: 'Модальная логика'
 h1: 'Дипломная работа «Изучение линейной временной модальной логики»'
 datePublished: '2026-10-31'
-dateModified: '2026-10-31'
+dateModified: '2026-12-18'
 readingTime: '6 мин'
 keywords:
   - 'линейная временная модальная логика'
@@ -32,26 +32,19 @@ sidebarText: 'Откройте диплом и замените текст об�
 ctaTitle: 'Откройте шаблон диплома'
 ctaText: 'Готовый каркас диплома по модальной логике уже собран в Labkeeper.'
 toc:
-  - id: start
-    title: 'Как начать работу?'
   - id: description
     title: 'Что видно в PDF'
   - id: commands
     title: 'Какие команды задают каркас'
   - id: compile
     title: 'Компиляция и проверка'
+  - id: params
+    title: 'Параметры шаблона и частые вопросы'
+  - id: start
+    title: 'Как начать работу?'
   - id: link
     title: 'Ссылка на шаблон'
 sections:
-  - id: start
-    title: 'Как начать работу?'
-    html: |2-
-      <ol>
-          <li>Войдите в личный кабинет онлайн-редактора Labkeeper.</li>
-          <li>Создайте проект из шаблона.</li>
-          <li>Весь текст лежит в одном LaTeX-фрагменте: замените образец своим.</li>
-      </ol>
-      <p>Класс документа — <code>article</code>, опции <code>a4paper</code> и <code>12pt</code>. Интервал задан как <code>\linespread{1.3}</code>, включён <code>\frenchspacing</code>. Локализация — <code>babel</code> с опциями <code>english</code> и <code>russian</code>, кодировки <code>T2A</code> и <code>utf8</code>.</p>
   - id: description
     title: 'Что видно в PDF'
     html: |2-
@@ -91,8 +84,34 @@ sections:
     title: 'Компиляция и проверка'
     html: |2-
       <p>Нажмите кнопку компиляции в Labkeeper. Проверьте оглавление частей, что определения и теоремы нумеруются внутри раздела и что полуторный интервал не разъехался на длинных таблицах.</p>
+  - id: params
+    title: 'Параметры шаблона и частые вопросы'
+    html: |2-
+      <div class="article-table-wrapper">
+          <table class="article-table">
+              <thead><tr><th>Параметр</th><th>Значение</th></tr></thead>
+              <tbody>
+                  <tr><td>Движок и формат</td><td>pdfLaTeX</td></tr>
+                  <tr><td>Стандарт / назначение</td><td>Дипломная работа (математика и логика)</td></tr>
+                  <tr><td>Оформление</td><td>12 пт, теоремы, определения, доказательства</td></tr>
+                  <tr><td>Библиография</td><td>В шаблоне нет</td></tr>
+                  <tr><td>Язык</td><td>Русский</td></tr>
+                  <tr><td>Экспорт</td><td>Готовый PDF и исходники в zip-архиве</td></tr>
+              </tbody>
+          </table>
+      </div>
+      <h3>Можно ли использовать этот шаблон для диплома по другой математической теме?</h3>
+      <p>Да, в шаблоне уже настроены окружения теорем, лемм, определений и доказательств — замените разделы своим текстом (титульный лист и оглавление при необходимости добавляются отдельно).</p>
+      <h3>Как оформляются математические формулы и ссылки на теоремы?</h3>
+      <p>Можно использовать стандартные метки <code>\label</code> и ссылки <code>\ref</code> / <code>\eqref</code>, которые автоматически обновляют нумерацию при правках.</p>
+  - id: start
+    title: 'Как начать работу?'
+    html: |2-
+      <p>Откройте шаблон в онлайн-редакторе Labkeeper (регистрация не обязательна для просмотра). Весь текст лежит в одном LaTeX-фрагменте: замените образец своим.</p>
+      <p>Класс документа — <code>article</code>, опции <code>a4paper</code> и <code>12pt</code>. Интервал задан как <code>\linespread{1.3}</code>, включён <code>\frenchspacing</code>. Локализация — <code>babel</code> с опциями <code>english</code> и <code>russian</code>, кодировки <code>T2A</code> и <code>utf8</code>.</p>
   - id: link
     title: 'Ссылка на шаблон'
     html: |2-
       <p>В проекте уже собраны аннотация, части диплома и окружения теорем. Остаётся заменить текст образца своим.</p>
       <p><a href="{{publicUrl}}/project/d24a814f-ff8f-4b8c-8267-f824cf8c7b6b">Открыть шаблон «Линейная временная модальная логика» в онлайн-редакторе Labkeeper.</a></p>
+      <p>Полезные руководства по оформлению ВКР: <a href="/blog/latex-amsthm">теоремы, леммы и доказательства в LaTeX</a> и <a href="/blog/latex-diploma-gost">оформление диплома по ГОСТ 7.32-2017</a>.</p>

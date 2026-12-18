@@ -2,7 +2,7 @@ catalogIndex: 66
 slug: 'latex-xcolor-text-background'
 batch: 2
 title: 'Работа с цветом текста, ячеек и фона в LaTeX (пакет xcolor)'
-pageTitle: 'Цвет текста в LaTeX xcolor: цветная таблица онлайн — Labkeeper'
+pageTitle: 'Цвет текста, фона и таблиц в LaTeX (xcolor): базовые команды — Labkeeper'
 metaDescription: |2-
   Как изменить цвет текста в LaTeX через пакет xcolor, создать цветную таблицу онлайн, настроить
   фон ячеек и строк. Пошаговые примеры кода.
@@ -81,8 +81,7 @@ sections:
   - id: 'text-color'
     title: 'Как изменить цвет текста в latex xcolor: основные команды'
     html: |2-
-                              <p>Существует два базовых способа, <strong>как изменить цвет текста в
-      latex xcolor</strong>:</p>
+                              <p>Существует два базовых способа изменить цвет текста в LaTeX с помощью пакета xcolor:</p>
                               <ul>
                                   <li><code>\textcolor{имя_цвета}{текст}</code> — окрашивает только
       фрагмент текста внутри фигурных скобок.</li>
@@ -103,8 +102,7 @@ sections:
   - id: 'table-color'
     title: 'Цветная таблица latex онлайн: фон ячеек и зебра строк'
     html: |2-
-                              <p>С помощью опции <code>table</code> создается удобная для восприятия
-      <strong>цветная таблица latex онлайн</strong> с эффектом «зебры» (чередующиеся строки) или
+                              <p>С помощью опции <code>table</code> создаётся удобная для чтения цветная таблица в LaTeX с эффектом «зебры» (чередующиеся строки) или
       выделением итоговых значений.</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span

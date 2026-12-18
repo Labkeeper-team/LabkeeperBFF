@@ -65,10 +65,17 @@ function openPage({ page, cookie = null, stored = null, cookiesBlocked = false, 
     return result;
 }
 
-test('без сохранённого языка страница остаётся как есть и отдаёт свой язык редактору', () => {
+test('без сохранённого языка и без cookie страница остаётся на русском и не пишет в localStorage', () => {
     const page = openPage({ page: 'ru' });
     assert.equal(page.reloads, 0);
-    assert.equal(page.storage.get(KEY), 'ru');
+    assert.equal(page.jar.get(KEY), undefined);
+    assert.equal(page.storage.get(KEY), undefined);
+});
+
+test('если cookie уже задана, а в localStorage пусто, сайт отдаёт выбранный язык редактору', () => {
+    const page = openPage({ page: 'en', cookie: 'en' });
+    assert.equal(page.reloads, 0);
+    assert.equal(page.storage.get(KEY), 'en');
 });
 
 test('кнопка другого языка ставит cookie и перезагружает страницу', () => {
@@ -93,10 +100,20 @@ test('китайский, выбранный в редакторе, доходи
     assert.equal(page.jar.get(KEY), 'zh');
 });
 
-test('кнопка текущего языка ничего не делает', () => {
+test('кнопка текущего языка сохраняет выбор в cookie и localStorage без перезагрузки', () => {
+    const page = openPage({ page: 'ru' });
+    page.click('ru');
+    assert.equal(page.reloads, 0);
+    assert.equal(page.jar.get(KEY), 'ru');
+    assert.equal(page.storage.get(KEY), 'ru');
+});
+
+test('кнопка текущего языка при уже стоящей cookie не перезагружает страницу', () => {
     const page = openPage({ page: 'en', cookie: 'en' });
     page.click('en');
     assert.equal(page.reloads, 0);
+    assert.equal(page.jar.get(KEY), 'en');
+    assert.equal(page.storage.get(KEY), 'en');
 });
 
 test('язык, выбранный в редакторе, доходит до сайта одной перезагрузкой', () => {
@@ -123,55 +140,45 @@ test('без cookie язык не переключить, перезагрузо
     assert.equal(stale.reloads, 0);
 });
 
-test('чужое значение в localStorage не трогает страницу', () => {
+test('чужое значение в localStorage без cookie не трогает страницу и не перезаписывается', () => {
     const page = openPage({ page: 'ru', stored: 'de' });
     assert.equal(page.reloads, 0);
+    assert.equal(page.storage.get(KEY), 'de');
+});
+
+test('чужое значение в localStorage при наличии cookie заменяется на язык страницы', () => {
+    const page = openPage({ page: 'ru', cookie: 'ru', stored: 'de' });
+    assert.equal(page.reloads, 0);
     assert.equal(page.storage.get(KEY), 'ru');
 });
 
-test('первый заход из китайского браузера переключает сайт на китайский', () => {
+test('первый заход из китайского браузера оставляет сайт на русском и не навязывает ru редактору', () => {
     const page = openPage({ page: 'ru', browser: ['zh-CN', 'zh'] });
-    assert.equal(page.reloads, 1);
-    assert.equal(page.jar.get(KEY), 'zh');
-    assert.equal(page.storage.get(KEY), 'zh');
-
-    const after = openPage({ page: 'zh', cookie: 'zh', stored: 'zh', browser: ['zh-CN'] });
-    assert.equal(after.reloads, 0);
+    assert.equal(page.reloads, 0);
+    assert.equal(page.jar.get(KEY), undefined);
+    assert.equal(page.storage.get(KEY), undefined);
 });
 
-test('китайский браузер не отменяет язык, который человек уже выбрал', () => {
-    const chosen = openPage({ page: 'ru', cookie: 'ru', browser: ['zh-TW'] });
-    assert.equal(chosen.reloads, 0);
-
-    const fromEditor = openPage({ page: 'en', cookie: 'en', stored: 'en', browser: ['zh-CN'] });
-    assert.equal(fromEditor.reloads, 0);
-});
-
-test('другие языки браузера оставляют сайт на русском', () => {
+test('другие языки браузера оставляют сайт на русском и не пишут в localStorage', () => {
     const page = openPage({ page: 'ru', browser: ['de-DE', 'zh-CN'] });
     assert.equal(page.reloads, 0);
-    assert.equal(page.storage.get(KEY), 'ru');
+    assert.equal(page.storage.get(KEY), undefined);
 });
 
-test('китайский браузер без cookie не перезагружает страницу по кругу', () => {
-    const page = openPage({ page: 'ru', browser: ['zh-CN'], cookiesBlocked: true });
-    assert.equal(page.reloads, 0);
-});
-
-test('первый заход из английского браузера переключает сайт на английский', () => {
+test('первый заход из английского браузера оставляет сайт на русском и не навязывает ru редактору', () => {
     const page = openPage({ page: 'ru', browser: ['en-US', 'en'] });
-    assert.equal(page.reloads, 1);
-    assert.equal(page.jar.get(KEY), 'en');
-    assert.equal(page.storage.get(KEY), 'en');
+    assert.equal(page.reloads, 0);
+    assert.equal(page.jar.get(KEY), undefined);
+    assert.equal(page.storage.get(KEY), undefined);
 });
 
-test('русский браузер остаётся на русском', () => {
+test('русский браузер остаётся на русском без записи в localStorage до явного выбора', () => {
     const page = openPage({ page: 'ru', browser: ['ru-RU', 'en-US'] });
     assert.equal(page.reloads, 0);
-    assert.equal(page.storage.get(KEY), 'ru');
+    assert.equal(page.storage.get(KEY), undefined);
 });
 
-test('поисковые роботы с английским браузером видят русский', () => {
+test('поисковые роботы с английским браузером видят русский так же, как и обычные пользователи', () => {
     const googlebot = openPage({
         page: 'ru',
         browser: ['en-US'],

@@ -2,7 +2,7 @@ catalogIndex: 63
 slug: 'latex-forest-trees'
 batch: 2
 title: 'Построение красивых генеалогических и синтаксических деревьев (пакет forest)'
-pageTitle: 'Нарисовать дерево в LaTeX пакет forest: синтаксическое дерево онлайн — Labkeeper'
+pageTitle: 'Деревья и синтаксические схемы в LaTeX (forest) — Labkeeper'
 metaDescription: |2-
   Построение деревьев в LaTeX с помощью пакета forest: синтаксический разбор, генеалогические
   схемы, деревья решений. Простой скобочный синтаксис.
@@ -66,8 +66,7 @@ sections:
   - id: 'syntax'
     title: 'Нарисовать дерево в latex пакет forest: базовый синтаксис скобок'
     html: |2-
-                              <p>Подключите пакет: <code>\usepackage{forest}</code>. Чтобы быстро
-      <strong>нарисовать дерево в latex пакет forest</strong>, используется окружение
+                              <p>Подключите пакет: <code>\usepackage{forest}</code>. Чтобы быстро нарисовать дерево в LaTeX с помощью пакета forest, используется окружение
       <code>forest</code>, где каждый узел заключается в квадратные скобки <code>[...]</code>:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
@@ -89,8 +88,7 @@ sections:
   - id: 'linguistics'
     title: 'Синтаксическое дерево latex онлайн: лингвистический разбор'
     html: |2-
-                              <p>В лингвистике и компьютерной филологии постоянно строится
-      <strong>синтаксическое дерево latex онлайн</strong> (дерево составляющих или зависимостей):</p>
+                              <p>В лингвистике и компьютерной филологии часто строится синтаксическое дерево в LaTeX (дерево составляющих или зависимостей):</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX</span></div>

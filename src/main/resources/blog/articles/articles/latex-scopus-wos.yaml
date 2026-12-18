@@ -2,7 +2,7 @@ catalogIndex: 89
 slug: 'latex-scopus-wos'
 batch: 1
 title: 'Подготовка статьи для публикации в журнале Scopus/WoS: базовый шаблон LaTeX'
-pageTitle: 'Подготовка статьи для публикации в журнале Scopus/WoS: шаблон LaTeX — Labkeeper'
+pageTitle: 'Вёрстка статьи для Scopus и WoS в LaTeX — Labkeeper'
 metaDescription: |2-
   Шаблон статьи Scopus LaTeX онлайн: подготовка публикации WoS в LaTeX, настройка классов
   IEEEtran, elsarticle, авторов, аффилиаций, аннотации и библиографии.
@@ -16,7 +16,7 @@ schemaDescription: |2-
   Science в LaTeX.
 breadcrumbTitle: 'Шаблон Scopus/WoS в LaTeX'
 schemaBreadcrumbTitle: 'Статья Scopus/WoS в LaTeX'
-h1: 'Подготовка статьи для публикации в&nbsp;журнале Scopus/WoS: базовый шаблон LaTeX'
+h1: 'Вёрстка научной статьи для журналов Scopus и&nbsp;WoS в&nbsp;LaTeX'
 categories:
   - 'articles'
   - 'latex'
@@ -76,10 +76,10 @@ sections:
     html: |2-
                               <p>Ведущие научные издательства (Elsevier, Springer Nature, IEEE, Wiley,
       MDPI), индексируемые в Scopus и Web of Science, принимают рукописи в формате LaTeX.
-      Использование <strong>шаблона статьи scopus latex онлайн</strong> позволяет исследователям
+      Готовый шаблон статьи для Scopus на LaTeX позволяет исследователям
       сфокусироваться на научной сути работы, доверив типографику компилятору.</p>
-                              <p>При этом <strong>подготовка публикации wos в latex</strong> требует
-      соблюдать правила конкретного журнала. Издательства дают свои классы и шаблоны; многие журналы,
+                              <p>Официальные заготовки международных издательств собраны в каталоге: <a href="/templates/springer-nature">Springer Nature</a>, <a href="/templates/elsevier-elsarticle">Elsevier (elsarticle)</a>, <a href="/templates/ieee-conference-ieeetran">IEEEtran (конференции)</a> и <a href="/templates/mdpi">MDPI</a>.</p>
+                              <p>При этом подготовка публикации для Web of Science в LaTeX требует соблюдать правила конкретного журнала. Издательства дают свои классы и шаблоны; многие журналы,
       в том числе Elsevier и Springer Nature, принимают рукописи в одну колонку, а колонтитулы задаёт
       класс журнала — вручную через <a href="/blog/latex-fancyhdr">fancyhdr</a> их настраивают только
       в собственных документах. Обязательны указание грантовой поддержки (Funding/Acknowledgments),

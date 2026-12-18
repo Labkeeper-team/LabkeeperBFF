@@ -2,10 +2,8 @@ catalogIndex: 9
 slug: 'modern-it-resume-markdown-cv-as-code'
 batch: 2
 title: 'Шаблон современного IT-резюме в Markdown: пишем CV как код'
-pageTitle: 'Markdown шаблон резюме разработчика: создать CV в Markdown онлайн — Labkeeper'
-metaDescription: |2-
-  Современный Markdown шаблон резюме разработчика под концепцию CV-as-Code. Как создать CV в
-  Markdown онлайн и сохранить его в PDF, который читают ATS-системы, в Labkeeper.
+pageTitle: 'Резюме разработчика в Markdown: структура и пример — Labkeeper'
+metaDescription: 'Резюме разработчика в Markdown по подходу CV-as-Code: структура секций, готовый пример и экспорт в PDF для ATS-систем в Labkeeper.'
 breadcrumbTitle: 'Резюме в Markdown (CV as Code)'
 h1: 'Шаблон современного IT-резюме в&nbsp;Markdown: пишем CV как&nbsp;код'
 categories:
@@ -85,8 +83,7 @@ sections:
   - id: 'markdown-template'
     title: 'Markdown шаблон резюме разработчика: готовый образец'
     html: |2-
-                              <p>Практический <strong>markdown шаблон резюме разработчика</strong> с
-      разделением на ключевые секции:</p>
+                              <p>Практический шаблон резюме разработчика в Markdown с разделением на ключевые секции:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">Markdown CV Template</span></div>
@@ -122,8 +119,7 @@ sections:
   - id: 'online-creator'
     title: 'Создать CV в Markdown онлайн: пошаговая настройка в Labkeeper'
     html: |2-
-                              <p>Чтобы быстро <strong>создать cv в markdown онлайн</strong> без
-      установки локальных утилит Pandoc и Node.js, воспользуйтесь онлайн-редактором Labkeeper:</p>
+                              <p>Чтобы быстро собрать CV в Markdown прямо в браузере без установки локальных утилит Pandoc и Node.js, воспользуйтесь онлайн-редактором Labkeeper:</p>
                               <ol>
                                   <li>Создайте Markdown-проект и вставьте шаблон из раздела выше;</li>
                                   <li>Замените данные, ссылки и проекты своими — превью обновляется

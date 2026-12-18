@@ -1,7 +1,7 @@
 catalogIndex: 20
 slug: pogreshnosti-udelnoe-soprotivlenie
 projectId: c4c71322-14da-4394-b546-2ed0ace1ebfa
-previewImage: '/assets/img/templates/pogreshnosti-udelnoe-soprotivlenie.png'
+previewImage: '/assets/img/templates/pogreshnosti-udelnoe-soprotivlenie.webp'
 cardTitle: 'Шаблон «Погрешности удельного сопротивления»'
 cardDescription: >-
   Лабораторная 1.1.1 в Markdown: диаметр нихромовой проволоки, систематические
@@ -13,12 +13,12 @@ related:
   - 'statisticheskaya-obrabotka-izmerenii'
   - 'radiatsionnyi-fon'
 title: 'Шаблон лабораторной «Систематические и случайные погрешности»'
-pageTitle: 'Шаблон лабораторной 1.1.1 «Погрешности» — Labkeeper'
+pageTitle: 'Шаблон лабораторной 1.1.1 МФТИ «Погрешности» — Labkeeper'
 metaDescription: >-
   Шаблон лабораторной 1.1.1 об удельном сопротивлении нихрома: линейка,
   штангенциркуль, микрометр, мост и вольт-амперные характеристики.
 breadcrumbTitle: 'Погрешности'
-h1: 'Лабораторная работа 1.1.1 «Систематические и случайные погрешности»'
+h1: 'Шаблон лабораторной работы 1.1.1 МФТИ «Погрешности и удельное сопротивление»'
 datePublished: '2026-10-31'
 dateModified: '2026-10-31'
 readingTime: '5 мин'
@@ -32,8 +32,6 @@ sidebarText: 'Откройте лабораторную и замените из
 ctaTitle: 'Откройте шаблон лабораторной'
 ctaText: 'Готовый отчёт о погрешностях уже собран в Labkeeper.'
 toc:
-  - id: start
-    title: 'Как начать работу?'
   - id: description
     title: 'Что видно в PDF'
   - id: commands
@@ -42,18 +40,11 @@ toc:
     title: 'Компиляция и проверка'
   - id: source
     title: 'Источник и лицензия'
+  - id: start
+    title: 'Как начать работу?'
   - id: link
     title: 'Ссылка на шаблон'
 sections:
-  - id: start
-    title: 'Как начать работу?'
-    html: |2-
-      <ol>
-          <li>Войдите в личный кабинет онлайн-редактора Labkeeper.</li>
-          <li>Создайте проект из шаблона.</li>
-          <li>Слева замените измерения диаметра и тока, справа смотрите PDF.</li>
-      </ol>
-      <p>Это Markdown-проект. Часть присваиваний скрыта из PDF: у них выключены формула, подстановка или погрешность. Округление проекта — до первой значащей цифры.</p>
   - id: description
     title: 'Что видно в PDF'
     html: |2-
@@ -86,8 +77,14 @@ sections:
     title: 'Источник и лицензия'
     html: |2-
       <p>Отчёт основан на файлах <a href="https://github.com/BlackSamorez/mipt_lab/tree/HEAD/1.1.1/Koltakov_M" rel="nofollow">1.1.1/Koltakov_M</a> проекта <a href="https://github.com/BlackSamorez/mipt_lab" rel="nofollow">mipt_lab</a> (Copyright 2020 black_samorez), лицензия <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="nofollow">Apache 2.0</a>. Для Labkeeper отчёт переработан: расчёты, таблицы и графики строятся в самом проекте, изменены текст и выводы. Текст лицензии и сведения об источнике — в файлах <code>LICENSE.txt</code> и <code>SOURCE.txt</code>.</p>
+  - id: start
+    title: 'Как начать работу?'
+    html: |2-
+      <p>Откройте шаблон в онлайн-редакторе Labkeeper (регистрация не обязательна для просмотра). Слева замените измерения диаметра и тока, справа смотрите PDF.</p>
+      <p>Это Markdown-проект. Часть присваиваний скрыта из PDF: у них выключены формула, подстановка или погрешность. Округление проекта — до первой значащей цифры.</p>
   - id: link
     title: 'Ссылка на шаблон'
     html: |2-
       <p>В проекте уже собраны теория погрешностей, таблицы диаметра и график для трёх длин. Остаётся подставить свои измерения.</p>
       <p><a href="{{publicUrl}}/project/c4c71322-14da-4394-b546-2ed0ace1ebfa">Открыть шаблон «Погрешности удельного сопротивления» в онлайн-редакторе Labkeeper.</a></p>
+      <p>Полезные руководства по обработке данных: <a href="/blog/indirect-measurement-error-calculation-lab-report">расчёт погрешности косвенных измерений</a> и <a href="/blog/experiment-results-analysis-lab-report">анализ результатов эксперимента в отчёте</a>.</p>

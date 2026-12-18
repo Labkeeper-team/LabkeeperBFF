@@ -7,6 +7,7 @@ import org.springframework.core.io.support.PathMatchingResourcePatternResolver
 import org.springframework.stereotype.Component
 import org.yaml.snakeyaml.Yaml
 import java.time.LocalDate
+import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
@@ -26,6 +27,25 @@ class BlogCatalog(@Value($$"${io.labkeeper.host}") host: String) {
     val sliderJson = scriptJson(
         articles.map { mapOf("url" to "/blog/${it.slug}", "title" to it.sliderTitle, "text" to it.sliderText) },
     )
+
+    val itemListJsonLd = scriptJson(
+        mapOf(
+            "@context" to "https://schema.org",
+            "@type" to "ItemList",
+            "name" to "База знаний Labkeeper",
+            "numberOfItems" to articles.size,
+            "itemListElement" to articles.mapIndexed { index, article ->
+                mapOf(
+                    "@type" to "ListItem",
+                    "position" to index + 1,
+                    "name" to article.cardTitle,
+                    "url" to "$host/blog/${article.slug}",
+                )
+            },
+        ),
+    )
+
+    val rssXml: String = buildRssXml(host, articles)
 
     fun find(slug: String) = articles.firstOrNull { it.slug == slug }
 
@@ -90,7 +110,7 @@ class BlogArticle(yaml: Map<String, Any?>, siteUrl: String) {
     val previewImage: String? = null
     val canonicalPath = "/blog/$slug"
     val catalogHref = "/blog"
-    val catalogLabel = "Блог"
+    val catalogLabel = "База знаний"
     val relatedTitle = "Другие статьи"
     val relatedHref = "/blog"
     val relatedLabel = "Все статьи"
@@ -123,13 +143,15 @@ class BlogArticle(yaml: Map<String, Any?>, siteUrl: String) {
             "@type" to "BreadcrumbList",
             "itemListElement" to listOf(
                 "Главная" to "$siteUrl/",
-                "Блог" to "$siteUrl/blog",
+                "База знаний" to "$siteUrl/blog",
                 (yaml["schemaBreadcrumbTitle"] ?: breadcrumbTitle) to url,
             ).mapIndexed { index, (name, item) ->
                 mapOf("@type" to "ListItem", "position" to index + 1, "name" to name, "item" to item)
             },
         ),
     )
+
+    val faqJsonLd: String? = buildFaqJsonLd(sections)
 }
 
 data class ArticleTag(val id: String, val name: String)
@@ -193,6 +215,82 @@ private fun scriptJson(value: Any) = JSON.writeValueAsString(value).replace("<",
 private fun collapseWhitespace(text: String) = text.replace(WHITESPACE, " ").trim()
 
 private fun plain(text: String) = collapseWhitespace(text.replace("&nbsp;", " ").replace("\u00a0", " "))
+
+private fun escapeXml(text: String) = text
+    .replace("&", "&amp;")
+    .replace("<", "&lt;")
+    .replace(">", "&gt;")
+    .replace("\"", "&quot;")
+    .replace("'", "&apos;")
+
+private fun buildRssXml(host: String, articles: List<BlogArticle>): String {
+    val sorted = articles.sortedByDescending { it.dateModified }
+    val items = sorted.joinToString("\n") { article ->
+        val link = "$host/blog/${article.slug}"
+        val pubDate = LocalDate.parse(article.dateModified)
+            .atStartOfDay(ZoneOffset.UTC)
+            .format(DateTimeFormatter.RFC_1123_DATE_TIME)
+        val categories = article.categoryNames.joinToString("") {
+            "\n      <category>${escapeXml(it)}</category>"
+        }
+        """
+    <item>
+      <title>${escapeXml(article.cardTitle)}</title>
+      <link>$link</link>
+      <guid isPermaLink="true">$link</guid>
+      <description>${escapeXml(article.metaDescription)}</description>
+      <pubDate>$pubDate</pubDate>$categories
+    </item>
+        """.trimEnd()
+    }
+    return """
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>База знаний Labkeeper</title>
+    <link>$host/blog</link>
+    <atom:link href="$host/blog/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Практические статьи, руководства по ГОСТ, формулы и шаблоны по LaTeX и Markdown от Labkeeper.</description>
+    <language>ru</language>
+$items
+  </channel>
+</rss>
+    """.trimIndent() + "\n"
+}
+
+private val FAQ_PAIR = Regex(
+    "<h3>(.*?)</h3>\\s*<p>(.*?)</p>",
+    setOf(RegexOption.DOT_MATCHES_ALL, RegexOption.IGNORE_CASE),
+)
+private val HTML_TAG = Regex("<[^>]+>")
+
+private fun buildFaqJsonLd(sections: List<Map<String, String>>): String? {
+    val faqHtml = sections.firstOrNull { it["id"] == "faq" }?.get("html").orEmpty()
+    val entities = FAQ_PAIR.findAll(faqHtml).mapNotNull { match ->
+        val question = plain(match.groupValues[1].replace(HTML_TAG, " "))
+        val answer = plain(match.groupValues[2].replace(HTML_TAG, " "))
+        if (question.isBlank() || answer.isBlank()) {
+            null
+        } else {
+            mapOf(
+                "@type" to "Question",
+                "name" to question,
+                "acceptedAnswer" to mapOf("@type" to "Answer", "text" to answer),
+            )
+        }
+    }.toList()
+    return if (entities.isEmpty()) {
+        null
+    } else {
+        scriptJson(
+            mapOf(
+                "@context" to "https://schema.org",
+                "@type" to "FAQPage",
+                "mainEntity" to entities,
+            ),
+        )
+    }
+}
 
 private fun slugList(yaml: Map<String, Any?>, key: String, owner: String): List<String> {
     val raw = yaml[key] as? List<*> ?: error("Blog article '$owner' is missing '$key'")

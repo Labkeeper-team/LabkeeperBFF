@@ -33,6 +33,23 @@ class TemplateCatalog(@Value($$"${io.labkeeper.host}") host: String) {
         templates.map { mapOf("url" to it.canonicalPath, "title" to it.sliderTitle, "text" to it.sliderText) },
     )
 
+    val itemListJsonLd = scriptJson(
+        mapOf(
+            "@context" to "https://schema.org",
+            "@type" to "ItemList",
+            "name" to "Шаблоны Labkeeper",
+            "numberOfItems" to templates.size,
+            "itemListElement" to templates.mapIndexed { index, entry ->
+                mapOf(
+                    "@type" to "ListItem",
+                    "position" to index + 1,
+                    "name" to entry.cardTitle,
+                    "url" to "$host${entry.canonicalPath}",
+                )
+            },
+        ),
+    )
+
     fun find(slug: String) = templates.firstOrNull { it.slug == slug }
 
     /** Links listed in the template YAML under `related`, in that order. */
@@ -113,9 +130,12 @@ class TemplatePage(yaml: Map<String, Any?>, siteUrl: String, sourceName: String)
     val articleJsonLd = scriptJson(
         buildMap {
             put("@context", "https://schema.org")
-            put("@type", "Article")
+            put("@type", "CreativeWork")
             put("headline", text(yaml, "title") ?: cardTitle)
+            put("name", text(yaml, "title") ?: cardTitle)
             put("description", text(yaml, "schemaDescription") ?: metaDescription)
+            put("isAccessibleForFree", true)
+            put("encodingFormat", if ("markdown" in categoryIds) "text/markdown" else "application/x-tex")
             put("author", mapOf("@type" to "Organization", "name" to "Labkeeper", "url" to siteUrl))
             put(
                 "publisher",
@@ -147,6 +167,8 @@ class TemplatePage(yaml: Map<String, Any?>, siteUrl: String, sourceName: String)
             },
         ),
     )
+
+    val faqJsonLd: String? = null
 }
 
 private const val PUBLIC_URL_TOKEN = "{{publicUrl}}"
