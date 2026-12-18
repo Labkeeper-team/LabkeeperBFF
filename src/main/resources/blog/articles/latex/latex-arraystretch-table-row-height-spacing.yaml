@@ -69,8 +69,7 @@ sections:
   - id: 'arraystretch-command'
     title: 'Увеличить высоту строки в таблице LaTeX: макрос arraystretch'
     html: |2-
-                              <p>Самый быстрый и надежный способ <strong>увеличить высоту строки в
-      таблице latex</strong> — использовать команду:</p>
+                              <p>Самый быстрый и надёжный способ увеличить высоту строк в таблице LaTeX — использовать команду:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX Команда</span></div>
@@ -83,8 +82,7 @@ sections:
   - id: 'local-vs-global'
     title: 'Arraystretch настройка интервала: локальное против глобального применения'
     html: |2-
-                              <p>Грамотная <strong>arraystretch настройка интервала</strong> должна
-      быть <em>локальной</em>. Если объявить <code>\renewcommand{\arraystretch}{1.4}</code> в
+                              <p>Настройка межстрочного интервала таблицы через <code>\arraystretch</code> должна быть <em>локальной</em>. Если объявить <code>\renewcommand{\arraystretch}{1.4}</code> в
       преамбуле, растянутся не только обычные таблицы, но и все математические матрицы
       (<code>pmatrix</code>, <code>bmatrix</code>), что испортит формульный аппарат.</p>
                               <p>Применяйте настройку строго внутри окружения <code>table</code> или

@@ -1,7 +1,7 @@
 catalogIndex: 30
 slug: prezentatsiya-beamer
 projectId: a9665233-e155-4da2-aa72-7c2f5921f966
-previewImage: '/assets/img/templates/prezentatsiya-beamer.png'
+previewImage: '/assets/img/templates/prezentatsiya-beamer.webp'
 cardTitle: 'Шаблон презентации Beamer на русском'
 cardDescription: >-
   Презентация доклада на конференции или защите на классе beamer: тема
@@ -14,15 +14,12 @@ related:
   - 'statya-vak-biblatex-gost'
   - 'poyasnitelnaya-zapiska-eskd'
 title: 'LaTeX-шаблон презентации Beamer на русском языке'
-pageTitle: 'Шаблон презентации Beamer на русском — Labkeeper'
-metaDescription: >-
-  Шаблон презентации на классе beamer с русским babel для доклада на
-  конференции или защиты: титульный слайд, план, разделы, пошаговый показ
-  пунктов, заключение и список литературы.
+pageTitle: 'Шаблон презентации Beamer на русском в LaTeX онлайн — Labkeeper'
+metaDescription: 'LaTeX-шаблон презентации Beamer на русском языке для защиты и доклада: титульный слайд, план, формулы, пошаговые списки и библиография.'
 breadcrumbTitle: 'Презентация Beamer'
 h1: 'Шаблон презентации Beamer на русском языке'
 datePublished: '2026-11-08'
-dateModified: '2026-11-08'
+dateModified: '2026-12-18'
 readingTime: '4 мин'
 keywords:
   - 'шаблон презентации beamer'
@@ -34,8 +31,6 @@ sidebarText: 'Откройте шаблон презентации и замен
 ctaTitle: 'Откройте шаблон презентации'
 ctaText: 'Готовая презентация на beamer уже собрана в Labkeeper.'
 toc:
-  - id: start
-    title: 'Как начать работу?'
   - id: description
     title: 'Что входит в шаблон'
   - id: commands
@@ -44,17 +39,13 @@ toc:
     title: 'Компиляция и проверка'
   - id: source
     title: 'Источник и лицензия'
+  - id: params
+    title: 'Параметры шаблона и частые вопросы'
+  - id: start
+    title: 'Как начать работу?'
   - id: link
     title: 'Ссылка на шаблон'
 sections:
-  - id: start
-    title: 'Как начать работу?'
-    html: |2-
-      <ol>
-          <li>Войдите в личный кабинет онлайн-редактора Labkeeper.</li>
-          <li>Создайте проект из шаблона.</li>
-          <li>Заполните название, авторов, организации и дату, затем замените слайды-заготовки своими.</li>
-      </ol>
   - id: description
     title: 'Что входит в шаблон'
     html: |2-
@@ -96,8 +87,33 @@ sections:
     title: 'Источник и лицензия'
     html: |2-
       <p>Шаблон — русская версия решения <code>conference-ornate-20min</code> из документации пакета <a href="https://ctan.org/pkg/beamer" rel="nofollow">beamer</a> версии 3.78 (<a href="https://github.com/josephwright/beamer" rel="nofollow">репозиторий</a>), автор решения — Till Tantau (2004). Тексты слайдов и комментарии переведены на русский, структура и команды сохранены. Шаблон распространяется по лицензии GPL-2 с разрешением автора свободно копировать и изменять его.</p>
+  - id: params
+    title: 'Параметры шаблона и частые вопросы'
+    html: |2-
+      <div class="article-table-wrapper">
+          <table class="article-table">
+              <thead><tr><th>Параметр</th><th>Значение</th></tr></thead>
+              <tbody>
+                  <tr><td>Движок и формат</td><td>pdfLaTeX (Beamer)</td></tr>
+                  <tr><td>Стандарт / назначение</td><td>Презентация к защите ВКР, курсовой или доклада</td></tr>
+                  <tr><td>Оформление</td><td>4:3 (для 16:9 добавьте опцию <code>aspectratio=169</code>), кириллица и формулы из коробки</td></tr>
+                  <tr><td>Библиография</td><td>Слайд списка литературы на <code>thebibliography</code></td></tr>
+                  <tr><td>Язык</td><td>Русский</td></tr>
+                  <tr><td>Экспорт</td><td>Готовый PDF и исходники в zip-архиве</td></tr>
+              </tbody>
+          </table>
+      </div>
+      <h3>Можно ли изменить цветовую тему или соотношение сторон слайдов?</h3>
+      <p>Да, в преамбуле легко переключить тему (\usetheme{...}) и формат 16:9 или 4:3 одной опцией класса.</p>
+      <h3>Хорошо ли отображаются формулы и код на слайдах?</h3>
+      <p>Да, в Beamer работают все математические окружения amsmath и векторные графики без потери качества на проекторе.</p>
+  - id: start
+    title: 'Как начать работу?'
+    html: |2-
+      <p>Откройте шаблон в онлайн-редакторе Labkeeper (регистрация не обязательна для просмотра). Заполните название, авторов, организации и дату, затем замените слайды-заготовки своими.</p>
   - id: link
     title: 'Ссылка на шаблон'
     html: |2-
       <p>Каркас презентации уже собран. Остаётся заменить слайды-заготовки своими.</p>
       <p><a href="{{publicUrl}}/project/a9665233-e155-4da2-aa72-7c2f5921f966">Открыть шаблон презентации Beamer в онлайн-редакторе Labkeeper.</a></p>
+      <p>Полезные руководства по подготовке слайдов: <a href="/blog/diploma-defense-presentation-beamer-template">презентация к защите диплома в Beamer</a> и <a href="/blog/lab-defense-presentation-beamer-template">презентация к защите лабораторной работы</a>.</p>

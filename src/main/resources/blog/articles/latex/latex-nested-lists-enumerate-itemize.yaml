@@ -3,9 +3,7 @@ slug: 'latex-nested-lists-enumerate-itemize'
 batch: 2
 title: 'Списки в LaTeX по ГОСТ: вложенные enumerate и itemize, нумерация а), б)'
 pageTitle: 'Списки в LaTeX по ГОСТ: enumerate, itemize, enumitem — Labkeeper'
-metaDescription: |-
-  Списки в LaTeX по ГОСТ: вложенные enumerate и itemize, тире вместо точки, нумерация а), б),
-  1.1, отступ 1,25 см и компактный вид с enumitem. Готовый код и разбор ошибок.
+metaDescription: 'Списки в LaTeX по ГОСТ: вложенные enumerate и itemize, тире, нумерация а), б), отступ 1,25 см и настройка через enumitem с примерами.'
 breadcrumbTitle: 'Списки в LaTeX по ГОСТ'
 h1: 'Списки в&nbsp;LaTeX по&nbsp;ГОСТ: вложенные enumerate и&nbsp;itemize, нумерация а),&nbsp;б)'
 categories:

@@ -2,7 +2,7 @@ catalogIndex: 90
 slug: 'latex-list-of-figures-tables'
 batch: 1
 title: 'Автоматическая генерация списка иллюстраций и таблиц (List of Figures / Tables) по ГОСТ'
-pageTitle: 'Список иллюстраций и таблиц по ГОСТ в LaTeX (List of Figures/Tables) — Labkeeper'
+pageTitle: 'Список рисунков и таблиц по ГОСТ в LaTeX — Labkeeper'
 metaDescription: |2-
   Генерация списка таблиц и рисунков в LaTeX онлайн: оформление перечня иллюстраций LaTeX ГОСТ с
   пакетом tocloft, русификация, настройка отступов и точек.
@@ -84,9 +84,7 @@ sections:
       таблиц» (List of Tables, LoT). Среди структурных элементов ГОСТ 7.32-2017 такого перечня нет,
       поэтому нужен ли он, решает методичка. При ручном составлении любые изменения нумерации приводят
       к ошибкам.</p>
-                              <p>В LaTeX <strong>список таблиц и рисунков в latex онлайн</strong>
-      создается автоматически на основе подписей <code>\caption{}</code>, а <strong>оформление перечня
-      иллюстраций latex гост</strong> легко настраивается пакетом <code>tocloft</code>.</p>
+                              <p>В LaTeX список таблиц и рисунков собирается автоматически на основе подписей <code>\caption{}</code>, а оформление перечня иллюстраций по ГОСТ легко настраивается пакетом <code>tocloft</code>.</p>
   - id: 'builtin'
     title: "Стандартные команды \\listoffigures и \\listoftables"
     html: |2-

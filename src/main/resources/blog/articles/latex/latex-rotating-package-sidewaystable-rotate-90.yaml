@@ -2,7 +2,7 @@ catalogIndex: 4
 slug: 'latex-rotating-package-sidewaystable-rotate-90'
 batch: 2
 title: 'Вращение текста и широких таблиц на 90 градусов (пакет rotating)'
-pageTitle: 'Повернуть таблицу на 90 градусов LaTeX: пакет rotating sidewaystable — Labkeeper'
+pageTitle: 'Поворот таблицы на 90 градусов в LaTeX (rotating) — Labkeeper'
 metaDescription: |2-
   Как повернуть таблицу на 90 градусов в LaTeX: пакет rotating, окружение sidewaystable, альбомные
   таблицы в книжном документе и ГОСТ в Labkeeper.
@@ -71,8 +71,7 @@ sections:
   - id: 'rotating-package'
     title: 'Пакет rotating sidewaystable: подключение и синтаксис'
     html: |2-
-                              <p>Для реализации альбомного поворота используется специализированный
-      <strong>пакет rotating sidewaystable</strong>. Подключите его в преамбуле документа:</p>
+                              <p>Для реализации альбомного поворота используется пакет <code>rotating</code> и окружение <code>sidewaystable</code>. Подключите пакет в преамбуле документа:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX Преамбула</span></div>
@@ -88,8 +87,7 @@ sections:
   - id: 'turn-90'
     title: 'Повернуть таблицу на 90 градусов LaTeX: полный пример кода'
     html: |2-
-                              <p>Чтобы <strong>повернуть таблицу на 90 градусов latex</strong>,
-      замените стандартное окружение <code>\begin{table}</code> на
+                              <p>Чтобы повернуть таблицу на 90 градусов в LaTeX, замените стандартное окружение <code>\begin{table}</code> на
       <code>\begin{sidewaystable}</code>:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span

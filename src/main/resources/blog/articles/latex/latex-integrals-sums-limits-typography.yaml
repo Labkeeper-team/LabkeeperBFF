@@ -2,7 +2,7 @@ catalogIndex: 138
 slug: 'latex-integrals-sums-limits-typography'
 batch: 3
 title: 'Интегралы, суммы и пределы в LaTeX: limits, nolimits и математические стили'
-pageTitle: 'Интегралы, суммы и пределы в LaTeX: limits, nolimits и математические стили — Labkeeper'
+pageTitle: 'Интегралы, суммы и пределы в LaTeX: limits и стили — Labkeeper'
 metaDescription: 'Как набрать интеграл, сумму и предел, выбрать положение индексов, записать дифференциал и сохранить читаемость строки. Короткие примеры amsmath.'
 breadcrumbTitle: 'Интегралы, суммы и пределы'
 h1: 'Интегралы, суммы и пределы в LaTeX: limits, nolimits и математические стили'

@@ -1,0 +1,39 @@
+# Labkeeper
+
+> Labkeeper (https://labkeeper.io) — русскоязычный онлайн-редактор LaTeX и Markdown со встроенным ИИ-агентом DeepSeek, высокоточными вычислениями погрешностей, графиками из CSV и диаграммами. Прямой аналог Overleaf, работающий в России без VPN и с оплатой в рублях.
+
+## Ключевые возможности
+- Полновесная серверная компиляция LaTeX (`pdfLaTeX` и `XeLaTeX`) с увеличенным лимитом времени сборки PDF после входа.
+- Гибридный формат проектов: сегменты LaTeX, Markdown, вычислительные блоки и диаграммы Mermaid, PlantUML и draw.io в одном документе.
+- Встроенный ИИ-агент на базе DeepSeek: генерация и правка кода LaTeX, исправление ошибок компиляции, перенос текста и формул с изображений и сканов с пошаговым просмотром и принятием правок.
+- Встроенный язык расчётов: гауссовы погрешности с выводом шагов, метод наименьших квадратов (МНК), таблицы и графики из CSV прямо в документе.
+- Работает в браузере без установки TeX, поддерживает экспорт в PDF и zip-архив LaTeX, импорт архивов с `main.tex`.
+
+## Основные разделы сайта
+- [Главная страница](https://labkeeper.io/): обзор возможностей онлайн-редактора Labkeeper
+- [Каталог шаблонов](https://labkeeper.io/templates): готовые проекты LaTeX и Markdown (ГОСТ, ВКР, диссертации, статьи ВАК/РАН/Scopus, лабораторные, резюме, презентации)
+- [База знаний](https://labkeeper.io/blog): практические руководства по LaTeX, Markdown и оформлению научных и учебных работ по ГОСТ
+- [RSS-фид базы знаний](https://labkeeper.io/blog/rss.xml): лента обновлений статей
+- [О проекте и реквизиты](https://labkeeper.io/about): описание возможностей, аудитория, контакты и реквизиты
+
+## Популярные шаблоны
+- [Шаблон ВКР и отчёта о НИР по ГОСТ 7.32-2017](https://labkeeper.io/templates/vkr-gost-7-32-2017)
+- [Шаблон курсовой работы по ГОСТ 7.32-2017](https://labkeeper.io/templates/kursovaya-rabota-gost-7-32-2017)
+- [Шаблон кандидатской диссертации (disser)](https://labkeeper.io/templates/dissertatsiya-disser)
+- [Шаблон автореферата диссертации по ГОСТ Р 7.0.11](https://labkeeper.io/templates/avtoreferat-dissertatsii)
+- [Шаблон статьи ВАК и РИНЦ (biblatex-gost)](https://labkeeper.io/templates/statya-vak-biblatex-gost)
+- [Шаблон пояснительной записки со штампом ЕСКД](https://labkeeper.io/templates/poyasnitelnaya-zapiska-eskd)
+- [Шаблон отчёта по лабораторной работе](https://labkeeper.io/templates/otchet-po-laboratornoi-rabote)
+- [Шаблон презентации Beamer на русском](https://labkeeper.io/templates/prezentatsiya-beamer)
+- [Шаблон академического резюме (CV)](https://labkeeper.io/templates/rezyume-1)
+- [Шаблоны международных журналов: Springer Nature](https://labkeeper.io/templates/springer-nature), [Elsevier](https://labkeeper.io/templates/elsevier-elsarticle), [IEEEtran](https://labkeeper.io/templates/ieee-conference-ieeetran), [MDPI](https://labkeeper.io/templates/mdpi)
+
+## Ключевые руководства базы знаний
+- [Альтернативы Overleaf в России](https://labkeeper.io/blog/overleaf-alternatives-russia-online-latex)
+- [Оформление диплома и курсовой по ГОСТ 7.32-2017 в LaTeX](https://labkeeper.io/blog/latex-diploma-gost)
+- [Список литературы по ГОСТ в LaTeX](https://labkeeper.io/blog/latex-gost-bibliography)
+- [Формулы и пакет amsmath в LaTeX](https://labkeeper.io/blog/latex-formulas)
+- [Рамка и штамп ЕСКД в LaTeX (формы 2 и 2а)](https://labkeeper.io/blog/latex-eskd)
+- [Требования к научной статье ВАК и РИНЦ](https://labkeeper.io/blog/rinc-vak-scientific-article-template-fonts-margins)
+- [Вёрстка статьи для Scopus и WoS в LaTeX](https://labkeeper.io/blog/latex-scopus-wos)
+- [Экспорт Markdown в PDF](https://labkeeper.io/blog/markdown-to-pdf-export)

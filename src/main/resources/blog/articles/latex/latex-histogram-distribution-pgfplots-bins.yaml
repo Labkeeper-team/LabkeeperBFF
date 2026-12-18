@@ -2,7 +2,7 @@ catalogIndex: 127
 slug: 'latex-histogram-distribution-pgfplots-bins'
 batch: 3
 title: 'Гистограммы и распределения в LaTeX: интервалы, частоты и PGFPlots'
-pageTitle: 'Гистограммы и распределения в LaTeX: интервалы, частоты и PGFPlots — Labkeeper'
+pageTitle: 'Гистограммы и распределения в LaTeX (PGFPlots) — Labkeeper'
 metaDescription: 'Как построить гистограмму в LaTeX по заданным интервалам: проверить частоты, подписать оси и рисунок, отличить число наблюдений от плотности и использовать plot.'
 breadcrumbTitle: 'Гистограммы в LaTeX'
 h1: 'Гистограммы и распределения в LaTeX: интервалы, частоты и PGFPlots'

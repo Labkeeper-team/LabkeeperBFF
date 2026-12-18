@@ -1,7 +1,7 @@
 catalogIndex: 2
 slug: automation-and-remote-control
 projectId: 8769d371-3856-43eb-a6ab-697adc2a8955
-previewImage: '/assets/img/templates/automation-and-remote-control.png'
+previewImage: '/assets/img/templates/automation-and-remote-control.webp'
 cardTitle: 'Английский LaTeX-шаблон «Автоматика и телемеханика»'
 cardDescription: >-
   Шаблон английской версии статьи для журнала Automation and Remote Control:
@@ -37,8 +37,6 @@ ctaTitle: 'Откройте шаблон статьи'
 ctaText: >-
   Готовый английский LaTeX-шаблон журнала «Автоматика и телемеханика» уже собран в Labkeeper.
 toc:
-  - id: start
-    title: 'Как начать работу?'
   - id: description
     title: 'Описание шаблона, примеры оформления ключевых элементов'
   - id: compile
@@ -47,17 +45,11 @@ toc:
     title: 'Отправка статьи в редакцию журнала'
   - id: source
     title: 'Источник и лицензия'
+  - id: start
+    title: 'Как начать работу?'
   - id: link
     title: 'Ссылка на актуальный шаблон статьи'
 sections:
-  - id: start
-    title: 'Как начать работу?'
-    html: |2-
-      <ol>
-          <li>Войдите в личный кабинет онлайн-редактора Labkeeper.</li>
-          <li>Создайте проект из шаблона.</li>
-          <li>Начните подготовку: слева — исходный код LaTeX, справа — окно просмотра PDF.</li>
-      </ol>
   - id: description
     title: 'Описание шаблона, примеры оформления ключевых элементов'
     html: |2-
@@ -252,9 +244,14 @@ sections:
     title: 'Источник и лицензия'
     html: |2-
       <p>Шаблон основан на <a href="https://www.overleaf.com/latex/templates/automation-and-remote-control-ait/tybzzgrykfbz" rel="nofollow">Automation and Remote Control (AiT)</a> с Overleaf, автор Automation and Remote Control AiT, лицензия <a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow">CC BY 4.0</a>. Для Labkeeper шаблон изменён.</p>
+  - id: start
+    title: 'Как начать работу?'
+    html: |2-
+      <p>Откройте шаблон в онлайн-редакторе Labkeeper (регистрация не обязательна для просмотра). Слева — исходный код LaTeX, справа — окно просмотра PDF.</p>
   - id: link
     title: 'Ссылка на актуальный шаблон статьи'
     html: |2-
       <p>Используйте готовый актуальный шаблон для журнала «Автоматика и телемеханика», чтобы сфокусироваться
       на сути вашего исследования.</p>
       <p><a href="{{publicUrl}}/project/8769d371-3856-43eb-a6ab-697adc2a8955">Открыть шаблон научной статьи журнала «Автоматика и телемеханика» в онлайн-редакторе Labkeeper.</a></p>
+      <p>Полезные руководства по подготовке публикации: <a href="/blog/latex-scopus-wos">вёрстка статьи для Scopus и WoS в LaTeX</a> и <a href="/blog/journal-pdf-check-margins-fonts-file-size">проверка PDF перед отправкой в журнал</a>.</p>

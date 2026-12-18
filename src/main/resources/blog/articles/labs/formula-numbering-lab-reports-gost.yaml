@@ -2,7 +2,7 @@ catalogIndex: 56
 slug: 'formula-numbering-lab-reports-gost'
 batch: 2
 title: 'Сквозная нумерация формул в многостраничных отчетах'
-pageTitle: 'Как нумеровать формулы в лабораторной: нумерация по разделам ГОСТ — Labkeeper'
+pageTitle: 'Нумерация формул в лабораторной по ГОСТ — Labkeeper'
 metaDescription: |2-
   Как нумеровать формулы в лабораторной работе по разделам ГОСТ: сквозная нумерация, скобки,
   ссылки eqref, сброс счетчиков в LaTeX в Labkeeper.
@@ -81,8 +81,7 @@ sections:
   - id: 'latex-setup'
     title: 'Как нумеровать формулы в лабораторной: базовый amsmath и equation'
     html: |2-
-                              <p>Разберем практически, <strong>как нумеровать формулы в
-      лабораторной</strong> с помощью пакета <code>amsmath</code>:</p>
+                              <p>Разберём на практике, как нумеровать формулы в лабораторной работе с помощью пакета <code>amsmath</code>:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX</span></div>
@@ -107,8 +106,7 @@ sections:
   - id: 'section-numbering'
     title: 'Нумерация формул по разделам гост: команда numberwithin'
     html: |2-
-                              <p>Чтобы активировалась <strong>нумерация формул по разделам
-      гост</strong>, добавьте в преамбулу команду <code>\numberwithin</code> из пакета amsmath (по
+                              <p>Чтобы включить нумерацию формул по разделам (ГОСТ 7.32-2017 это допускает в п. 6.8.5, хотя основная — сквозная по п. 6.8.3), добавьте в преамбулу команду <code>\numberwithin</code> из пакета amsmath (по
       схожему принципу настраивается и <a href="/blog/figure-double-numbering-chapters-gost">двойная
       нумерация рисунков по главам</a>):</p>
                               <div class="article-code">
