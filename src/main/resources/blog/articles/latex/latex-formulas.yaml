@@ -3,10 +3,7 @@ slug: 'latex-formulas'
 batch: 1
 title: 'Пакет amsmath в LaTeX: формулы, выравнивание align и дроби'
 pageTitle: 'Пакет amsmath в LaTeX: формулы, выравнивание align и дроби — Labkeeper'
-metaDescription: |2-
-  Полное руководство по пакету amsmath в LaTeX с примерами: выравнивание формул по знаку равно
-  (align), разница между frac, dfrac и tfrac, матрицы и скобки. Попробуйте в онлайн-редакторе
-  Labkeeper!
+metaDescription: 'Руководство по формулам и пакету amsmath в LaTeX: выравнивание align, дроби frac и dfrac, матрицы, скобки и готовые примеры кода.'
 schemaDescription: |2-
   Полное руководство по пакету amsmath в LaTeX с примерами: выравнивание формул по знаку равно
   (align), разница между frac, dfrac и tfrac, матрицы и скобки.

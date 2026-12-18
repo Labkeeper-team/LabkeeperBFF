@@ -13,13 +13,19 @@
             content="Полезные статьи, практические руководства, готовые шаблоны по ГОСТ, формулы amsmath, химические структуры chemfig, таблицы и оформление научных работ в LaTeX."
         />
         <link rel="canonical" th:href="|${publicUrl}/blog|" />
+        <link
+            rel="alternate"
+            type="application/rss+xml"
+            title="База знаний Labkeeper"
+            th:href="|${publicUrl}/blog/rss.xml|"
+        />
         <meta property="og:type" content="website" />
         <meta property="og:url" th:content="|${publicUrl}/blog|" />
         <meta property="og:locale" content="ru_RU" />
         <meta property="og:site_name" content="Labkeeper" />
         <meta
             property="og:title"
-            content="Блог Labkeeper — статьи, шаблоны и руководства по LaTeX и Markdown"
+            content="База знаний Labkeeper — статьи, шаблоны и руководства по LaTeX и Markdown"
         />
         <meta
             property="og:description"
@@ -36,7 +42,7 @@
         />
         <meta
             name="twitter:title"
-            content="Блог Labkeeper — статьи и руководства по LaTeX и Markdown"
+            content="База знаний Labkeeper — статьи и руководства по LaTeX и Markdown"
         />
         <meta
             name="twitter:description"
@@ -47,7 +53,7 @@
             {
                 "@context": "https://schema.org",
                 "@type": "CollectionPage",
-                "headline": "Блог Labkeeper — статьи и руководства по LaTeX",
+                "headline": "База знаний Labkeeper — статьи и руководства по LaTeX",
                 "description": "Полезные статьи, практические руководства, готовые шаблоны по ГОСТ, формулы amsmath, таблицы и оформление научных работ в онлайн-редакторе Labkeeper.",
                 "author": {
                     "@type": "Organization",
@@ -65,6 +71,11 @@
                 "inLanguage": "ru"
             }
         </script>
+        <script
+            th:if="${catalogItemListJsonLd != null}"
+            type="application/ld+json"
+            th:utext="${catalogItemListJsonLd}"
+        ></script>
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -79,7 +90,7 @@
                     {
                         "@type": "ListItem",
                         "position": 2,
-                        "name": "Блог",
+                        "name": "База знаний",
                         "item": "[(${publicUrl})]/blog"
                     }
                 ]

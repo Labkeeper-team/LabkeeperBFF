@@ -71,8 +71,7 @@ sections:
   - id: 'hyperref-setup'
     title: 'Закладки в PDF LaTeX hyperref: эталонная конфигурация'
     html: |2-
-                              <p>Чтобы правильно сгенерировать <strong>закладки в pdf latex
-      hyperref</strong>, подключите пакет <em>в самом конце преамбулы</em> (за редким исключением
+                              <p>Чтобы сгенерировать закладки в PDF из LaTeX через пакет hyperref, подключите его <em>в самом конце преамбулы</em> (за редким исключением
       пакетов вроде <code>cleveref</code> или <code>bookmark</code>):</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
@@ -129,8 +128,7 @@ sections:
   - id: 'toc-navigation'
     title: 'Навигация по оглавлению PDF LaTeX: ссылки на формулы и рисунки'
     html: |2-
-                              <p>Полноценная <strong>навигация по оглавлению pdf latex</strong>
-      охватывает не только содержание, но и перекрестные ссылки в тексте. Используйте связку
+                              <p>Полноценная навигация по оглавлению PDF в LaTeX охватывает не только содержание, но и перекрестные ссылки в тексте. Используйте связку
       <code>\label{...}</code> и <code>\ref{...}</code> / <code>\eqref{...}</code>:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span

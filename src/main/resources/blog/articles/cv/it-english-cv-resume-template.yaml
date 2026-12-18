@@ -2,7 +2,7 @@ catalogIndex: 50
 slug: 'it-english-cv-resume-template'
 batch: 2
 title: 'Шаблон CV на чистом английском языке для IT-сферы'
-pageTitle: 'Шаблон резюме на английском CV builder: CV in english template IT — Labkeeper'
+pageTitle: 'Резюме на английском для IT: структура CV и пример — Labkeeper'
 metaDescription: |2-
   Шаблон резюме на английском в CV builder онлайн: готовый CV in english template IT для
   разработчиков, DevOps и Data Science в LaTeX в Labkeeper.
@@ -85,8 +85,7 @@ sections:
   - id: 'latex-template'
     title: 'Шаблон резюме на английском cv builder: готовый код LaTeX'
     html: |2-
-                              <p>Ниже представлен проверенный <strong>шаблон резюме на английском cv
-      builder</strong> (на базе всемирно признанного стандарта Jake's Resume):</p>
+                              <p>Ниже приведён проверенный шаблон резюме (CV) на английском языке (на базе всемирно признанного стандарта Jake's Resume):</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX (IT Resume Template)</span></div>
@@ -167,8 +166,7 @@ sections:
   - id: 'it-keywords'
     title: 'Cv in english template it: формулировки достижений (XYZ-формула Google)'
     html: |2-
-                              <p>В качественном <strong>cv in english template it</strong> каждый
-      пункт опыта работы формулируется по формуле Google: <em>«Accomplished [X] as measured by [Y], by
+                              <p>В сильном IT-резюме (CV) на английском каждый пункт опыта работы формулируется по формуле Google: <em>«Accomplished [X] as measured by [Y], by
       doing [Z]»</em> («Достиг X, что подтверждается метрикой Y, за счет выполнения Z»).</p>
                               <p>Используйте сильные глаголы действия в прошедшем времени:
       <em>Architected, Refactored, Deployed, Accelerated, Automated, Streamlined</em> вместо

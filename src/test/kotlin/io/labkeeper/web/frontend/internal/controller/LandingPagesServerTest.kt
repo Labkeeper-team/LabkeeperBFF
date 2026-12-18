@@ -133,7 +133,8 @@ class LandingPagesServerTest(
                 body shouldNotContain "[(\${"
                 body shouldContain "<link rel=\"canonical\" href=\"https://labkeeper.test$path\""
                 body shouldContain "property=\"og:url\" content=\"https://labkeeper.test$path\""
-                OG_IMAGE.find(body)?.groupValues?.get(1).orEmpty() shouldEndWith ".png"
+                val ogImage = OG_IMAGE.find(body)?.groupValues?.get(1).orEmpty()
+                (ogImage.endsWith(".png") || ogImage.endsWith(".webp")) shouldBe true
                 body shouldNotContain "og-image.svg"
                 body shouldContain "href=\"mailto:hello@labkeeper.test\""
             }
@@ -221,7 +222,7 @@ class LandingPagesServerTest(
 
         val cv = get("/templates/rezyume-1", MediaType.TEXT_HTML)
         cv shouldContain "href=\"/templates/altacv\""
-        cv shouldContain "src=\"/assets/img/templates/rezyume-1.png\""
+        cv shouldContain "src=\"/assets/img/templates/rezyume-1.webp\""
         cv shouldContain "href=\"/templates/simple-hipster-cv\""
         cv shouldNotContain "href=\"/templates/automation-and-remote-control\""
 
@@ -246,12 +247,12 @@ class LandingPagesServerTest(
         newTemplates.forEach { (slug, projectId) ->
             catalog shouldContain "href=\"/templates/$slug\""
             val page = get("/templates/$slug", MediaType.TEXT_HTML)
-            page shouldContain "src=\"/assets/img/templates/$slug.png\""
+            page shouldContain "src=\"/assets/img/templates/$slug.webp\""
             page shouldContain "href=\"/project/$projectId\""
             page shouldContain "https://labkeeper.test/project/$projectId"
             page shouldContain "Источник и лицензия"
             page shouldNotContain "labkeeper.io"
-            webTestClient.get().uri("/assets/img/templates/$slug.png").exchange().expectStatus().isOk
+            webTestClient.get().uri("/assets/img/templates/$slug.webp").exchange().expectStatus().isOk
         }
 
         val diplomaFilter = Regex("data-category=\"([^\"]*)\"[^>]*>[\\s\\S]*?href=\"/templates/([a-z0-9-]+)\"")
@@ -323,6 +324,7 @@ class LandingPagesServerTest(
             Disallow: /pay?
             Disallow: /oauth2/
             Disallow: /qr/
+            Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&ysclid&gclid&fbclid&etext /
 
             Sitemap: https://labkeeper.test/sitemap.xml
 
@@ -332,6 +334,40 @@ class LandingPagesServerTest(
         ok("/assets/js/katex.js", MediaType.valueOf("text/javascript"))
         ok("/assets/css/katex.css", MediaType.valueOf("text/css"))
         ok("/assets/css/fonts/KaTeX_Main-Regular.woff2")
+        val llms = get("/llms.txt", MediaType.TEXT_PLAIN)
+        llms shouldContain "# Labkeeper"
+        llms shouldContain "/blog/rss.xml"
+    }
+
+    @Test
+    fun seoFeedsAndStructuredDataAreRendered() {
+        val rss = get("/blog/rss.xml", MediaType.valueOf("application/rss+xml"))
+        rss shouldStartWith "<?xml"
+        rss shouldContain "<rss version=\"2.0\""
+        rss shouldContain "<title>База знаний Labkeeper</title>"
+        rss shouldContain "<link>https://labkeeper.test/blog/latex-formulas</link>"
+        rss shouldNotContain "labkeeper.io"
+
+        val blogCatalog = get("/blog", MediaType.TEXT_HTML)
+        blogCatalog shouldContain "\"@type\":\"ItemList\""
+        blogCatalog shouldContain "\"name\":\"База знаний Labkeeper\""
+        blogCatalog shouldContain "href=\"https://labkeeper.test/blog/rss.xml\""
+
+        val templateCatalog = get("/templates", MediaType.TEXT_HTML)
+        templateCatalog shouldContain "\"@type\":\"ItemList\""
+        templateCatalog shouldContain "\"name\":\"Шаблоны Labkeeper\""
+
+        val faqArticle = get("/blog/latex-newcommand-macros", MediaType.TEXT_HTML)
+        faqArticle shouldContain "\"@type\":\"FAQPage\""
+        faqArticle shouldContain "\"@type\":\"Question\""
+
+        val texTemplate = get("/templates/vkr-gost-7-32-2017", MediaType.TEXT_HTML)
+        texTemplate shouldContain "\"@type\":\"CreativeWork\""
+        texTemplate shouldContain "\"encodingFormat\":\"application/x-tex\""
+
+        val mdTemplate = get("/templates/individualnyi-proekt", MediaType.TEXT_HTML)
+        mdTemplate shouldContain "\"@type\":\"CreativeWork\""
+        mdTemplate shouldContain "\"encodingFormat\":\"text/markdown\""
     }
 
     @Test

@@ -1,7 +1,7 @@
 catalogIndex: 27
 slug: ieee-conference-ieeetran
 projectId: 0a27ad9b-e22a-4843-9a86-70910820416c
-previewImage: '/assets/img/templates/ieee-conference-ieeetran.png'
+previewImage: '/assets/img/templates/ieee-conference-ieeetran.webp'
 cardTitle: 'Шаблон статьи для конференции IEEE'
 cardDescription: >-
   Официальный шаблон bare_conf.tex на классе IEEEtran: заголовок, блоки
@@ -16,14 +16,11 @@ related:
   - 'springer-nature'
 title: 'Официальный LaTeX-шаблон статьи для конференций IEEE'
 pageTitle: 'Шаблон IEEE Conference (IEEEtran) — Labkeeper'
-metaDescription: >-
-  Шаблон bare_conf.tex на классе IEEEtran для статей конференций IEEE:
-  заголовок, блоки авторов, аннотация, разделы, благодарности и список
-  литературы в формате двух колонок.
+metaDescription: 'LaTeX-шаблон bare_conf.tex на классе IEEEtran для конференций IEEE: двухколоночный макет, блоки авторов, формулы и библиография IEEE.'
 breadcrumbTitle: 'IEEE Conference'
 h1: 'Шаблон статьи для конференций IEEE на классе IEEEtran'
 datePublished: '2026-11-08'
-dateModified: '2026-11-08'
+dateModified: '2026-12-18'
 readingTime: '4 мин'
 keywords:
   - 'IEEE conference LaTeX шаблон'
@@ -35,8 +32,6 @@ sidebarText: 'Откройте шаблон статьи и продолжите
 ctaTitle: 'Откройте шаблон статьи'
 ctaText: 'Официальный шаблон IEEE для конференций уже собран в Labkeeper.'
 toc:
-  - id: start
-    title: 'Как начать работу?'
   - id: description
     title: 'Что входит в шаблон'
   - id: commands
@@ -45,17 +40,13 @@ toc:
     title: 'Компиляция и проверка'
   - id: source
     title: 'Источник и лицензия'
+  - id: params
+    title: 'Параметры шаблона и частые вопросы'
+  - id: start
+    title: 'Как начать работу?'
   - id: link
     title: 'Ссылка на шаблон'
 sections:
-  - id: start
-    title: 'Как начать работу?'
-    html: |2-
-      <ol>
-          <li>Войдите в личный кабинет онлайн-редактора Labkeeper.</li>
-          <li>Создайте проект из шаблона.</li>
-          <li>Замените заголовок, авторов и аннотацию, затем пишите разделы статьи.</li>
-      </ol>
   - id: description
     title: 'Что входит в шаблон'
     html: |2-
@@ -86,8 +77,33 @@ sections:
     title: 'Источник и лицензия'
     html: |2-
       <p>Шаблон <code>bare_conf.tex</code> (версия 1.4b) взят из пакета <a href="https://ctan.org/pkg/ieeetran" rel="nofollow">IEEEtran</a> на CTAN, исправлен только путь в комментарии к <code>\bibliography</code>. IEEE публикует и <a href="https://www.ieee.org/conferences/publishing/templates" rel="nofollow">собственный архив шаблона</a>; проверьте, какой вариант требует ваша конференция. Пакет распространяется по лицензии LPPL версии 1.3.</p>
+  - id: params
+    title: 'Параметры шаблона и частые вопросы'
+    html: |2-
+      <div class="article-table-wrapper">
+          <table class="article-table">
+              <thead><tr><th>Параметр</th><th>Значение</th></tr></thead>
+              <tbody>
+                  <tr><td>Движок и формат</td><td>pdfLaTeX (класс IEEEtran)</td></tr>
+                  <tr><td>Стандарт / назначение</td><td>Конференции IEEE (Scopus / IEEE Xplore)</td></tr>
+                  <tr><td>Оформление</td><td>Две колонки, 10 пт Times, строгие отступы IEEE</td></tr>
+                  <tr><td>Библиография</td><td><code>thebibliography</code>, можно перейти на BibTeX</td></tr>
+                  <tr><td>Язык</td><td>Английский</td></tr>
+                  <tr><td>Экспорт</td><td>Готовый PDF и исходники в zip-архиве</td></tr>
+              </tbody>
+          </table>
+      </div>
+      <h3>Как добавить нескольких авторов из разных университетов?</h3>
+      <p>Используйте стандартные блоки \IEEEauthorblockN и \IEEEauthorblockA внутри команды \author{...} — они уже показаны в примере.</p>
+      <h3>Соответствует ли итоговый PDF проверке IEEE PDF eXpress?</h3>
+      <p>Класс <code>IEEEtran</code> задаёт стандартную типографику и поля IEEE, но прохождение проверки IEEE PDF eXpress зависит также от ваших рисунков и встроенных в них шрифтов — готовый PDF нужно проверить перед подачей.</p>
+  - id: start
+    title: 'Как начать работу?'
+    html: |2-
+      <p>Откройте шаблон в онлайн-редакторе Labkeeper (регистрация не обязательна для просмотра). Замените заголовок, авторов и аннотацию, затем пишите разделы статьи.</p>
   - id: link
     title: 'Ссылка на шаблон'
     html: |2-
       <p>Используйте официальный шаблон IEEE, чтобы сосредоточиться на содержании статьи.</p>
       <p><a href="{{publicUrl}}/project/0a27ad9b-e22a-4843-9a86-70910820416c">Открыть шаблон IEEE Conference в онлайн-редакторе Labkeeper.</a></p>
+      <p>Полезные руководства по подготовке статьи: <a href="/blog/latex-scopus-wos">вёрстка статьи для Scopus и WoS в LaTeX</a> и <a href="/blog/journal-pdf-check-margins-fonts-file-size">проверка PDF перед отправкой в журнал</a>.</p>

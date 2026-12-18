@@ -69,8 +69,7 @@ sections:
   - id: 'double-numbering'
     title: 'Двойная нумерация рисунков гост вкр: первая и вторая цифры'
     html: |2-
-                              <p>Каноническая <strong>двойная нумерация рисунков гост вкр</strong>
-      выглядит следующим образом (в том числе при <a
+                              <p>Двойная нумерация рисунков в ВКР по ГОСТ выглядит следующим образом (в том числе при <a
       href="/blog/software-screenshots-report-gost-caption">оформлении скриншотов программ в
       отчете</a>):</p>
                               <div class="article-code">
@@ -87,8 +86,7 @@ sections:
   - id: 'chapter-setup'
     title: 'Нумерация по главам дипломная работа: настройка в LaTeX'
     html: |2-
-                              <p>Чтобы активировалась <strong>нумерация по главам дипломная
-      работа</strong> в документе класса <code>report</code> или <code>book</code>, достаточно
+                              <p>Чтобы в дипломной работе включилась нумерация рисунков по главам в документе класса <code>report</code> или <code>book</code>, достаточно
       стандартного механизма TeX:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span

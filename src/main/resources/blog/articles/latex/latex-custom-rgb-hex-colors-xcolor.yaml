@@ -2,7 +2,7 @@ catalogIndex: 41
 slug: 'latex-custom-rgb-hex-colors-xcolor'
 batch: 2
 title: 'Пользовательские цвета RGB и HEX для текста (пакет xcolor)'
-pageTitle: 'Свой цвет HEX в LaTeX xcolor: цвета RGB и CMYK онлайн — Labkeeper'
+pageTitle: 'Свой цвет HEX и RGB в LaTeX (xcolor): задание палитры — Labkeeper'
 metaDescription: |2-
   Как задать свой цвет HEX в LaTeX через xcolor: цвета RGB и CMYK, HTML-коды и брендовые палитры
   для текста, рамок и фона в онлайн-редакторе Labkeeper.
@@ -69,8 +69,7 @@ sections:
   - id: 'hex-define'
     title: 'Свой цвет hex в latex xcolor: директива definecolor'
     html: |2-
-                              <p>Самый удобный способ для веб-разработчиков и дизайнеров задать
-      <strong>свой цвет hex в latex xcolor</strong> — использовать модель <code>HTML</code>
+                              <p>Самый удобный способ для веб-разработчиков и дизайнеров задать свой HEX-цвет в LaTeX через пакет xcolor — использовать модель <code>HTML</code>
       (шестнадцатеричный код без решетки):</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
@@ -88,8 +87,7 @@ sections:
   - id: 'rgb-define'
     title: 'Цвет RGB в LaTeX xcolor: модели дробного и целочисленного RGB'
     html: |2-
-                              <p>Чтобы задать <strong>цвет RGB в LaTeX xcolor</strong>, в пакете
-      предусмотрены две разновидности модели:</p>
+                              <p>Чтобы задать цвет в модели RGB в LaTeX с пакетом xcolor, предусмотрены две разновидности модели:</p>
                               <ul>
                                   <li><strong>Дробный <code>rgb</code> (значения каналов от 0.0 до
       1.0):</strong>

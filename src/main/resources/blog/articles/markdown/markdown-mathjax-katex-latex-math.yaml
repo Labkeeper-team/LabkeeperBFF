@@ -3,9 +3,7 @@ slug: 'markdown-mathjax-katex-latex-math'
 batch: 2
 title: 'Формулы в Markdown: как вставлять математику (MathJax и KaTeX)'
 pageTitle: 'Формулы в Markdown: синтаксис $ и $$, MathJax и KaTeX — Labkeeper'
-metaDescription: |-
-  Как вставить формулу в Markdown: строчные $…$ и выключные $$…$$, синтаксис GitHub и GitLab,
-  отличия KaTeX от MathJax, частые ошибки экранирования. Примеры и онлайн-редактор.
+metaDescription: 'Как вставить формулы в Markdown: строчные $…$ и выключные $$…$$, синтаксис GitHub и GitLab, отличия KaTeX от MathJax и разбор ошибок.'
 breadcrumbTitle: 'Формулы в Markdown (MathJax и KaTeX)'
 h1: 'Формулы в&nbsp;Markdown: как вставлять математику (MathJax и&nbsp;KaTeX)'
 categories:

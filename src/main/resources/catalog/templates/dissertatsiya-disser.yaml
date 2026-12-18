@@ -1,7 +1,7 @@
 catalogIndex: 23
 slug: dissertatsiya-disser
 projectId: f121883e-f6b3-4387-a47d-d06cb962f7e1
-previewImage: '/assets/img/templates/dissertatsiya-disser.png'
+previewImage: '/assets/img/templates/dissertatsiya-disser.webp'
 cardTitle: 'Шаблон кандидатской диссертации на классе disser'
 cardDescription: >-
   LaTeX-шаблон диссертации на соискание учёной степени кандидата наук:
@@ -15,15 +15,12 @@ related:
   - 'poyasnitelnaya-zapiska-eskd'
   - 'prezentatsiya-beamer'
 title: 'LaTeX-шаблон кандидатской диссертации на классе disser'
-pageTitle: 'Шаблон диссертации на LaTeX (disser) — Labkeeper'
-metaDescription: >-
-  Шаблон кандидатской диссертации на классе disser: титульный лист «На правах
-  рукописи», оглавление, введение, главы, список сокращений и обозначений,
-  список литературы по ГОСТ через biblatex-gost.
+pageTitle: 'Шаблон диссертации в LaTeX (класс disser) онлайн — Labkeeper'
+metaDescription: 'LaTeX-шаблон кандидатской диссертации на классе disser: титульный лист, оглавление, главы, список обозначений и библиография по ГОСТ.'
 breadcrumbTitle: 'Диссертация (disser)'
 h1: 'Шаблон кандидатской диссертации на классе disser'
 datePublished: '2026-11-08'
-dateModified: '2026-11-08'
+dateModified: '2026-12-18'
 readingTime: '5 мин'
 keywords:
   - 'шаблон диссертации LaTeX'
@@ -35,8 +32,6 @@ sidebarText: 'Откройте шаблон диссертации и замен
 ctaTitle: 'Откройте шаблон диссертации'
 ctaText: 'Готовый каркас кандидатской диссертации уже собран в Labkeeper.'
 toc:
-  - id: start
-    title: 'Как начать работу?'
   - id: description
     title: 'Что входит в шаблон'
   - id: commands
@@ -45,17 +40,13 @@ toc:
     title: 'Компиляция и проверка'
   - id: source
     title: 'Источник и лицензия'
+  - id: params
+    title: 'Параметры шаблона и частые вопросы'
+  - id: start
+    title: 'Как начать работу?'
   - id: link
     title: 'Ссылка на шаблон'
 sections:
-  - id: start
-    title: 'Как начать работу?'
-    html: |2-
-      <ol>
-          <li>Войдите в личный кабинет онлайн-редактора Labkeeper.</li>
-          <li>Создайте проект из шаблона.</li>
-          <li>Заполните данные титульного листа в <code>common.tex</code>, затем пишите введение в <code>intro.tex</code> и главы в <code>1.tex</code>.</li>
-      </ol>
   - id: description
     title: 'Что входит в шаблон'
     html: |2-
@@ -94,8 +85,33 @@ sections:
     title: 'Источник и лицензия'
     html: |2-
       <p>Шаблон взят из пакета <a href="https://ctan.org/pkg/disser" rel="nofollow">disser</a> на CTAN (шаблон кандидатской диссертации, пакет версии 1.5.0, класс версии 1.4.1). Пакет распространяется по лицензии LPPL версии 1.3 или новее.</p>
+  - id: params
+    title: 'Параметры шаблона и частые вопросы'
+    html: |2-
+      <div class="article-table-wrapper">
+          <table class="article-table">
+              <thead><tr><th>Параметр</th><th>Значение</th></tr></thead>
+              <tbody>
+                  <tr><td>Движок и формат</td><td>pdfLaTeX (класс disser)</td></tr>
+                  <tr><td>Стандарт / назначение</td><td>ГОСТ Р 7.0.11-2011 (Кандидатская диссертация)</td></tr>
+                  <tr><td>Оформление</td><td>14 пт, интервал 1,5, поля ГОСТ, модульные главы</td></tr>
+                  <tr><td>Библиография</td><td>BibLaTeX (<code>backend=biber</code>, <code>style=gost-numeric</code>)</td></tr>
+                  <tr><td>Язык</td><td>Русский</td></tr>
+                  <tr><td>Экспорт</td><td>Готовый PDF и исходники в zip-архиве</td></tr>
+              </tbody>
+          </table>
+      </div>
+      <h3>Удобно ли работать с большой диссертацией на 150+ страниц онлайн?</h3>
+      <p>Проект разбит на отдельные файлы глав, что удобно при редактировании крупной рукописи. Учитывайте серверный лимит времени на одну сборку: для тяжёлых рисунков используйте PDF/JPG и при черновых прогонах включайте опцию <code>draft</code>.</p>
+      <h3>Включён ли список сокращений и условных обозначений?</h3>
+      <p>Да, в структуре предусмотрены введение, главы, заключение, список сокращений (<code>main.nls</code>) и библиография; раздел приложений в шаблоне закомментирован — при необходимости его нужно включить.</p>
+  - id: start
+    title: 'Как начать работу?'
+    html: |2-
+      <p>Откройте шаблон в онлайн-редакторе Labkeeper (регистрация не обязательна для просмотра). Заполните данные титульного листа в <code>common.tex</code>, затем пишите введение в <code>intro.tex</code> и главы в <code>1.tex</code>.</p>
   - id: link
     title: 'Ссылка на шаблон'
     html: |2-
       <p>Титульный лист, оглавление, список обозначений и литература по ГОСТ уже собраны. Остаётся заменить текст образца своим.</p>
       <p><a href="{{publicUrl}}/project/f121883e-f6b3-4387-a47d-d06cb962f7e1">Открыть шаблон диссертации в онлайн-редакторе Labkeeper.</a></p>
+      <p>Полезные руководства по оформлению: <a href="/blog/latex-dissertation">оформление диссертации и автореферата по ГОСТ Р 7.0.11</a>, <a href="/blog/latex-multi-file-document-input-include">разбиение большой работы на файлы</a> и <a href="/blog/latex-gost-bibliography">список литературы по ГОСТ</a>.</p>

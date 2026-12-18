@@ -3,9 +3,7 @@ slug: 'latex-systems-equations'
 batch: 1
 title: 'Система уравнений в LaTeX: фигурная скобка, cases и aligned'
 pageTitle: 'Система уравнений в LaTeX: фигурная скобка, cases, aligned — Labkeeper'
-metaDescription: |-
-  Как набрать систему уравнений в LaTeX: cases, aligned, systeme, совокупность с квадратной скобкой,
-  системы неравенств, dcases и нумерация строк. Готовый код и типичные ошибки.
+metaDescription: 'Как набрать систему уравнений в LaTeX: cases, aligned, systeme, совокупность, системы неравенств и нумерация строк. Примеры и разбор ошибок.'
 ogTitle: 'Система уравнений в LaTeX: фигурная скобка, cases и aligned — Labkeeper'
 ogDescription: |-
   Системы уравнений и неравенств с фигурной скобкой в LaTeX: cases, aligned, systeme, совокупности

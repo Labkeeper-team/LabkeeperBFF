@@ -81,8 +81,7 @@ sections:
   - id: 'frontend-example'
     title: 'CV frontend разработчика: пример в Markdown'
     html: |2-
-                              <p>Ниже представлен выверенный <strong>cv frontend разработчика пример
-      markdown</strong> с акцентом на современные технологии:</p>
+                              <p>Ниже приведён пример резюме (CV) frontend-разработчика в Markdown с акцентом на современные технологии:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">Markdown Frontend CV</span></div>
@@ -113,8 +112,7 @@ sections:
   - id: 'backend-example'
     title: 'Резюме backend: шаблон с оптимизацией под ATS'
     html: |2-
-                              <p>Готовый <strong>резюме backend шаблон ats</strong> ориентированный на
-      надежность, базы данных и высокие нагрузки:</p>
+                              <p>Готовый шаблон резюме backend-разработчика, оптимизированный под ATS и ориентированный на надёжность, базы данных и высокие нагрузки:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">Markdown Backend ATS CV</span></div>

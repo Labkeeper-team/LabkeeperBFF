@@ -18,7 +18,18 @@
             rel="canonical"
             th:href="|${publicUrl}${article.canonicalPath}|"
         />
+        <link
+            rel="alternate"
+            type="application/rss+xml"
+            title="База знаний Labkeeper"
+            th:href="|${publicUrl}/blog/rss.xml|"
+        />
         <meta property="og:type" content="article" />
+        <meta
+            th:if="${article.dateModified != null}"
+            property="article:modified_time"
+            th:content="${article.dateModified}"
+        />
         <meta
             property="og:url"
             th:content="|${publicUrl}${article.canonicalPath}|"
@@ -48,6 +59,11 @@
         <script
             type="application/ld+json"
             th:utext="${article.breadcrumbJsonLd}"
+        ></script>
+        <script
+            th:if="${article.faqJsonLd != null}"
+            type="application/ld+json"
+            th:utext="${article.faqJsonLd}"
         ></script>
         <script type="text/javascript">
             (function () {
@@ -256,7 +272,7 @@
                                     class="article-breadcrumbs__link"
                                     th:href="${article.catalogHref}"
                                     th:text="${article.catalogHref == '/blog'} ? ${i18n['blog-catalog-label']} : ${i18n['templates-title']}"
-                                    >Блог</a
+                                    >База знаний</a
                                 >
                             </li>
                             <li
@@ -290,6 +306,7 @@
                                 th:alt="${article.h1}"
                                 width="993"
                                 height="1404"
+                                fetchpriority="high"
                             />
                         </figure>
                         <div class="article-content__tags">
@@ -304,9 +321,13 @@
                         <p
                             class="article-content__meta"
                             th:if="${!article.dateDisplay.isEmpty()}"
-                            th:text="${#strings.replace(#strings.replace(i18n['article-meta'], '{date}', article.dateDisplays.get(lang)), '{minutes}', article.readingMinutes)}"
                         >
-                            Обновлено
+                            <time
+                                th:datetime="${article.dateModified}"
+                                th:text="${#strings.replace(#strings.replace(i18n['article-meta'], '{date}', article.dateDisplays.get(lang)), '{minutes}', article.readingMinutes)}"
+                            >
+                                Обновлено
+                            </time>
                         </p>
                         <nav
                             class="article-toc"

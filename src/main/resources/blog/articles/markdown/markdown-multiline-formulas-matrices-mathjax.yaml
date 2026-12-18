@@ -2,7 +2,7 @@ catalogIndex: 37
 slug: 'markdown-multiline-formulas-matrices-mathjax'
 batch: 2
 title: 'Вставка формул с матрицами и дробями в Markdown (MathJax)'
-pageTitle: 'Многострочные формулы в Markdown MathJax: написать матрицу онлайн — Labkeeper'
+pageTitle: 'Многострочные формулы и матрицы в Markdown — Labkeeper'
 metaDescription: |2-
   Многострочные формулы в Markdown через MathJax: как написать матрицу в Markdown, выравнивание по
   знаку равно align, фигурные скобки cases в Labkeeper.
@@ -66,8 +66,7 @@ sections:
   - id: 'multiline-align'
     title: 'Многострочные формулы в markdown mathjax: окружение aligned'
     html: |2-
-                              <p>Когда выкладка не помещается в одну строку, используют
-      <strong>многострочные формулы в markdown mathjax</strong> с выравниванием по знаку равенства
+                              <p>Когда выкладка не помещается в одну строку, используют многострочные формулы в Markdown (MathJax / KaTeX) с выравниванием по знаку равенства
       через окружение <code>aligned</code> (что особенно полезно при соблюдении правил <a
       href="/blog/formula-numbering-lab-reports-gost">нумерации формул в отчетах по ГОСТ</a>):</p>
                               <div class="article-code">
@@ -88,8 +87,7 @@ sections:
   - id: 'matrices-guide'
     title: 'Написать матрицу в markdown: pmatrix, bmatrix и определители'
     html: |2-
-                              <p>Быстро <strong>написать матрицу в markdown</strong> позволяют
-      специализированные матричные окружения:</p>
+                              <p>Быстро записать матрицу в Markdown позволяют стандартные матричные окружения:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">Markdown</span></div>

@@ -81,8 +81,7 @@ sections:
       \usepackage{booktabs}
       \pgfplotsset{compat=1.18}</code></pre>
                               </div>
-                              <p>Теперь, чтобы <strong>конвертировать excel в таблицу latex</strong>,
-      достаточно одной строки:</p>
+                              <p>Теперь, чтобы импортировать данные из Excel (CSV) в таблицу LaTeX, достаточно одной строки:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX Вставка</span></div>
@@ -97,8 +96,7 @@ sections:
   - id: 'reading-csv'
     title: 'Pgfplotstable чтение CSV: разделители, кодировка и русская запятая'
     html: |2-
-                              <p>При использовании <strong>pgfplotstable чтение csv</strong> можно
-      настроить с ювелирной точностью под российские стандарты:</p>
+                              <p>При чтении CSV через пакет pgfplotstable параметры легко настроить с ювелирной точностью под российские стандарты:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX Тонкая настройка</span></div>
