@@ -15,6 +15,7 @@ import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.ModelAttribute
 import org.springframework.web.bind.annotation.PathVariable
+import org.springframework.web.bind.annotation.ResponseBody
 import org.springframework.web.server.ResponseStatusException
 import org.springframework.web.server.ServerWebExchange
 
@@ -58,7 +59,13 @@ class LandingPagesController(
     }
 
     @GetMapping("/{page:about|blog|templates|privacy|soglas|sogl_yam|sogl_adv|sogl_ds|oferta}")
-    fun page(@PathVariable page: String) = page
+    fun page(@PathVariable page: String, model: Model): String {
+        when (page) {
+            "blog" -> model.addAttribute("catalogItemListJsonLd", blogCatalog.itemListJsonLd)
+            "templates" -> model.addAttribute("catalogItemListJsonLd", templateCatalog.itemListJsonLd)
+        }
+        return page
+    }
 
     @GetMapping("/blog/{slug}")
     fun article(@PathVariable slug: String, model: Model): String {
@@ -76,6 +83,10 @@ class LandingPagesController(
         model.addAttribute("blogSliderJson", templateCatalog.sliderJson)
         return "article"
     }
+
+    @GetMapping("/blog/rss.xml", produces = ["application/rss+xml;charset=UTF-8"])
+    @ResponseBody
+    fun blogRss(): String = blogCatalog.rssXml
 
     @GetMapping("/sitemap.xml", produces = [MediaType.APPLICATION_XML_VALUE])
     fun sitemap(model: Model): String {

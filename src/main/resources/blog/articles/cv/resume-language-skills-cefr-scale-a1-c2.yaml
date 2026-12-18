@@ -66,7 +66,7 @@ sections:
   - id: 'cefr-breakdown'
     title: 'Оформление языков в резюме A1 C2: подробная расшифровка уровней'
     html: |2-
-                              <p>Грамотное <strong>оформление языков в резюме a1 c2</strong> требует
+                              <p>Грамотное оформление уровня владения языками в резюме по шкале A1–C2 требует
       точного понимания градаций:</p>
                               <ul>
                                   <li><strong>A1 (Beginner) / A2 (Elementary):</strong> элементарное
@@ -91,8 +91,7 @@ sections:
   - id: 'template-snippet'
     title: 'Уровень владения языком в CV: шаблон в Markdown и тексте'
     html: |2-
-                              <p>Используйте этот лаконичный <strong>уровень владения языком в cv
-      шаблон</strong> для раздела навыков:</p>
+                              <p>Ниже — лаконичный шаблон раздела с уровнем владения языками для CV:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">Markdown Секция языков</span></div>

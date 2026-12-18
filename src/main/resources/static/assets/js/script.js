@@ -1,15 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // --- 0. Прелоадер ---
-    const preloader = document.querySelector('.js-preloader');
-    if (preloader) {
-        window.addEventListener('load', () => {
-            // Небольшая задержка, чтобы анимация успела проиграться
-            setTimeout(() => {
-                preloader.classList.add('preloader--hidden');
-            }, 500); // 500ms delay to ensure it stays visible a bit even if page loads instantly
-        });
-    }
-
     // --- 0.1 Стрелка скролла (Hero) ---
     const scrollArrow = document.querySelector('.hero__scroll-arrow');
     if (scrollArrow) {

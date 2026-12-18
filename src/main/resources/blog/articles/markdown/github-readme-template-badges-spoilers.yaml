@@ -2,7 +2,7 @@ catalogIndex: 46
 slug: 'github-readme-template-badges-spoilers'
 batch: 2
 title: 'Оформление README.md для GitHub: структура, бейджи и спойлеры'
-pageTitle: 'Шаблон README md для GitHub: как сделать спойлер в Markdown — Labkeeper'
+pageTitle: 'Оформление README.md для GitHub: структура, бейджи и примеры — Labkeeper'
 metaDescription: |2-
   Шаблон README.md для GitHub: как сделать спойлер в Markdown, бейджи Shields.io, анимации,
   быстрый старт и структура идеального репозитория.
@@ -25,7 +25,6 @@ related:
   - 'markdown-footnotes'
 keywords:
   - 'шаблон readme md для github'
-  - 'как сделать спойлер в markdown'
 datePublished: '2026-09-05'
 dateModified: '2026-11-14'
 readingTime: '7 мин'
@@ -64,8 +63,7 @@ sections:
   - id: 'template'
     title: 'Шаблон readme md для github: 7 обязательных блоков'
     html: |2-
-                              <p>Используйте проверенный <strong>шаблон readme md для github</strong>,
-      покрывающий все этапы знакомства с проектом:</p>
+                              <p>Ниже — проверенный шаблон README.md для GitHub, покрывающий все этапы знакомства с проектом:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">Markdown</span></div>
@@ -110,8 +108,7 @@ sections:
     title: 'Как сделать спойлер в markdown: сворачивание длинных логов'
     html: |2-
                               <p>Длинные дампы ошибок, простыни JSON-ответов API или примеры логов
-      перегружают страницу. Разберем, <strong>как сделать спойлер в markdown</strong> с помощью
-      стандартных HTML5 тегов <code>details</code> и <code>summary</code> (подробнее об этом читайте в
+      перегружают страницу. Разберём, как сделать спойлер в Markdown с помощью стандартных HTML5-тегов <code>details</code> и <code>summary</code> (подробнее об этом читайте в
       статье о <a href="/blog/markdown-spoilers-details-summary">спойлерах details и summary в
       Markdown</a>):</p>
                               <div class="article-code">

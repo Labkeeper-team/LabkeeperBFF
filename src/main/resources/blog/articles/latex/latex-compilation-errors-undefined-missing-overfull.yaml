@@ -2,7 +2,7 @@ catalogIndex: 129
 slug: 'latex-compilation-errors-undefined-missing-overfull'
 batch: 3
 title: 'Ошибки компиляции LaTeX: Undefined control sequence, Missing $ и Overfull'
-pageTitle: 'Ошибки компиляции LaTeX: Undefined control sequence, Missing $ и Overfull — Labkeeper'
+pageTitle: 'Ошибки LaTeX: Undefined control sequence, Missing $ — Labkeeper'
 metaDescription: 'Как читать первую ошибку LaTeX, исправлять неизвестные команды и математический режим, отличать Overfull от остановки сборки и проверять правки агента.'
 breadcrumbTitle: 'Ошибки компиляции LaTeX'
 h1: 'Ошибки компиляции LaTeX: Undefined control sequence, Missing $ и Overfull'

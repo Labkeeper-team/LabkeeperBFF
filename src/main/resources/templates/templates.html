@@ -65,6 +65,11 @@
                 "inLanguage": "ru"
             }
         </script>
+        <script
+            th:if="${catalogItemListJsonLd != null}"
+            type="application/ld+json"
+            th:utext="${catalogItemListJsonLd}"
+        ></script>
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",

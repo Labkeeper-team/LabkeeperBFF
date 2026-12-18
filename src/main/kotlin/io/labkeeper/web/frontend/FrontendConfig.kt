@@ -47,7 +47,7 @@ class FrontendConfig(
                 DISALLOW_ALL_ROBOTS
             } else {
                 val disallows = SERVICE_PATHS.joinToString("") { "Disallow: $it\n" }
-                "User-agent: *\n$disallows\nSitemap: $host/sitemap.xml\n"
+                "User-agent: *\n$disallows$CLEAN_PARAM_LINE\n\nSitemap: $host/sitemap.xml\n"
             }
             ok().contentType(MediaType.TEXT_PLAIN).bodyValue(body)
         }
@@ -87,6 +87,21 @@ private val SERVICE_PATHS = listOf(
     "/oauth2/",
     "/qr/",
 )
+
+private val CLEAN_PARAMS = listOf(
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_content",
+    "utm_term",
+    "yclid",
+    "ysclid",
+    "gclid",
+    "fbclid",
+    "etext",
+)
+
+private val CLEAN_PARAM_LINE = "Clean-param: ${CLEAN_PARAMS.joinToString("&")} /"
 
 private const val DISALLOW_ALL_ROBOTS = "User-agent: *\nDisallow: /\n"
 

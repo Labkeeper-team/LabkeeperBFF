@@ -2,7 +2,7 @@ catalogIndex: 14
 slug: sdvig-faz-peremennyi-tok
 projectId: 6474a8ab-47e5-4f4d-8af8-2e70178763bb
 useInWarmup: true
-previewImage: '/assets/img/templates/sdvig-faz-peremennyi-tok.png'
+previewImage: '/assets/img/templates/sdvig-faz-peremennyi-tok.webp'
 cardTitle: 'Шаблон «Сдвиг фаз в цепи переменного тока»'
 cardDescription: >-
   Лабораторная 3.2.1: сдвиг фаз в RC- и RL-цепях, фазово-частотная
@@ -14,12 +14,12 @@ related:
   - 'rezonans-napryazhenii'
   - 'magnitometr'
 title: 'LaTeX-шаблон лабораторной «Сдвиг фаз в цепи переменного тока»'
-pageTitle: 'Шаблон лабораторной 3.2.1 «Сдвиг фаз» — Labkeeper'
+pageTitle: 'Шаблон лабораторной 3.2.1 МФТИ «Сдвиг фаз» — Labkeeper'
 metaDescription: >-
   Шаблон лабораторной 3.2.1 о сдвиге фаз: RC- и RL-цепи, фазово-частотная
   характеристика RLC-цепи и фазовращатель. Округление до первой значащей цифры.
 breadcrumbTitle: 'Сдвиг фаз'
-h1: 'Лабораторная работа 3.2.1 «Сдвиг фаз в цепи переменного тока»'
+h1: 'Шаблон лабораторной работы 3.2.1 МФТИ «Сдвиг фаз в цепях переменного тока»'
 datePublished: '2026-10-31'
 dateModified: '2026-10-31'
 readingTime: '5 мин'
@@ -33,8 +33,6 @@ sidebarText: 'Откройте лабораторную и замените та
 ctaTitle: 'Откройте шаблон лабораторной'
 ctaText: 'Готовый отчёт о сдвиге фаз уже собран в Labkeeper.'
 toc:
-  - id: start
-    title: 'Как начать работу?'
   - id: description
     title: 'Что видно в PDF'
   - id: commands
@@ -43,18 +41,11 @@ toc:
     title: 'Компиляция и проверка'
   - id: source
     title: 'Источник и лицензия'
+  - id: start
+    title: 'Как начать работу?'
   - id: link
     title: 'Ссылка на шаблон'
 sections:
-  - id: start
-    title: 'Как начать работу?'
-    html: |2-
-      <ol>
-          <li>Войдите в личный кабинет онлайн-редактора Labkeeper.</li>
-          <li>Создайте проект из шаблона.</li>
-          <li>Слева замените таблицы образца, справа смотрите PDF.</li>
-      </ol>
-      <p>Класс документа — <code>article</code>, опции <code>a4paper</code> и <code>12pt</code>. Ссылки синие: <code>\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}</code>. Номера формул показывает только <code>\mathtoolsset{showonlyrefs=true}</code>. Округление проекта — до первой значащей цифры.</p>
   - id: description
     title: 'Что видно в PDF'
     html: |2-
@@ -87,8 +78,14 @@ sections:
     title: 'Источник и лицензия'
     html: |2-
       <p>Отчёт основан на файлах <a href="https://github.com/BlackSamorez/mipt_lab/tree/HEAD/3.2.1/Sobolevskii_F" rel="nofollow">3.2.1/Sobolevskii_F</a> проекта <a href="https://github.com/BlackSamorez/mipt_lab" rel="nofollow">mipt_lab</a> (Copyright 2020 black_samorez), лицензия <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="nofollow">Apache 2.0</a>. Для Labkeeper отчёт переработан: расчёты, таблицы и графики строятся в самом проекте, изменены текст и выводы. Текст лицензии и сведения об источнике — в файлах <code>LICENSE.txt</code> и <code>SOURCE.txt</code>.</p>
+  - id: start
+    title: 'Как начать работу?'
+    html: |2-
+      <p>Откройте шаблон в онлайн-редакторе Labkeeper (регистрация не обязательна для просмотра). Слева замените таблицы образца, справа смотрите PDF.</p>
+      <p>Класс документа — <code>article</code>, опции <code>a4paper</code> и <code>12pt</code>. Ссылки синие: <code>\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}</code>. Номера формул показывает только <code>\mathtoolsset{showonlyrefs=true}</code>. Округление проекта — до первой значащей цифры.</p>
   - id: link
     title: 'Ссылка на шаблон'
     html: |2-
       <p>В проекте уже собраны теория сдвига фаз, три таблицы и вывод. Остаётся подставить свои измерения.</p>
       <p><a href="{{publicUrl}}/project/6474a8ab-47e5-4f4d-8af8-2e70178763bb">Открыть шаблон «Сдвиг фаз в цепи переменного тока» в онлайн-редакторе Labkeeper.</a></p>
+      <p>Полезные руководства по отчётам: <a href="/blog/latex-lab-reports">оформление лабораторных работ в LaTeX</a> и <a href="/blog/formula-numbering-lab-reports-gost">нумерация формул в лабораторной по ГОСТ</a>.</p>

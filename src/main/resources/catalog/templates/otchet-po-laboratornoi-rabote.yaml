@@ -1,7 +1,7 @@
 catalogIndex: 36
 slug: otchet-po-laboratornoi-rabote
 projectId: d5ee3c39-ed80-4e1f-a154-bff6a65107ef
-previewImage: '/assets/img/templates/otchet-po-laboratornoi-rabote.png'
+previewImage: '/assets/img/templates/otchet-po-laboratornoi-rabote.webp'
 cardTitle: 'Шаблон отчёта по лабораторной работе'
 cardDescription: >-
   Универсальный отчёт по лабораторной: цель, оборудование, теория, ход работы,
@@ -13,14 +13,14 @@ related:
   - 'statisticheskaya-obrabotka-izmerenii'
   - 'blok-skhemy-gost-19-701'
 title: 'LaTeX-шаблон отчёта по лабораторной работе'
-pageTitle: 'Шаблон отчёта по лабораторной работе онлайн — Labkeeper'
+pageTitle: 'Шаблон отчёта по лабораторной работе в LaTeX онлайн — Labkeeper'
 metaDescription: >-
   Универсальный шаблон отчёта по лабораторной работе: титульный лист, цель,
   оборудование, теория, таблица измерений, график, расчёт погрешности и вывод.
 breadcrumbTitle: 'Отчёт по лабораторной работе'
 h1: 'Шаблон отчёта по лабораторной работе'
 datePublished: '2026-11-08'
-dateModified: '2026-11-08'
+dateModified: '2026-12-18'
 readingTime: '3 мин'
 keywords:
   - 'шаблон лабораторной работы'
@@ -33,25 +33,19 @@ sidebarText: 'Откройте шаблон и впишите свои изме�
 ctaTitle: 'Откройте шаблон лабораторной'
 ctaText: 'Готовый отчёт по лабораторной уже собран в Labkeeper.'
 toc:
-  - id: start
-    title: 'Как начать работу?'
   - id: description
     title: 'Что входит в шаблон'
   - id: compile
     title: 'Компиляция и список источников'
   - id: source
     title: 'Источник и лицензия'
+  - id: params
+    title: 'Параметры шаблона и частые вопросы'
+  - id: start
+    title: 'Как начать работу?'
   - id: link
     title: 'Ссылка на шаблон'
 sections:
-  - id: start
-    title: 'Как начать работу?'
-    html: |2-
-      <ol>
-          <li>Войдите в личный кабинет онлайн-редактора Labkeeper.</li>
-          <li>Создайте проект из шаблона.</li>
-          <li>Впишите тему и номер работы, замените таблицу, массив <code>T2</code> и числа в тексте своими измерениями.</li>
-      </ol>
   - id: description
     title: 'Что входит в шаблон'
     html: |2-
@@ -71,8 +65,33 @@ sections:
     title: 'Источник и лицензия'
     html: |2-
       <p>Оформление основано на проекте <a href="https://github.com/khokm/my-latex-template" rel="nofollow">my-latex-template</a> (Maxim Khokhryakov), лицензия MIT. Файлов этого проекта в шаблоне нет, текст отчёта написан для Labkeeper.</p>
+  - id: params
+    title: 'Параметры шаблона и частые вопросы'
+    html: |2-
+      <div class="article-table-wrapper">
+          <table class="article-table">
+              <thead><tr><th>Параметр</th><th>Значение</th></tr></thead>
+              <tbody>
+                  <tr><td>Движок и формат</td><td>pdfLaTeX</td></tr>
+                  <tr><td>Стандарт / назначение</td><td>Отчёт по лабораторной работе (типовая структура для вуза)</td></tr>
+                  <tr><td>Оформление</td><td>12 пт, одинарный интервал, поля 30/15/20/20 мм</td></tr>
+                  <tr><td>Библиография</td><td>Нумерованный список источников</td></tr>
+                  <tr><td>Язык</td><td>Русский</td></tr>
+                  <tr><td>Экспорт</td><td>Готовый PDF и исходники в zip-архиве</td></tr>
+              </tbody>
+          </table>
+      </div>
+      <h3>Можно ли вставлять свои графики и таблицы измерений?</h3>
+      <p>Да, в проекте уже настроены таблицы, формулы amsmath и вычислительный блок для построения графика — достаточно подставить ваши экспериментальные данные.</p>
+      <h3>Как изменить данные кафедры и вуза на титульном листе?</h3>
+      <p>Откройте блок титульного листа в начале главного файла и замените название вуза, факультета, ФИО студента и преподавателя.</p>
+  - id: start
+    title: 'Как начать работу?'
+    html: |2-
+      <p>Откройте шаблон в онлайн-редакторе Labkeeper (регистрация не обязательна для просмотра). Впишите тему и номер работы, замените таблицу, массив <code>T2</code> и числа в тексте своими измерениями.</p>
   - id: link
     title: 'Ссылка на шаблон'
     html: |2-
       <p>Структура отчёта, таблица и график уже готовы. Остаётся вписать свои измерения.</p>
       <p><a href="{{publicUrl}}/project/d5ee3c39-ed80-4e1f-a154-bff6a65107ef">Открыть шаблон отчёта по лабораторной работе в онлайн-редакторе Labkeeper.</a></p>
+      <p>Полезные руководства по оформлению: <a href="/blog/ideal-lab-report-template-gost-online">как оформить отчёт по лабораторной работе по ГОСТ</a>, <a href="/blog/formula-numbering-lab-reports-gost">нумерация формул</a> и <a href="/blog/physics-lab-measurement-graphs-formatting-gost">оформление графиков измерений</a>.</p>

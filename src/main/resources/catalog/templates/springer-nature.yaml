@@ -1,7 +1,7 @@
 catalogIndex: 5
 slug: springer-nature
 projectId: e0c9bec1-2518-451b-971b-a0cd8b7a6d80
-previewImage: '/assets/img/templates/springer-nature.png'
+previewImage: '/assets/img/templates/springer-nature.webp'
 cardTitle: 'Шаблон статей Springer Nature'
 cardDescription: >-
   Официальный LaTeX-шаблон Springer Nature на классе sn-jnl: стили ссылок,
@@ -36,8 +36,6 @@ sidebarText: 'Откройте шаблон статьи и продолжите
 ctaTitle: 'Откройте шаблон статьи'
 ctaText: 'Готовый LaTeX-шаблон издательства Springer Nature уже собран в Labkeeper.'
 toc:
-  - id: start
-    title: 'Как начать работу?'
   - id: description
     title: 'Описание шаблона научной статьи с примерами'
   - id: compile
@@ -46,17 +44,11 @@ toc:
     title: 'Отправка статьи в редакцию журнала'
   - id: source
     title: 'Источник и лицензия'
+  - id: start
+    title: 'Как начать работу?'
   - id: link
     title: 'Ссылка на актуальный шаблон статьи'
 sections:
-  - id: start
-    title: 'Как начать работу?'
-    html: |2-
-      <ol>
-          <li>Войдите в личный кабинет онлайн-редактора Labkeeper.</li>
-          <li>Создайте проект из шаблона.</li>
-          <li>Начните подготовку: слева — исходный код LaTeX, справа — окно просмотра PDF.</li>
-      </ol>
   - id: description
     title: 'Описание шаблона научной статьи с примерами'
     html: |2-
@@ -335,8 +327,13 @@ sections:
     title: 'Источник и лицензия'
     html: |2-
       <p>Шаблон взят у Springer Nature (<a href="https://www.overleaf.com/latex/templates/springer-nature-latex-template/myxmhdsbzkyd" rel="nofollow">страница на Overleaf</a>) и изменён для Labkeeper. Класс <code>sn-jnl.cls</code> и стили библиографии распространяются по лицензии <a href="https://www.latex-project.org/lppl/lppl-1-3c/" rel="nofollow">LPPL</a>.</p>
+  - id: start
+    title: 'Как начать работу?'
+    html: |2-
+      <p>Откройте шаблон в онлайн-редакторе Labkeeper (регистрация не обязательна для просмотра). Слева — исходный код LaTeX, справа — окно просмотра PDF.</p>
   - id: link
     title: 'Ссылка на актуальный шаблон статьи'
     html: |2-
       <p>Используйте готовый актуальный шаблон издательства Springer Nature, чтобы сфокусироваться на сути вашего исследования.</p>
       <p><a href="{{publicUrl}}/project/e0c9bec1-2518-451b-971b-a0cd8b7a6d80">Открыть шаблон научной статьи издательства Springer Nature.</a></p>
+      <p>Полезные руководства по подготовке статьи: <a href="/blog/latex-scopus-wos">вёрстка статьи для Scopus и WoS в LaTeX</a> и <a href="/blog/journal-pdf-check-margins-fonts-file-size">проверка PDF перед отправкой в журнал</a>.</p>

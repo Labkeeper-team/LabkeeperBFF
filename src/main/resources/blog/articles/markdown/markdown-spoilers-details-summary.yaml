@@ -3,9 +3,7 @@ slug: 'markdown-spoilers-details-summary'
 batch: 2
 title: 'Спойлеры и скрываемый текст в Markdown (теги details и summary)'
 pageTitle: 'Скрытый текст details в Markdown: как сделать спойлер — Labkeeper'
-metaDescription: |2-
-  Пошаговый гайд: как сделать скрытый текст details в Markdown, раскрывающиеся спойлеры через
-  details и summary, блоки, открытые по умолчанию, и печать в PDF в Labkeeper.
+metaDescription: 'Как сделать скрытый текст и спойлер в Markdown через HTML-теги details и summary: раскрытые блоки по умолчанию и печать в PDF.'
 breadcrumbTitle: 'Спойлеры details в Markdown'
 h1: 'Спойлеры и&nbsp;скрываемый текст в&nbsp;Markdown (теги details и&nbsp;summary)'
 categories:
@@ -27,7 +25,7 @@ keywords:
   - 'скрытый текст details markdown'
   - 'как сделать спойлер в markdown'
 datePublished: '2026-09-05'
-dateModified: '2026-11-11'
+dateModified: '2026-12-18'
 readingTime: '5 мин'
 cardTitle: 'Спойлеры и раскрывающиеся блоки в Markdown: теги details и summary'
 cardDescription: |2-
@@ -51,6 +49,10 @@ toc:
     title: 'Как сделать спойлер в Markdown раскрытым по умолчанию'
   - id: 'markdown-inside'
     title: 'Вложенность кода, списков и формул внутри спойлера'
+  - id: 'platform-support'
+    title: 'Поддержка спойлеров на GitHub, GitLab, Obsidian и при экспорте в PDF'
+  - id: 'faq'
+    title: 'Частые вопросы'
 sections:
   - id: 'why-spoilers'
     title: 'Зачем нужны спойлеры в документации и конспектах'
@@ -63,8 +65,7 @@ sections:
   - id: 'details-syntax'
     title: 'Скрытый текст details в Markdown: базовый синтаксис'
     html: |2-
-                              <p>Чтобы организовать <strong>скрытый текст details markdown</strong>,
-      используется нативная пара HTML5-тегов <code>&lt;details&gt;</code> и
+                              <p>Чтобы сделать скрытый текст в Markdown, используется нативная пара HTML5-тегов <code>&lt;details&gt;</code> и
       <code>&lt;summary&gt;</code>:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
@@ -86,8 +87,7 @@ sections:
   - id: 'open-state'
     title: 'Как сделать спойлер в Markdown раскрытым по умолчанию'
     html: |2-
-                              <p>Разбирая вопрос, <strong>как сделать спойлер в markdown</strong>
-      сразу развернутым при загрузке документа, достаточно добавить атрибут <code>open</code>:
+                              <p>Чтобы спойлер в Markdown был развёрнут сразу при загрузке документа, достаточно добавить атрибут <code>open</code>:
       <code>&lt;details open&gt;</code>. Пользователь сможет свернуть блок, если он ему мешает.</p>
   - id: 'markdown-inside'
     title: 'Вложенность кода, списков и формул внутри спойлера'
@@ -96,6 +96,33 @@ sections:
       <code>&lt;/summary&gt;</code>! Если пустой строки нет, парсер может воспринять разметку Markdown
       (решетки заголовков, формулы TeX или <a href="/blog/markdown-footnotes">сноски в тексте
       Markdown</a>) как простой текст.</p>
+  - id: 'platform-support'
+    title: 'Поддержка спойлеров на GitHub, GitLab, Obsidian и при экспорте в PDF'
+    html: |2-
+      <p>Теги <code>&lt;details&gt;</code> и <code>&lt;summary&gt;</code> входят в стандарт HTML5, поэтому одинаково работают в большинстве современных платформ, но ведут себя по-разному при печати и сборке PDF:</p>
+      <div class="article-table-wrapper">
+          <table class="article-table">
+              <thead>
+                  <tr><th>Платформа / формат</th><th>Поведение спойлера</th><th>Что учесть</th></tr>
+              </thead>
+              <tbody>
+                  <tr><td>GitHub / GitLab</td><td>Полная интерактивная поддержка</td><td>Обязательна пустая строка после <code>&lt;/summary&gt;</code>, иначе Markdown внутри не отрендерится</td></tr>
+                  <tr><td>Obsidian</td><td>Работает в режиме чтения</td><td>Для нативных сворачиваемых врезок чаще используют callouts <code>&gt; [!note]-</code></td></tr>
+                  <tr><td>Печать из браузера в PDF</td><td>Печатается текущее состояние</td><td>Перед печатью раскройте блок или добавьте атрибут <code>open</code></td></tr>
+                  <tr><td>LaTeX-проект в Labkeeper</td><td>Зависит от пустой строки после <code>&lt;/summary&gt;</code></td><td>С пустой строкой заголовок <code>&lt;summary&gt;</code> опускается, а тело остаётся обычным текстом; без неё Pandoc молча выбрасывает весь блок из PDF</td></tr>
+              </tbody>
+          </table>
+      </div>
+      <p>Типичная ошибка — забыть пустую строку между <code>&lt;/summary&gt;</code> и вложенным блоком кода или списком: в этом случае парсер воспринимает символы <code>**</code> и <code>```</code> как обычный текст. Внутри спойлера можно размещать таблицы, формулы и сниппеты кода с подсветкой синтаксиса.</p>
+  - id: 'faq'
+    title: 'Частые вопросы'
+    html: |2-
+      <h3>Почему Markdown внутри details не форматируется?</h3>
+      <p>Спецификация CommonMark требует пустую строку сразу после закрывающего тега <code>&lt;/summary&gt;</code>. Без неё парсер остаётся в режиме сырого HTML и игнорирует разметку Markdown.</p>
+      <h3>Можно ли вложить один спойлер в другой?</h3>
+      <p>Да, HTML5 допускает вложенные блоки <code>&lt;details&gt;</code>. Это удобно для многоуровневых FAQ, длинных логов или разбора пошаговых решений задач.</p>
+      <h3>Как скрыть спойлер в обычном PDF-документе?</h3>
+      <p>Формат PDF статичен и не поддерживает интерактивное сворачивание блоков, как в браузере. Если скрытый фрагмент нужен только в веб-документации, оставляйте его в Markdown, а для печатного отчёта выносите объёмные листинги в приложения.</p>
 tips:
   - title: 'Поведение при сохранении в PDF'
     html: |2-

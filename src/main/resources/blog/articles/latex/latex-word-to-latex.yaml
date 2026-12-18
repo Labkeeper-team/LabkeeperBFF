@@ -3,9 +3,7 @@ slug: 'latex-word-to-latex'
 batch: 1
 title: 'Как перенести документ из Word в LaTeX с сохранением формул'
 pageTitle: 'Word в LaTeX: перенос docx и формул без потерь (Pandoc, онлайн) — Labkeeper'
-metaDescription: |-
-  Как перевести документ Word в LaTeX: копирование формул в режиме LaTeX (Word 2021+), команда
-  Pandoc для кириллицы, MathType и картинки EMF. Пошагово, с готовыми командами.
+metaDescription: 'Как перевести документ Word в LaTeX: копирование формул из Word, команда Pandoc с кириллицей, MathType и рисунки EMF. Пошаговый гайд.'
 ogDescription: |-
   Перенос формул из Word в LaTeX: режим LaTeX в редакторе уравнений, рабочая команда Pandoc для
   русского текста, формулы MathType, картинки EMF и доводка результата до ГОСТ.

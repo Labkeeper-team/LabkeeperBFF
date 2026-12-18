@@ -43,28 +43,6 @@
         return true;
     };
 
-    // Поисковые роботы исполняют скрипты с английским браузером (Googlebot — en-US).
-    // Им сайт отдаёт русский, иначе в выдачу попал бы перевод вместо оригинала
-    const ROBOT = /bot|crawl|spider|slurp|lighthouse/i;
-
-    /**
-     * Язык сайта по первому языку из настроек браузера: китайский и английский узнаём,
-     * для остальных и для роботов — null, страница остаётся на русском
-     */
-    const browserLanguage = () => {
-        const navigator = window.navigator || {};
-        if (ROBOT.test(navigator.userAgent || '')) {
-            return null;
-        }
-        const first =
-            (navigator.languages && navigator.languages[0]) ||
-            navigator.language;
-        const code = String(first || '')
-            .toLowerCase()
-            .split('-')[0];
-        return code === 'zh' || code === 'en' ? code : null;
-    };
-
     const page = document.documentElement.lang;
     const stored = readStored();
 
@@ -77,21 +55,9 @@
     ) {
         return;
     }
-    // Первый заход из китайского или английского браузера: язык ещё никто не выбирал,
-    // поэтому страница переходит на язык браузера
-    const detected = browserLanguage();
-    if (
-        !LANGUAGES.includes(stored) &&
-        readCookie() === null &&
-        detected !== null &&
-        page !== detected &&
-        switchTo(detected)
-    ) {
-        return;
-    }
-    // Свой язык сайт отдаёт редактору, только если тот ещё ничего не выбрал: без cookie
-    // страница остаётся на русском, но выбор человека в редакторе не теряется
-    if (!LANGUAGES.includes(stored)) {
+    // Свой язык сайт отдаёт редактору, только если пользователь уже выбрал язык на сайте (есть cookie):
+    // без явного выбора localStorage остаётся пустым, чтобы редактор взял язык браузера иностранного пользователя
+    if (!LANGUAGES.includes(stored) && readCookie() !== null) {
         store(page);
     }
 
@@ -99,8 +65,16 @@
         document.querySelectorAll('.js-lang-switcher button').forEach((btn) => {
             btn.addEventListener('click', () => {
                 const lang = btn.getAttribute('data-lang');
-                if (LANGUAGES.includes(lang) && lang !== page) {
+                if (!LANGUAGES.includes(lang)) {
+                    return;
+                }
+                if (lang !== page) {
                     switchTo(lang);
+                } else {
+                    document.cookie = `${KEY}=${lang}; path=/; max-age=${YEAR_SECONDS}; SameSite=Lax`;
+                    if (readCookie() === lang) {
+                        store(lang);
+                    }
                 }
             });
         });

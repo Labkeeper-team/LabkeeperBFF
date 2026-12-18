@@ -2,7 +2,7 @@ catalogIndex: 144
 slug: latex-caption-cleveref-cross-references
 batch: 3
 title: 'Подписи и кросс-ссылки в LaTeX: caption, cleveref и русские названия'
-pageTitle: 'Подписи и кросс-ссылки в LaTeX: caption, cleveref и русские названия — Labkeeper'
+pageTitle: 'Подписи и перекрёстные ссылки в LaTeX (cleveref) — Labkeeper'
 metaDescription: Как настроить подписи рисунков и таблиц, поставить label после caption и получить русские кликабельные ссылки через cleveref.
 breadcrumbTitle: Подписи и кросс-ссылки
 h1: 'Подписи и кросс-ссылки в LaTeX: caption, cleveref и русские названия'

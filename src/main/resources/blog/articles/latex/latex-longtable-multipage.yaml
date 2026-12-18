@@ -2,7 +2,7 @@ catalogIndex: 61
 slug: 'latex-longtable-multipage'
 batch: 2
 title: 'Оформление многостраничных таблиц в LaTeX (пакет longtable)'
-pageTitle: 'Таблица на несколько страниц LaTeX longtable: перенос на следующий лист — Labkeeper'
+pageTitle: 'Многостраничные таблицы в LaTeX: пакет longtable — Labkeeper'
 metaDescription: |2-
   Как сделать многостраничную таблицу в LaTeX через longtable: перенос таблицы на следующий лист
   онлайн, повтор шапки, ГОСТ-подписи и примеры.
@@ -63,8 +63,7 @@ sections:
   - id: 'setup'
     title: 'Таблица на несколько страниц latex longtable: базовый шаблон'
     html: |2-
-                              <p>Подключите пакет: <code>\usepackage{longtable}</code>. Полноценная
-      <strong>таблица на несколько страниц latex longtable</strong> разделяется на четыре служебные
+                              <p>Подключите пакет: <code>\usepackage{longtable}</code>. Многостраничная таблица в LaTeX на базе пакета longtable разделяется на четыре служебные
       зоны заголовков и подвалов:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
@@ -120,8 +119,7 @@ sections:
   - id: 'gost-pagination'
     title: 'Перенос таблицы на следующий лист latex: подписи по ГОСТ'
     html: |2-
-                              <p>Российский ГОСТ 7.32-2017 строго регламентирует, как должен выглядеть
-      <strong>перенос таблицы на следующий лист latex</strong> (подробный разбор правил смотрите в
+                              <p>Российский ГОСТ 7.32-2017 строго регламентирует, как должен выглядеть перенос таблицы на следующий лист в LaTeX (подробный разбор правил смотрите в
       статье о <a href="/blog/table-continuation-multipage-gost-diploma">переносе таблицы на следующий
       лист в дипломе</a>):</p>
                               <ul>

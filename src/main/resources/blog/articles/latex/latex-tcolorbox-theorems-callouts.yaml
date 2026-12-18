@@ -2,7 +2,7 @@ catalogIndex: 39
 slug: 'latex-tcolorbox-theorems-callouts'
 batch: 2
 title: 'Оформление теорем, лемм и определений в цветных рамках (tcolorbox)'
-pageTitle: 'Красивые рамки для теорем LaTeX tcolorbox: цветной блок с текстом — Labkeeper'
+pageTitle: 'Рамки для теорем и цветные блоки в LaTeX (tcolorbox) — Labkeeper'
 metaDescription: |2-
   Красивые рамки для теорем в LaTeX через tcolorbox: цветной блок с текстом онлайн, определения,
   формулы, иконки и скругленные углы в Labkeeper.
@@ -67,8 +67,7 @@ sections:
   - id: 'basic-box'
     title: 'Цветной блок с текстом latex: базовое окружение'
     html: |2-
-                              <p>Подключите пакет: <code>\usepackage{tcolorbox}</code>. Чтобы создать
-      аккуратный <strong>цветной блок с текстом latex</strong>, используется простое окружение
+                              <p>Подключите пакет: <code>\usepackage{tcolorbox}</code>. Чтобы создать аккуратный цветной блок с текстом в LaTeX, используется простое окружение
       (оттенки рамки и фона можно тонко настроить через <a
       href="/blog/latex-custom-rgb-hex-colors-xcolor">пользовательские цвета RGB и HEX в
       xcolor</a>):</p>
@@ -88,8 +87,7 @@ sections:
     title: 'Красивые рамки для теорем latex tcolorbox: счетчики и заголовки'
     html: |2-
                               <p>Для создания полноценной математической типографики используют
-      библиотеку <code>theorems</code>. Она формирует <strong>красивые рамки для теорем latex
-      tcolorbox</strong> с автоматической нумерацией и связкой со списком теорем:</p>
+      библиотеку <code>theorems</code>. Она формирует аккуратные рамки для теорем в LaTeX средствами tcolorbox с автоматической нумерацией и связкой со списком теорем:</p>
                               <div class="article-code">
                                   <div class="article-code__header"><span
       class="article-code__lang">LaTeX</span></div>

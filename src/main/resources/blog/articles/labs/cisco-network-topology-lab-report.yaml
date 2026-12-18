@@ -2,7 +2,7 @@ catalogIndex: 119
 slug: 'cisco-network-topology-lab-report'
 batch: 3
 title: 'Топологии сетей Cisco в лабораторной: схема и проверка подключений'
-pageTitle: 'Топологии сетей Cisco в лабораторной: схема и проверка подключений — Labkeeper'
+pageTitle: 'Топологии сетей Cisco в лабораторной: схема и проверка — Labkeeper'
 metaDescription: 'Как оформить топологию Cisco в отчёте: схема «звезда» в TikZ, порты, адреса, скриншот Packet Tracer и отдельная проверка связи.'
 breadcrumbTitle: 'Топология сети Cisco в отчёте'
 h1: 'Топологии сетей Cisco в лабораторной: схема и проверка подключений'

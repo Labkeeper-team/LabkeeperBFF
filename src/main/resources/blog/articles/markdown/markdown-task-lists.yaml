@@ -2,9 +2,7 @@ catalogIndex: 78
 slug: 'markdown-task-lists'
 title: 'Чек-лист в Markdown: списки задач с галочками [x]'
 pageTitle: 'Чек-лист в Markdown: синтаксис [ ] и [x], галочки — Labkeeper'
-metaDescription: |-
-  Как сделать чек-лист в Markdown: синтаксис - [ ] и - [x], вложенные и нумерованные подзадачи,
-  поведение на GitHub, GitLab и в Obsidian, частые ошибки. Примеры для учёбы и лабораторных.
+metaDescription: 'Как сделать чек-лист в Markdown: синтаксис - [ ] и - [x], вложенные задачи, поддержка в GitHub, GitLab и Obsidian, частые ошибки.'
 breadcrumbTitle: 'Чек-листы в Markdown'
 h1: 'Чек-лист в&nbsp;Markdown: списки задач с&nbsp;галочками [x]'
 categories:
