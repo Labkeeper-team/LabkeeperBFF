@@ -40,12 +40,12 @@
         <meta property="og:description" th:content="${article.ogDescription}" />
         <meta
             property="og:image"
-            th:content="${article.previewImage != null} ? |${publicUrl}${article.previewImage}| : |${publicUrl}/assets/img/og-image.png|"
+            th:content="|${publicUrl}/assets/img/og-image.png|"
         />
         <meta name="twitter:card" content="summary_large_image" />
         <meta
             name="twitter:image"
-            th:content="${article.previewImage != null} ? |${publicUrl}${article.previewImage}| : |${publicUrl}/assets/img/og-image.png|"
+            th:content="|${publicUrl}/assets/img/og-image.png|"
         />
         <meta name="twitter:title" th:content="${article.twitterTitle}" />
         <meta

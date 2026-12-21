@@ -134,7 +134,7 @@ class LandingPagesServerTest(
                 body shouldContain "<link rel=\"canonical\" href=\"https://labkeeper.test$path\""
                 body shouldContain "property=\"og:url\" content=\"https://labkeeper.test$path\""
                 val ogImage = OG_IMAGE.find(body)?.groupValues?.get(1).orEmpty()
-                (ogImage.endsWith(".png") || ogImage.endsWith(".webp")) shouldBe true
+                ogImage shouldEndWith ".png"
                 body shouldNotContain "og-image.svg"
                 body shouldContain "href=\"mailto:hello@labkeeper.test\""
             }
