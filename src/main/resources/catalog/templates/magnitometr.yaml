@@ -2,6 +2,7 @@ catalogIndex: 16
 slug: magnitometr
 projectId: 929d803c-450b-419e-9f7d-f8b7abb5eb72
 useInWarmup: true
+showInNewProject: false
 previewImage: '/assets/img/templates/magnitometr.webp'
 cardTitle: 'Шаблон «Магнитометр»'
 cardDescription: >-

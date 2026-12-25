@@ -81,6 +81,9 @@ class TemplatePage(yaml: Map<String, Any?>, siteUrl: String, sourceName: String)
 
     /** Compiled during JVM warmup. Not part of the public API. */
     val useInWarmup = yaml["useInWarmup"] as Boolean? ?: false
+
+    /** `false` for a narrow topic: the page stays in the catalog, the window of a new project does not offer it. */
+    val showInNewProject = yaml["showInNewProject"] as Boolean? ?: true
     val cardTitle = collapseWhitespace(required(yaml, sourceName, "cardTitle"))
     val cardDescription = collapseWhitespace(required(yaml, sourceName, "cardDescription"))
     val pageTitle = text(yaml, "pageTitle") ?: "$cardTitle — Labkeeper"

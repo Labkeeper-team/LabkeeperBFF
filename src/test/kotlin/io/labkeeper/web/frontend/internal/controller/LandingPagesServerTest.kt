@@ -1,11 +1,14 @@
 package io.labkeeper.web.frontend.internal.controller
 
 import io.kotest.assertions.withClue
+import io.kotest.matchers.collections.shouldContain
+import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldEndWith
 import io.kotest.matchers.string.shouldNotContain
 import io.kotest.matchers.string.shouldStartWith
+import io.labkeeper.web.frontend.internal.template.TemplateCatalog
 import io.labkeeper.web.frontend.local.LocalFrontendApplication
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
@@ -33,6 +36,7 @@ import org.springframework.test.web.reactive.server.expectBody
 )
 class LandingPagesServerTest(
     @Autowired private val webTestClient: WebTestClient,
+    @Autowired private val templateCatalog: TemplateCatalog,
 ) {
     @Test
     fun homePageRendersSettings() {
@@ -262,6 +266,22 @@ class LandingPagesServerTest(
         }
         categoriesBySlug["statya-vak-biblatex-gost"].orEmpty() shouldContain "vak"
         categoriesBySlug["revtex-4-2-aps"].orEmpty() shouldContain "revtex"
+    }
+
+    /** Labkeeper-team/LabkeeperServer#828: only the window of a new project does not offer them. */
+    @Test
+    fun templatesHiddenFromNewProjectStayOnTheSite() {
+        val hidden = templateCatalog.templates.filter { !it.showInNewProject }.map { it.slug }
+        hidden shouldHaveSize 11
+        hidden shouldContain "lineinaya-vremennaya-modalnaya-logika"
+
+        val catalog = get("/templates", MediaType.TEXT_HTML)
+        val sitemap = get("/sitemap.xml", MediaType.APPLICATION_XML)
+        hidden.forEach { slug ->
+            catalog shouldContain "href=\"/templates/$slug\""
+            sitemap shouldContain "/templates/$slug</loc>"
+            get("/templates/$slug", MediaType.TEXT_HTML) shouldContain "Открыть шаблон"
+        }
     }
 
     @Test

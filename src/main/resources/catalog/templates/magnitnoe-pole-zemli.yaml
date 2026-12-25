@@ -2,6 +2,7 @@ catalogIndex: 15
 slug: magnitnoe-pole-zemli
 projectId: 86474e88-951f-47b9-9f49-990bd78ebc1c
 useInWarmup: true
+showInNewProject: false
 previewImage: '/assets/img/templates/magnitnoe-pole-zemli.webp'
 cardTitle: 'Шаблон «Магнитное поле Земли»'
 cardDescription: >-

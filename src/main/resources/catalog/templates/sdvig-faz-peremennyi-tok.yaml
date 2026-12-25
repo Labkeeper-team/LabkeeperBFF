@@ -2,6 +2,7 @@ catalogIndex: 14
 slug: sdvig-faz-peremennyi-tok
 projectId: 6474a8ab-47e5-4f4d-8af8-2e70178763bb
 useInWarmup: true
+showInNewProject: false
 previewImage: '/assets/img/templates/sdvig-faz-peremennyi-tok.webp'
 cardTitle: 'Шаблон «Сдвиг фаз в цепи переменного тока»'
 cardDescription: >-
