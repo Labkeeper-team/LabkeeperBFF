@@ -453,6 +453,18 @@ class LandingPagesServerTest(
         }
     }
 
+    /** Labkeeper-team/LabkeeperServer#849 */
+    @Test
+    fun oldTemplateImageLeadsToTheNewOne() {
+        webTestClient.get().uri("/assets/img/templates/individualnyi-proekt.png").exchange()
+            .expectStatus().isEqualTo(HttpStatus.MOVED_PERMANENTLY)
+            .expectHeader().location("/assets/img/templates/individualnyi-proekt.webp")
+        listOf("no-such-template.png", "individualnyi-proekt.jpg").forEach { name ->
+            webTestClient.get().uri("/assets/img/templates/$name").exchange()
+                .expectStatus().isNotFound
+        }
+    }
+
     @Test
     fun wikiIsServedAsStaticFiles() {
         listOf("/wiki", "/wiki/").forEach { path ->

@@ -1,11 +1,14 @@
 package io.labkeeper.web.frontend.internal.controller
 
 import org.springframework.beans.factory.annotation.Value
+import org.springframework.core.io.ClassPathResource
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.http.server.reactive.ServerHttpRequest
 import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RestController
+import org.springframework.web.server.ResponseStatusException
 import java.net.URI
 
 @RestController
@@ -30,6 +33,16 @@ class FrontendRedirectController(
      */
     @GetMapping("/pricing", "/pricing/")
     fun pricing(request: ServerHttpRequest): ResponseEntity<Unit> = movedTo("/tokens", request)
+
+    /** Labkeeper-team/LabkeeperServer#849: image search still leads to the PNG files that became WebP. */
+    @GetMapping("/assets/img/templates/{name:[a-z0-9-]+}.png")
+    fun templateImage(@PathVariable name: String, request: ServerHttpRequest): ResponseEntity<Unit> {
+        val path = "/assets/img/templates/$name.webp"
+        if (!ClassPathResource("static$path").exists()) {
+            throw ResponseStatusException(HttpStatus.NOT_FOUND)
+        }
+        return movedTo(path, request)
+    }
 
     private fun movedTo(path: String, request: ServerHttpRequest): ResponseEntity<Unit> {
         val query = request.uri.rawQuery?.let { "?$it" }.orEmpty()
